@@ -49,7 +49,7 @@ const BaseHeader = () => {
                         <div>
                             <div className="flex items-center justify-between py-3 md:py-5 md:block">
                                 <Link to='/'>
-                                    <img className='cursor-pointer' src='../../media/logo/logo.png.webp' alt='logo' />
+                                    <img className='cursor-pointer' src='../../media/logo/logo1.png.webp' alt='logo' />
                                 </Link>
                                 <div className="md:hidden">
                                     <button

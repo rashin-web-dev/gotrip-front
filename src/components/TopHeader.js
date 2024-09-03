@@ -64,7 +64,7 @@ const TopHeader = () => {
 
     return (
         <div id='header' className='w-full z-[99] fixed'>
-            <div className="  bg-slate-900 ">
+            <div className="  bg-sky-950 ">
                 <div className='max-w-[80%] m-auto h-14 flex justify-between align-middle items-center'>
                     <div className='flex font-Barlow-Regular text-sm child:cursor-pointer text-gray-50 align-middle items-center gap-7'>
 

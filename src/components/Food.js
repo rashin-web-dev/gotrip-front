@@ -137,28 +137,26 @@ function Food({ food, children, condition }) {
             <div className="  top-11  rounded-lg relative">
 
                 <div className=' h-auto max-w-[15rem] xs:max-w-[32rem]   bg-food-pattern bg-cover p-3 bg-no-repeat   float-right  rounded-lg'>
-
-                    <div className='flex flex-wrap justify-between'>
-                        <Tada>
-                            <img className='w-28 h-36 sm:w-36 sm:h-40   md:w-56 md:h-60 '
-                                src={`https://gotrip.api.rashin-web-dev.com${food.food_img}`} alt={food.name}>
-                            </img>
-                        </Tada>
-                        <div className=' '>
+                    <div className=' '>
                             {user &&
                                 foodLikes &&
-                                <div className="App">
+                                <div className="App absolute right-0 top-[-0.6rem]">
                                     <Heart isClick={foodLikes?.some(like => like?.user_liked === user?.id && like?.food === food.id)} onClick={() => handleLike(food.id)} />
                                 </div>
                             }
-                        </div>
-
                     </div>
-                    <div className='flex items-end justify-between  flex-col'>
-
-                        <div className='bg-red_paint_n ml-0  bg-contain  bg-no-repeat text-3xl bg-origin-content w-[15rem] sm:w-[17rem] h-[6rem]  font-bold font-Kalam-Bold z-0 block'>
-                            <h2 className='text-2xl sm:text-3xl text-center m-auto mt-4 sm:mt-6'>{food.name}</h2>
+                
+                    <div className='flex flex-wrap justify-between  items-end mt-16'>
+                         <div className='bg-red_paint_n ml-0  bg-contain  bg-no-repeat text-3xl bg-origin-content w-[15rem] sm:w-[17rem] h-[6rem]  font-bold font-Kalam-Bold z-0 block'>
+                            <h2 className='text-2xl sm:text-3xl text-center m-auto mt-6 sm:mt-6'>{food.name}</h2>
                         </div>
+                         <Tada>
+                            <img className='w-28 h-36 sm:w-36 sm:h-40   md:w-[11rem] md:h-[10rem] '
+                                src={`https://gotrip.api.rashin-web-dev.com${food.food_img}`} alt={food.name}>
+                            </img>
+                        </Tada>
+
+                       
                     </div>
 
 

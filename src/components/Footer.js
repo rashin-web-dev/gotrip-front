@@ -11,7 +11,7 @@ const Footer = memo(() => {
             <div className=' child:mt-12 child:mr-5  max-w-[80%] mx-auto  flex justify-between flex-wrap'>
 
                 <div>
-                    <img className=' mb-5' src='../../media/logo/logo.png.webp' alt='logo' />
+                    <img className=' mb-5' src='../../media/logo/logo1.png.webp' alt='logo' />
                     <span className=' sm:w-72 block text-slate-300'>Lorem iaspsum doldfor sit amvset, consectetur adipisicing cvelit csed do eiusmod tempor incididucvccnt ut labovre.</span>
                 </div>
                 <div className=''>
