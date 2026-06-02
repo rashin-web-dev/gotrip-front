@@ -16,7 +16,7 @@ function Article({ article }) {
     return (
         <div className=' font-Barlow-Regular max-w-xl border border-y-zinc-200  h-60 mb-[19rem]'>
             <img className=' h-96 '
-                src={`https://gotrip.api.rashin-web-dev.com${article.main_image}`} alt={article.title}>
+                src={`${article.main_image}`} alt={article.title}>
             </img>
             <div className=' flex justify-between gap-16'>
                 <div className='flex justify-center flex-col align-middle text-white text-lg w-32 

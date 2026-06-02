@@ -97,8 +97,8 @@ const TopHeader = ({ user, handleUserChange }) => {
 
                             {user && user
                                 ? (<li class="relative group list-none">
-                                    <NavLink exact='true' class="text-black mb-[69px] hover:text-[#264247]" >
-                                        <h3>{user?.name} {user?.family}</h3>
+                                    <NavLink exact='true' class=" text-white mb-[69px] hover:text-[#264247] text-lg " >
+                                        <h2>{user?.name} {user?.family}</h2>
                                     </NavLink>
                                     {/* <a  class="text-black hover:text-[#264247]">PAGES</a> */}
                                     <ul class=" bg-slate-900 pt-[0.8rem] z-[99] absolute  w-[8rem]   hidden space-y-4  group-hover:block child:list-none text-center  mb-4 

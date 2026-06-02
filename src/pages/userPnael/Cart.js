@@ -171,7 +171,7 @@ function Cart() {
                                                         <tr>
                                                             <td className="py-4">
                                                                 <div className="flex items-center flex-col align-middle">
-                                                                    <img className="h-16 w-16  m-auto rounded-sm" src={`https://gotrip.api.rashin-web-dev.com${reservation.room.main_img}`} alt="Product_image" />
+                                                                    <img className="h-16 w-16  m-auto rounded-sm" src={`${reservation.room.main_img}`} alt="Product_image" />
                                                                     <span className="font-semibold">{reservation.room.room_name}</span>
                                                                 </div>
                                                             </td>
@@ -224,7 +224,7 @@ function Cart() {
                                                     <tr>
                                                         <td className="py-4">
                                                             <div className="flex items-center flex-col align-middle">
-                                                                <img className="h-16 w-16  m-auto" src={`https://gotrip.api.rashin-web-dev.com${order.food.food_img}`} alt="Product_image" />
+                                                                <img className="h-16 w-16  m-auto" src={`${order.food.food_img}`} alt="Product_image" />
                                                                 <span className="font-semibold">{order.food.name}</span>
                                                             </div>
                                                         </td>

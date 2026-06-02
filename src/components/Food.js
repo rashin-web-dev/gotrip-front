@@ -93,6 +93,7 @@ function Food({ food, children, condition, user }) {
                 icon: 'info',
                 html:
                     'You have to <b><a href="/login">Login</a></b> or <b><a href="/register">Register</a></b> first',
+                    
             });
         }
     };
@@ -146,7 +147,7 @@ function Food({ food, children, condition, user }) {
 
     return (
         
-        <div id={`food_${food.id}`}  className={`font-Kalam-Regular text-stone-100 ${condition ? 'fixed inset-0 z-50 flex items-center justify-center backdrop-filter backdrop-blur-sm' : ' flex flex-col justify-center items-center mt-[-2rem] '}`}>
+        <div id={`food_${food.id}`}  className={`font-Kalam-Regular text-stone-100 ${condition ? 'fixed inset-0 z-50 flex items-center justify-center backdrop-filter backdrop-blur-sm' : ' flex flex-col justify-center items-center mt-[2rem] '}`}>
             <div className={` ${condition ? '' : 'flex items-center justify-center'}`}></div>
             {/* {sliceFoods && sliceFoods.map((i)=>{
                 console.log(i)
@@ -158,7 +159,7 @@ function Food({ food, children, condition, user }) {
                     <div className='flex justify-between'>
                         <Tada>
                             <img className='  w-56 h-60 '
-                                src={`https://gotrip.api.rashin-web-dev.com${food.food_img}`} alt={food.name}>
+                                src={`${food.food_img}`} alt={food.name}>
                             </img>
                         </Tada>
                         <div className='flex items-end justify-between  flex-col'>

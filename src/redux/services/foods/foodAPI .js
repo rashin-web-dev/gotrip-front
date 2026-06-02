@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const foodAPI = createApi({
     reducerPath: 'foodAPI',
-    baseQuery: fetchBaseQuery({ baseUrl: 'https://gotrip.api.rashin-web-dev.com' }),
+    baseQuery: fetchBaseQuery({ baseUrl: 'https://gotrip-okdz.onrender.com' }),
     endpoints: (builder) => ({
         getFood: builder.query({
             query: () => 'foodsAPI/foods/',

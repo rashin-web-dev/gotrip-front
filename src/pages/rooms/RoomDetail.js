@@ -250,12 +250,12 @@ function RoomDetail(user) {
             <div className="  dark:bg-gray-800 ">
                 <div className=' grid grid-cols-3 grid-rows-2 m-auto' to="#">
                     {/* {console.log(data.state.data)} */}
-                    <img className="relative top-[-1px] row-span-2 col-span-2 mb-1 w-[100%] rounded-md" src={`https://gotrip.api.rashin-web-dev.com/${data.state.data.main_img}`} alt="product" />
+                    <img className="relative top-[-1px] row-span-2 col-span-2 mb-1 w-[100%] rounded-md" src={`${data.state.data.main_img}`} alt="product" />
 
                     <div className='  flex flex-wrap gap-2 ml-3'>
                         {data.state.data.room_gallery && data.state.data.room_gallery.map((room_image) => (
                             <div className='w-[48%] h-[50%]'>
-                                <img className="relative top-[-1px]  mb-1  rounded-md" src={`https://gotrip.api.rashin-web-dev.com/${room_image.room_img}`} alt="product" />
+                                <img className="relative top-[-1px]  mb-1  rounded-md" src={`${room_image.room_img}`} alt="product" />
                                 {/* {console.log(room_image)} */}
                             </div>
                         ))}

@@ -20,7 +20,7 @@ export default function Register() {
             console.log(form.isSubmitting)
             console.log(values);
 
-            await axios.post('https://gotrip.api.rashin-web-dev.com/accounts/RegisterUser/', queryString.stringify({
+            await axios.post('https://gotrip-okdz.onrender.com/accounts/RegisterUser/', queryString.stringify({
                 name: values.name,
                 family: values.family,
                 mobile_number: values.mobile_number,

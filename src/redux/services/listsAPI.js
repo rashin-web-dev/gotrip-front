@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const listsAPI = createApi({ 
     reducerPath: 'listsAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip.api.rashin-web-dev.com'}),
+    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip-okdz.onrender.com'}),
     // baseQuery: fetchBaseQuery({baseUrl:'http://localhost:3000'}),
     endpoints: (builder) => ({
         getLists: builder.query({

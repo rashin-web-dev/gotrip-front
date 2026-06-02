@@ -61,7 +61,7 @@ function Advertising() {
                                         <RiCloseFill onClick={handlePopupClose} />
 
                                     </div>
-                                    <img className='h-96 cursor-pointer' src={`https://gotrip.api.rashin-web-dev.com${ad.main_image}`} alt={ad.title} />
+                                    <img className='h-96 cursor-pointer' src={`https://gotrip-okdz.onrender.com${ad.main_image}`} alt={ad.title} />
                                 </div>
                             </Fade>
                         </>

@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const registerAPI = createApi({
     reducerPath: 'registerAPI',
-    baseQuery: fetchBaseQuery({ baseUrl: 'https://gotrip.api.rashin-web-dev.com' }),
+    baseQuery: fetchBaseQuery({ baseUrl: 'https://gotrip-okdz.onrender.com' }),
     endpoints: (builder) => ({
         createUser: builder.mutation({
             query: (newUser) => ({

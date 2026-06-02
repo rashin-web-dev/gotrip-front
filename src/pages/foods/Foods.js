@@ -105,7 +105,7 @@ const Foods = (user) => {
                                         }} className='  z-10  order-2 cursor-pointer'>
                                         <img
                                             className={` rounded-full w-[20rem] h-[20rem]   border-4  ${isShownId === type.id ? "border-y-red-600 border-x-amber-400" : "border-amber-400"}`}
-                                            src={`https://gotrip.api.rashin-web-dev.com${type.food_img}`}
+                                            src={`${type.food_img}`}
                                             alt="img"
                                         />
                                     </div>

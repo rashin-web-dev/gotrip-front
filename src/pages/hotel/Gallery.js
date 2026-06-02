@@ -31,7 +31,7 @@ const Gallery = () => {
                 animationHandler="fade" >
                 {gallery.map((image) => (
                     <div key={image.id} >
-                        <img className='h-screen fixed w-full' src={`https://gotrip.api.rashin-web-dev.com/${image.image}`} alt="img" />
+                        <img className='h-screen fixed w-full' src={`${image.image}`} alt="img" />
                         {/* <p className="legend">Image 1</p> */}
                     </div>
                 ))}

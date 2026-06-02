@@ -3,7 +3,7 @@ import { fetchBaseQuery } from '@reduxjs/toolkit/query'
 
 export const roomAPI = createApi({ 
     reducerPath: 'roomAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip.api.rashin-web-dev.com'}),
+    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip-okdz.onrender.com'}),
     endpoints: (builder) => ({
         getRoom: builder.query({
             query: ()=>'/roomsAPI/rooms/',

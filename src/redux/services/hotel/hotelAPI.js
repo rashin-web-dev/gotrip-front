@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const hotelAPI = createApi({ 
     reducerPath: 'galleryAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip.api.rashin-web-dev.com'}),
+    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip-okdz.onrender.com'}),
     endpoints: (builder) => ({
         getGallery: builder.query({
             query: ()=>'gallery',

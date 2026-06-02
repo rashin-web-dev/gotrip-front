@@ -186,7 +186,7 @@ const Room = ({ recordsbool, records, user, data, children }) => {
                             {records && records?.map((room) => (
                                 <div id={`room_${room?.id}`} className="w-[25rem] mt-2 mb-4 bg-white   border-solid border-2 border-neutral-200 rounded-lg dark:bg-gray-800 ">
                                     <Link to="#">
-                                        <img className="relative top-[-1px] w-[25.1rem] mb-1 h-[20.5rem] rounded-md" src={`https://gotrip.api.rashin-web-dev.com/${room.main_img}`} alt="product" />
+                                        <img className="relative top-[-1px] w-[25.1rem] mb-1 h-[20.5rem] rounded-md" src={`${room.main_img}`} alt="product" />
                                     </Link>
                                     <div className='flex justify-between'>
                                         <div className="flex px-5 items-center mt-2.5 mb-5">
@@ -281,14 +281,9 @@ const Room = ({ recordsbool, records, user, data, children }) => {
                     <div className='max-w-[80%] h-auto m-auto  flex flex-wrap justify-between align-middle items-center'>
                         {data && data?.map((room) => (
                             <div id={`room_${room?.id}`} className="w-[25rem] mt-2 mb-4  bg-white  border-solid border-2 border-neutral-200 rounded-lg dark:bg-gray-800">
-                                <img className="relative top-[-1px] w-[25.1rem] mb-1 h-[20.5rem] rounded-md" src={`https://gotrip.api.rashin-web-dev.com/${room.main_img}`} alt="product" />
+                                <img className="relative top-[-1px] w-[25.1rem] mb-1 h-[20.5rem] rounded-md" src={`${room.main_img}`} alt="product" />
 
-                                {/* {isLoaded ? (
-                                    <Reveal effect="fadeInUp">
-                                        <img className="relative top-[-1px] w-[25.1rem] mb-1 h-[20.5rem] rounded-md" src={`https://gotrip.api.rashin-web-dev.com/${room.main_img}`} alt="product" />
-                                    </Reveal>) : (
-                                    <img className="relative top-[-1px] w-[25.1rem] mb-1 h-[20.5rem] rounded-md" src={`https://gotrip.api.rashin-web-dev.com/${room.main_img}`} alt="product" />
-                                )} */}
+                              
                                 <div className='flex justify-between'>
                                     <div className="flex px-5 items-center mt-2.5 mb-5">
                                         {user && user && (
