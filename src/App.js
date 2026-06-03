@@ -1,6 +1,6 @@
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { faCheckSquare, faCoffee } from '@fortawesome/free-solid-svg-icons'
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import store from './redux/store';
 import Index from './components/Index';
 import { Provider } from "react-redux";
@@ -23,7 +23,6 @@ import Favorites from './pages/userPnael/Favorites';
 import { useGetRoomQuery } from './redux/services/rooms/roomAPI';
 import ScrollToTop from './components/ScrollToTop';
 import Checkout from './pages/userPnael/Checkout';
-import UserContext from './components/UserContext';
 import ChangePassword from './components/auth/ChangePassword';
 import Advertising from './components/Advertising';
 import Contct from './pages/hotel/Contact'

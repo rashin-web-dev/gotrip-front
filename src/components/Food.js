@@ -15,7 +15,6 @@ import {  useSelector } from 'react-redux';
 
 function Food({ food, children, condition, user }) {
     const { data: cart, refetch: Cartrefetch } = useGetCartQuery(user.user?.id);
-    const totalOrderCost = cart?.orders?.reduce((sum, order) => sum + order.total_price, 0);
     const foodIdExists = cart?.orders?.some((order) => order.food.id === food.id);
     // const dispatch = useDispatch()
     const sliceFoods = useSelector((state)=>state.foodOrders.orderList);

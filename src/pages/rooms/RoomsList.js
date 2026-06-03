@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import Room from '../../components/Room';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -8,7 +8,7 @@ import { FaCalendar } from 'react-icons/fa';
 
 function RoomsList({ data, isError, error, isLoading, room_rate, room_likes, user }) {
 
-    const { data: reservData, refetch: refetchReserv } = useGetReservQuery();
+    const { data: reservData } = useGetReservQuery();
 
     const allRooms = data?.ser_data;
 
@@ -17,14 +17,14 @@ function RoomsList({ data, isError, error, isLoading, room_rate, room_likes, use
 
     const [endDate, setEndDate] = useState(data?.state?.reservation ? addDays(new Date(data.state.reservation.exit_date), 1) : new Date());
     const [startDate, setStartDate] = useState(data?.state?.reservation ? addDays(new Date(data.state.reservation.entry_date), 1) : new Date());
-    const [disabledDates, setDisabledDates] = useState([]);
+    // const [disabledDates, setDisabledDates] = useState([]);
 
     const excludeRanges = (startDateRange, endDateRange) => {
         const excludeDates = [];
         for (let date = startDateRange; date <= endDateRange; date.setDate(date.getDate() + 1)) {
             excludeDates.push(new Date(date));
         }
-        setDisabledDates(excludeDates);
+        // setDisabledDates(excludeDates);
     }
 
     useEffect(() => {
