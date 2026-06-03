@@ -4,7 +4,6 @@ import { TEInput, TERipple } from "tw-elements-react";
 import { useUpdateUserMutation, } from '../../redux/services/auth/registerAPI';
 import { useFormik } from "formik";
 import { useNavigate } from "react-router-dom";
-import queryString from 'query-string';
 import Swal from 'sweetalert2';
 import { useLocation } from 'react-router-dom';
 import { UserContext } from "../UserContext";

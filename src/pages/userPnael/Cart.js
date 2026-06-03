@@ -12,7 +12,7 @@ import { BiSolidTrashAlt } from "react-icons/bi";
 import { BiSolidCalendarEdit } from "react-icons/bi";
 import { UserContext } from "../../components/UserContext";
 import { motion } from "framer-motion";
-import { useDispatch, useSelector } from "react-redux";
+import {  useSelector } from "react-redux";
 
 function Cart() {
   const { user } = useContext(UserContext);
@@ -192,8 +192,7 @@ function Cart() {
                             className="text-center"
                             id={`reservDiv_${reservation.id}`}
                           >
-                            {/* {console.log(reservation.id)}
-                                                    {console.log(deletedReservationId)} */}
+                           
                             <tbody
                               id={`reservDiv_${reservation.id}`}
                               className={

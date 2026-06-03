@@ -8,7 +8,7 @@ import { useAddOrderMutation } from '../redux/services/foods/orderAPI';
 import { useDeleteFoodLikeMutation } from '../redux/services/foods/foodAPI ';
 import { useGetCartQuery } from '../redux/services/userPnael/userPnaelAPI';
 import { motion } from "framer-motion";
-import { useDispatch, useSelector } from 'react-redux';
+import {  useSelector } from 'react-redux';
 // import { addFoodOrder } from '../redux/foodOrderSlice';
 
 

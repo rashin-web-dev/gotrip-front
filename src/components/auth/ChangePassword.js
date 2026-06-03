@@ -1,7 +1,5 @@
 
-import React from "react";
 import { TEInput, TERipple } from "tw-elements-react";
-import { useUpdateUserMutation, } from '../../redux/services/auth/registerAPI';
 import { useChangePasswordMutation } from "../../redux/services/auth/registerAPI";
 import { useFormik } from "formik";
 import { useNavigate } from "react-router-dom";

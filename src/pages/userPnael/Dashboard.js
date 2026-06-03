@@ -1,4 +1,3 @@
-import React, {useContext} from 'react';
 import { FaUserCircle } from 'react-icons/fa';
 import { MdMarkEmailRead } from 'react-icons/md';
 import { MdMobileFriendly } from 'react-icons/md';
@@ -15,7 +14,6 @@ import { useNavigate } from "react-router-dom";
 
 
 function Dashboard({user}) {
-    // const { user,  } = useContext(UserContext);
     const navigate = useNavigate();
     console.log(user)
     // const { data: cart,  refetch: Cartrefetch } = useGetCartQuery(user?.id);
