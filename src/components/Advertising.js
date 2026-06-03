@@ -60,18 +60,24 @@ function Advertising() {
             <div key={ad.id}>
               {index === currentAdIndex && show && (
                 <>
-                  <Fade>
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.4 }}
+                  >
                     <div className="relative right-0 top-[-2.5rem]">
-                      <div className=" top-4 left-0 relative cursor-pointer">
+                      <div className="top-4 left-0 relative cursor-pointer">
                         <RiCloseFill onClick={handlePopupClose} />
                       </div>
+
                       <img
                         className="h-96 cursor-pointer"
                         src={`https://gotrip-okdz.onrender.com${ad.main_image}`}
                         alt={ad.title}
                       />
                     </div>
-                  </Fade>
+                  </motion.div>
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}

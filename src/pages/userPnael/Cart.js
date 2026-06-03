@@ -290,72 +290,81 @@ function Cart() {
                     </thead>
                     {cart.orders &&
                       cart.orders.map((order) => (
-                        <Fade left cascade>
-                          <tbody
-                            id={`orderDiv_${order.id}`}
-                            className=" text-center"
-                            key={order.id}
-                          >
-                            <tr>
-                              <td className="py-4">
-                                <div className="flex items-center flex-col align-middle">
-                                  <img
-                                    className="h-16 w-16  m-auto"
-                                    src={`${order.food.food_img}`}
-                                    alt="Product_image"
-                                  />
-                                  <span className="font-semibold">
-                                    {order.food.name}
-                                  </span>
-                                </div>
-                              </td>
-                              <td className="py-4">${order.food.price}</td>
-                              <td className="py-4">
-                                <div className="flex items-center justify-center align-middle">
-                                  <button
-                                    onClick={() =>
-                                      changeNumber(
-                                        false,
-                                        order.id,
-                                        order.foods_number,
-                                      )
-                                    }
-                                    className="border rounded-md py-2 px-4 mr-2"
-                                  >
-                                    -
-                                  </button>
-                                  <span className="text-center w-8">
-                                    {order.foods_number}
-                                  </span>
-                                  <button
-                                    onClick={() =>
-                                      changeNumber(
-                                        true,
-                                        order.id,
-                                        order.foods_number,
-                                      )
-                                    }
-                                    className="border rounded-md py-2 px-4 ml-2"
-                                  >
-                                    +
-                                  </button>
-                                </div>
-                              </td>
-                              <td className="py-4">
-                                {DateTimeFormat(order.order_date)}
-                              </td>
-                              <td className="py-4">
-                                ${order.food.price * order.foods_number}
-                              </td>
-                              <td
-                                onClick={() => handleDelete(order.id, "order")}
-                                className="py-4 cursor-pointer text-[-webkit-center]"
-                              >
-                                <BiSolidTrashAlt style={{ margin: "auto" }} />
-                              </td>
-                            </tr>
-                          </tbody>
-                        </Fade>
+                        <motion.tbody
+                          key={order.id}
+                          initial={{ opacity: 0, x: -60 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.5 }}
+                          className="text-center"
+                          id={`orderDiv_${order.id}`}
+                        >
+                          <tr>
+                            <td className="py-4">
+                              <div className="flex items-center flex-col align-middle">
+                                <img
+                                  className="h-16 w-16 m-auto"
+                                  src={`${order.food.food_img}`}
+                                  alt="Product_image"
+                                />
+
+                                <span className="font-semibold">
+                                  {order.food.name}
+                                </span>
+                              </div>
+                            </td>
+
+                            <td className="py-4">${order.food.price}</td>
+
+                            <td className="py-4">
+                              <div className="flex items-center justify-center align-middle">
+                                <button
+                                  onClick={() =>
+                                    changeNumber(
+                                      false,
+                                      order.id,
+                                      order.foods_number,
+                                    )
+                                  }
+                                  className="border rounded-md py-2 px-4 mr-2"
+                                >
+                                  -
+                                </button>
+
+                                <span className="text-center w-8">
+                                  {order.foods_number}
+                                </span>
+
+                                <button
+                                  onClick={() =>
+                                    changeNumber(
+                                      true,
+                                      order.id,
+                                      order.foods_number,
+                                    )
+                                  }
+                                  className="border rounded-md py-2 px-4 ml-2"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            </td>
+
+                            <td className="py-4">
+                              {DateTimeFormat(order.order_date)}
+                            </td>
+
+                            <td className="py-4">
+                              ${order.food.price * order.foods_number}
+                            </td>
+
+                            <td
+                              onClick={() => handleDelete(order.id, "order")}
+                              className="py-4 cursor-pointer text-[-webkit-center]"
+                            >
+                              <BiSolidTrashAlt style={{ margin: "auto" }} />
+                            </td>
+                          </tr>
+                        </motion.tbody>
                       ))}
                   </table>
                 </div>
