@@ -3,7 +3,6 @@ import { NavLink } from 'react-router-dom';
 import { BiLogoPinterestAlt, BiLogoFacebook, BiLogoLinkedin, BiLogoTwitter, } from "react-icons/bi";
 // BsSuitHeartFill
 import { BsSuitHeartFill } from "react-icons/bs";
-import Fade from 'react-reveal/Fade';
 
 
 

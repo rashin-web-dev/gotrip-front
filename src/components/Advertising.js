@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useGetAdvertisingQuery } from '../redux/services/blog/AdvertisingAPI';
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
-import Fade from 'react-reveal/Fade';
+import { motion } from "framer-motion";
 // AiOutlineCloseSquare
 import { RiCloseFill } from 'react-icons/ri';
 
@@ -50,26 +50,51 @@ function Advertising() {
     }
 
     return (
-        <div dir='rtl' className='font-Barlow-Regular  max-w-[80%] h-auto  mb-24 fixed z-[99]'>
-            {ads && ads.length > 0 && ads.map((ad, index) => (
-                <div key={ad.id}>
-                    {index === currentAdIndex && show && (
-                        <>
-                            <Fade>
-                                <div className='relative right-0 top-[-2.5rem]'>
-                                    <div className=' top-4 left-0 relative cursor-pointer'>
-                                        <RiCloseFill onClick={handlePopupClose} />
+      <div
+        dir="rtl"
+        className="font-Barlow-Regular  max-w-[80%] h-auto  mb-24 fixed z-[99]"
+      >
+        {ads &&
+          ads.length > 0 &&
+          ads.map((ad, index) => (
+            <div key={ad.id}>
+              {index === currentAdIndex && show && (
+                <>
+                  <Fade>
+                    <div className="relative right-0 top-[-2.5rem]">
+                      <div className=" top-4 left-0 relative cursor-pointer">
+                        <RiCloseFill onClick={handlePopupClose} />
+                      </div>
+                      <img
+                        className="h-96 cursor-pointer"
+                        src={`https://gotrip-okdz.onrender.com${ad.main_image}`}
+                        alt={ad.title}
+                      />
+                    </div>
+                  </Fade>
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    <div className="relative right-0 top-[-2.5rem]">
+                      <div className="top-4 left-0 relative cursor-pointer">
+                        <RiCloseFill onClick={handlePopupClose} />
+                      </div>
 
-                                    </div>
-                                    <img className='h-96 cursor-pointer' src={`https://gotrip-okdz.onrender.com${ad.main_image}`} alt={ad.title} />
-                                </div>
-                            </Fade>
-                        </>
-                    )}
-                </div>
-            ))}
-
-        </div>
+                      <img
+                        className="h-96 cursor-pointer"
+                        src={`https://gotrip-okdz.onrender.com${ad.main_image}`}
+                        alt={ad.title}
+                      />
+                    </div>
+                  </motion.div>
+                </>
+              )}
+            </div>
+          ))}
+      </div>
     );
 }
 

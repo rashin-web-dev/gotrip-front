@@ -17,8 +17,6 @@ import { useDeleteRoomLikeMutation } from '../redux/services/rooms/roomAPI';
 // import { useGetRateQuery } from '../redux/services/rooms/roomAPI';
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
-// import Fade from 'react-reveal/Fade';
-// import Reveal from 'react-reveal/Reveal';
 import { Button } from "@material-tailwind/react";
 
 
