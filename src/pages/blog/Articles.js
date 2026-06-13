@@ -45,16 +45,16 @@ function Articles() {
 
     return (
       <div className="bg-white relative">
-        <div className="font-Barlow-Regular mt-32 max-w-[80%] h-auto  m-auto pb-24">
+        <div className="font-Barlow-Regular mt-20 sm:mt-28 md:mt-32 max-w-7xl mx-auto px-4 sm:px-6 h-auto  pb-24">
           <h4 className=" text-amber-400 text-center text-xl mb-2 pt-5">
             OUR RECENT NEWS
           </h4>
-          <h3 className=" text-center text-6xl mb-12 font-bold">
+          <h3 className=" text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-12 font-bold">
             Tourist Blog
           </h3>
 
-          <motion.div
-            className="flex justify-between flex-wrap mb-75"
+<motion.div
+            className="flex flex-wrap justify-center gap-6"
             variants={containerVariants}
             initial="hidden"
             animate="visible"

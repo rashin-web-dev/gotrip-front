@@ -90,22 +90,22 @@ const TopHeader = ({ user, handleUserChange }) => {
   return (
     <div id="header" className="w-full z-[99] fixed">
       <div className="  bg-slate-900 ">
-        <div className="max-w-[80%] m-auto h-14 flex justify-between align-middle items-center">
-          <div className="flex font-Barlow-Regular text-sm child:cursor-pointer text-gray-50 align-middle items-center gap-7">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex flex-wrap justify-between items-center">
+          <div className="flex font-Barlow-Regular text-sm child:cursor-pointer text-gray-50 items-center gap-7">
             {user && user ? (
-              <li class="relative group list-none">
+              <li className="relative group list-none">
                 <NavLink
                   exact="true"
-                  class=" text-white mb-[69px] hover:text-[#264247] text-lg "
+                  className=" text-white mb-[69px] hover:text-[#264247] text-sm sm:text-base "
                 >
                   <h2>
                     {user?.name} {user?.family}
                   </h2>
                 </NavLink>
-                {/* <a  class="text-black hover:text-[#264247]">PAGES</a> */}
+                {/* <a  className="text-black hover:text-[#264247]">PAGES</a> */}
                 <ul
-                  class=" bg-slate-900 pt-[0.8rem] z-[99] absolute  w-[8rem]   hidden space-y-4  group-hover:block child:list-none text-center  mb-4 
-                                [&>*:first-child]:w-[8rem] [&>*:first-child]:pt-8 [&>*:first-child]:border-[#c7cacf] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-8"
+                  className=" bg-slate-900 pt-[0.8rem] z-[99] absolute  w-40   hidden space-y-4  group-hover:block child:list-none text-center  mb-4 
+                                          [&>*:first-child]:w-40 [&>*:first-child]:pt-8 [&>*:first-child]:border-[#c7cacf] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-8"
                 >
                   <motion.div
                     initial={{ opacity: 0, y: 40 }}
@@ -145,34 +145,34 @@ const TopHeader = ({ user, handleUserChange }) => {
             )}
           </div>
 
-          <div className="flex  items-center gap-4  child-hover:cursor-pointer text-gray-50 align-middle  child-hover:text-[#fd7e14]">
+          <div className="flex items-center gap-2 sm:gap-4 child-hover:cursor-pointer text-gray-50 child-hover:text-[#fd7e14]">
             <div
               style={isTwitterHovered ? innerStyle : {}}
               onMouseEnter={handleTwitterHover}
-              // onMouseLeave={handleTwitterHover}
+              className="text-xs sm:text-sm"
             >
-              <BiLogoTwitter />
+              <BiLogoTwitter className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div
               style={isLinkedinHovered ? innerStyle : {}}
               onMouseEnter={handleLinkedinHover}
-              // onMouseLeave={handleLinkedinHover}
+              className="text-xs sm:text-sm"
             >
-              <BiLogoLinkedin />
+              <BiLogoLinkedin className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div
               style={isFacebookHovered ? innerStyle : {}}
               onMouseEnter={handleFacebookHover}
-              // onMouseLeave={handleFacebookHover}
+              className="text-xs sm:text-sm"
             >
-              <BiLogoFacebook />
+              <BiLogoFacebook className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div
               style={isPinterestHovered ? innerStyle : {}}
               onMouseEnter={handlePinterestHover}
-              // onMouseLeave={handlePinterestHover}
+              className="text-xs sm:text-sm"
             >
-              <BiLogoPinterestAlt />
+              <BiLogoPinterestAlt className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
         </div>

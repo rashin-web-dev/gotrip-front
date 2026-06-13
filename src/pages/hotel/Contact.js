@@ -102,7 +102,7 @@ export default function UpdateUser() {
 
 
     return (
-        <section className=" max-w-[80%] m-auto my-12 ">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 my-12">
             <div className="h-full">
                 {/* <!-- Left column container with background--> */}
                 <div className="g-6 flex h-full flex-wrap items-center justify-center lg:justify-between">

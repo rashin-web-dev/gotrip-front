@@ -245,12 +245,12 @@ function RoomDetail(user) {
     })
     return (
 
-        <div className='max-w-[80%] h-auto m-auto mt-14 font-Barlow-Regular'>
+        <div className=' max-w-7xl mx-auto px-4 sm:px-6 h-auto mt-14 font-Barlow-Regular'>
 
-            <div className="  dark:bg-gray-800 ">
-                <div className=' grid grid-cols-3 grid-rows-2 m-auto' to="#">
+            <div className="dark:bg-gray-800">
+                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 m-auto' to="#">
                     {/* {console.log(data.state.data)} */}
-                    <img className="relative top-[-1px] row-span-2 col-span-2 mb-1 w-[100%] rounded-md" src={`${data.state.data.main_img}`} alt="product" />
+                    <img className="relative top-[-1px] row-span-2 col-span-2 mb-1 w-full rounded-md" src={`${data.state.data.main_img}`} alt="product" />
 
                     <div className='  flex flex-wrap gap-2 ml-3'>
                         {data.state.data.room_gallery && data.state.data.room_gallery.map((room_image) => (
@@ -298,7 +298,7 @@ function RoomDetail(user) {
                             <span className="text-lg font-bold text-emerald-400 dark:text-white">${data.state.data.price}</span>
                             <span className='text-lg font-bold text-slate-400'>/ Per Person</span>
                         </div>
-                        <div className=' flex justify-start gap-5 mt-3'>
+                        <div className='flex flex-wrap justify-start gap-5 mt-3'>
                             <h5 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{data.state.data.room_styles.room_type}</h5>
                             <h5 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{data.state.data.beds} beds</h5>
 
@@ -310,43 +310,45 @@ function RoomDetail(user) {
 
                         {/* entry_date:{value} */}
 
-                        <div className=' text-2xl mt-10  flex justify-start gap-3 align-baseline'>
+                        <div className='text-2xl mt-10 flex flex-wrap gap-4 align-baseline'>
                             {/* <CalendarComponent min={startDate} max={endDate} id="calendar" /> */}
 
                             {/* {user && user.user && user.user.is_active === true && ( */}
                             <>
 
-                                <span>Entry date:</span>
+                                <div className='flex flex-wrap gap-4'>
+                                    <span>Entry date:</span>
 
-                                <DatePicker
-                                    // selected={data?.state?.reservation
-                                    //     ? (addDays(new Date(data.state.reservation.entry_date), 1))
-                                    //     : (startDate)}
-                                    selected={startDate}
-                                    onChange={(date) => setStartDate(date)}
-                                    selectsStart
-                                    startDate={startDate}
-                                    minDate={new Date()}
-                                    endDate={endDate}
-                                    excludeDates={disabledDates}
-                                />
-                                <span>Exit date:</span>
+                                    <DatePicker
+                                        // selected={data?.state?.reservation
+                                        //     ? (addDays(new Date(data.state.reservation.entry_date), 1))
+                                        //     : (startDate)}
+                                        selected={startDate}
+                                        onChange={(date) => setStartDate(date)}
+                                        selectsStart
+                                        startDate={startDate}
+                                        minDate={new Date()}
+                                        endDate={endDate}
+                                        excludeDates={disabledDates}
+                                    />
+                                    <span>Exit date:</span>
 
 
-                                <DatePicker
-                                    // selected={data?.state?.reservation
-                                    //     ? (addDays(new Date(data.state.reservation.exit_date), 1))
-                                    //     : (endDate)}
-                                    selected={endDate}
-                                    onChange={(date) => setEndDate(date)}
-                                    selectsEnd
-                                    startDate={startDate}
-                                    endDate={endDate}
-                                    minDate={new Date()}
-                                    // disabledDate={(date) => date >= startDateRange && date <= endDateRange}
-                                    // eslint-disable-next-line no-undef
-                                    excludeDates={disabledDates}
-                                />
+                                    <DatePicker
+                                        // selected={data?.state?.reservation
+                                        //     ? (addDays(new Date(data.state.reservation.exit_date), 1))
+                                        //     : (endDate)}
+                                        selected={endDate}
+                                        onChange={(date) => setEndDate(date)}
+                                        selectsEnd
+                                        startDate={startDate}
+                                        endDate={endDate}
+                                        minDate={new Date()}
+                                        // disabledDate={(date) => date >= startDateRange && date <= endDateRange}
+                                        // eslint-disable-next-line no-undef
+                                        excludeDates={disabledDates}
+                                    />
+                                </div>
                                 <div className=' self-end text-lg'>
                                     <form onSubmit={form.handleSubmit}>
 

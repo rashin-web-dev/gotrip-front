@@ -10,7 +10,7 @@ const Footer = memo(() => {
     return (
         // <div className='text-white h-[calc(100vh-7rem)] bg-sky-950'>
         <div className='text-white h-auto bg-sky-950 relative'>
-            <div className=' child:mt-12 child:mr-5  max-w-[80%] mx-auto  flex justify-between flex-wrap'>
+            <div className=' child:mt-12 child:mr-5  max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'>
 
                 <div>
                     <img className=' mb-5' src='../../media/logo/logo.png.webp' alt='logo' />
@@ -29,8 +29,8 @@ const Footer = memo(() => {
                             <NavLink className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer' exact='true' to='/blog'>
                                 <h3>BLOG</h3>
                             </NavLink>
-                            <li class="relative group list-none">
-                                <NavLink className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer' exact='true' class="text-black hover:text-[#264247]" to='/pages'>
+                            <li className="relative group list-none">
+                                <NavLink className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer' exact='true' to='/pages'>
                                     <h3>PAGES</h3>
                                 </NavLink>
                             </li>
@@ -58,14 +58,14 @@ const Footer = memo(() => {
 
                 </div>
             </div>
-            <div className=' text-sm flex flex-wrap justify-between max-w-[80%] m-auto pb-4 '>
+            <div className=' text-sm flex flex-wrap justify-between max-w-7xl mx-auto px-4 sm:px-6 pb-4 '>
                 <h4>Copyright ©2023 All rights reserved | This template is made with
                     <span className='mr-1 ml-1'><BsSuitHeartFill color='#fba902' style={{
                         display: 'inline',
                     }} /></span>  by
                     <img className=' inline ml-2 h-[1.8rem] mb-2' src='../../media/logo/signature.png' alt='rashin' />
                     </h4>
-                <div className='flex  items-center gap-4  child-hover:animate-spin cursor-pointer text-gray-50 align-middle  child-hover:text-[#fd7e14]'>
+                <div className='flex  items-center gap-4  child-hover:animate-spin cursor-pointer text-gray-50 align-middle  child-hover:text-[#fd7e14] text-lg sm:text-xl'>
                     <div
 
                     >

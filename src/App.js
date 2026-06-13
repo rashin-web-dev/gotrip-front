@@ -1,9 +1,8 @@
-import { library } from '@fortawesome/fontawesome-svg-core'
-import { faCheckSquare, faCoffee } from '@fortawesome/free-solid-svg-icons'
 import  { useState, useEffect } from 'react';
 import store from './redux/store';
 import Index from './components/Index';
 import { Provider } from "react-redux";
+import ScrollToTopButton from './components/ScrollToTopButton';
 import TopHeader from "./components/TopHeader"
 import BaseHeader from "./components/BaseHeader"
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
@@ -33,8 +32,6 @@ import CheckMobile from './components/auth/CheckMobile'
 // import { useGetRoomQuery } from './redux/services/rooms/roomAPI';
 // import Room from './components/Room';
 
-
-library.add(faCheckSquare, faCoffee)
 
 function App() {
   // eslint-disable-next-line no-unused-vars
@@ -72,11 +69,12 @@ function App() {
     <div className=''>
         <Provider store={store}>
           <BrowserRouter>
-            {/* <Routes>
-          <Route path="/" element={<EnhancedTopHeader handleUserChange={handleUserChange} />} />
+{/* <Routes>
+           <Route path="/" element={<EnhancedTopHeader handleUserChange={handleUserChange} />} />
 
-        </Routes> */}
+         </Routes> */}
             <ScrollToTop />
+            <ScrollToTopButton />
             <EnhancedTopHeader handleUserChange={handleUserChange} />
             {/* <EnhancedTopHeader handleUserChange={handleUserChange} /> */}
             <BaseHeader />

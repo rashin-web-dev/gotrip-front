@@ -42,9 +42,9 @@ function Dashboard({user}) {
 
 
     return (
-        <div className='max-w-[80%] m-auto font-Barlow-Regular my-20'>
-            <div className='flex justify-between gap-2'>
-                <div className=' rounded-lg shadow-md p-6 mb-4 md:w-[20%] bg-sky-950  text-white text-lg'>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6 font-Barlow-Regular my-20'>
+            <div className='flex flex-col md:flex-row gap-4'>
+                <div className=' rounded-lg shadow-md p-6 mb-4 md:w-64 bg-sky-950  text-white text-lg sm:text-xl'>
                     <ul className=' text-md child:p-2 '>
                         <li className='text-orange-400 text-xl font-bold'>
                             Dashboard
@@ -68,7 +68,7 @@ function Dashboard({user}) {
                     </ul>
                 </div>
 
-                <div className='bg-white text-lg rounded-lg shadow-md p-6 mb-4 md:w-[80%] sm:w-full '>
+                <div className='bg-white text-lg sm:text-xl rounded-lg shadow-md p-6 mb-4 md:flex-1 '>
                     <h2 className=' text-xl mb-3 text-orange-400 font-bold'>User Information</h2>
                     <div className=' flex items-center justify-start align-middle gap-2 p-2'>
                         <FaUserCircle />{user?.name} {user?.family}

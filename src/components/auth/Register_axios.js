@@ -91,11 +91,11 @@ export default function Register() {
 
 
     return (
-        <section className=" max-w-[80%] m-auto mt-5 ">
+        <section className=" max-w-7xl mx-auto px-4 sm:px-6 mt-5 ">
             <div className="h-full">
                 {/* <!-- Left column container with background--> */}
                 <div className="g-6 flex h-full flex-wrap items-center justify-center lg:justify-between">
-                    <div className="shrink-1 mb-12 grow-0 basis-auto md:mb-0 md:w-9/12 md:shrink-0 lg:w-6/12 xl:w-6/12">
+                    <div className="shrink-0 mb-12 grow-0 basis-auto md:mb-0 md:w-3/4 md:shrink-0 lg:w-1/2 xl:w-6/12">
                         <img
                             src="https://tecdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
                             className="w-full"
@@ -104,7 +104,7 @@ export default function Register() {
                     </div>
 
                     {/* <!-- Right column container --> */}
-                    <div className="mb-12 md:mb-0 md:w-8/12 lg:w-5/12 xl:w-5/12">
+                    <div className="mb-12 md:mb-0 md:w-2/3 lg:w-5/12 xl:w-5/12">
                         <form id='my-form' onSubmit={form.handleSubmit}>
                             {/* <!--Sign in section--> */}
                             {/* <div className="flex flex-row items-center justify-center lg:justify-start">

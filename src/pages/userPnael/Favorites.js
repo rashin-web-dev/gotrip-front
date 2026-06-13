@@ -48,7 +48,7 @@ function Favorites(user) {
                     <Tab icon={<ChairTwoToneIcon />} label="Favorit Rooms" />
                 </Tabs>
             </Box>
-            <div id='foods' className=' mb-20 flex max-w-[80%] m-auto justify-between items-center gap-5 flex-wrap'>
+            <div id='foods' className=' mb-20 flex max-w-7xl mx-auto px-4 sm:px-6 justify-between items-center gap-5 flex-wrap'>
                 {/* Favorit Foods */}
                 {foods && foods.map((food) => (
                     <>

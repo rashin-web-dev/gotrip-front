@@ -87,8 +87,8 @@ function RoomsList({ data, isError, error, isLoading, room_rate, room_likes, use
 return (
     <div className=' '>
         <Room user={user} recordsbool={recordsbool} records={records} data={allRooms} isError={isError} error={error} isLoading={isLoading} room_rate={room_rate} room_likes={room_likes} >
-            <div className=' font-Barlow-Regular text-lg max-w-[80%] m-auto  flex justify-start  mt-24  gap-5 bg-[#e8ac33] rounded-md mb-2 h-14'>
-                <div class=" p-6 w-[-webkit-fill-available] fill-ava flex  justify-between items-center j ">
+            <div className='font-Barlow-Regular text-lg max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap gap-2 mt-24 gap-5 bg-[#e8ac33] rounded-md mb-2 h-12 sm:h-14'>
+                <div className="p-6 w-full fill-ava flex flex-wrap gap-2 justify-between items-center">
                     <div className='flex justify-between align-top gap-5'>
 
 

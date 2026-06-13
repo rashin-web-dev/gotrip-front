@@ -19,7 +19,7 @@ function ScrollToTopButton() {
     }
     return (
         <div>
-            <button onClick={ScrollToTop} className={showBtn ? ' fixed bottom-2 right-2 z-50  ' : ' hidden'}>
+            <button onClick={ScrollToTop} className={`fixed bottom-2 right-2 z-50 sm:bottom-4 sm:right-4 transition-opacity duration-300 ${showBtn ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
                 <FaChevronCircleUp size={30} style={{color:"#014b85", }}/>
             </button>
         </div>

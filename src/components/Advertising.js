@@ -52,7 +52,7 @@ function Advertising() {
     return (
       <div
         dir="rtl"
-        className="font-Barlow-Regular  max-w-[80%] h-auto  mb-24 fixed z-[99]"
+        className="font-Barlow-Regular w-full sm:w-auto max-w-4xl mx-auto h-auto mb-24 fixed z-[99] mx-4 sm:mx-auto"
       >
         {ads &&
           ads.length > 0 &&
@@ -72,7 +72,7 @@ function Advertising() {
                       </div>
 
                       <img
-                        className="h-96 cursor-pointer"
+                        className="h-48 sm:h-64 md:h-80 cursor-pointer"
                         src={`https://gotrip-okdz.onrender.com${ad.main_image}`}
                         alt={ad.title}
                       />
@@ -90,7 +90,7 @@ function Advertising() {
                       </div>
 
                       <img
-                        className="h-96 cursor-pointer"
+                        className="h-48 sm:h-64 md:h-80 cursor-pointer"
                         src={`https://gotrip-okdz.onrender.com${ad.main_image}`}
                         alt={ad.title}
                       />

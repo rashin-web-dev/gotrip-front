@@ -180,14 +180,14 @@ const Room = ({ recordsbool, records, user, data, children }) => {
                             {children}
                         </div>
                         {/* <Fade bottom cascade when={window.isLoaded}> */}
-                        <div className='max-w-[80%] h-auto m-auto  flex flex-wrap justify-between align-middle items-center'>
+<div className='max-w-7xl mx-auto px-4 sm:px-6 h-auto m-auto  flex flex-wrap justify-between align-middle items-center'>
                             {records && records?.map((room) => (
-                                <div id={`room_${room?.id}`} className="w-[25rem] mt-2 mb-4 bg-white   border-solid border-2 border-neutral-200 rounded-lg dark:bg-gray-800 ">
+                                <div id={`room_${room?.id}`} className="w-full sm:w-80 md:w-96 mt-2 mb-4 bg-white   border-solid border-2 border-neutral-200 rounded-lg dark:bg-gray-800 ">
                                     <Link to="#">
-                                        <img className="relative top-[-1px] w-[25.1rem] mb-1 h-[20.5rem] rounded-md" src={`${room.main_img}`} alt="product" />
+                                        <img className="relative top-[-1px] w-full mb-1 h-52 sm:h-64 md:h-80 rounded-md" src={`${room.main_img}`} alt={room.room_name} />
                                     </Link>
-                                    <div className='flex justify-between'>
-                                        <div className="flex px-5 items-center mt-2.5 mb-5">
+                                    <div className='flex flex-col sm:flex-row justify-between'>
+                                        <div className="flex w-full px-5 items-center mt-2.5 mb-5">
                                             {user && user && (
                                                 <Stack spacing={1}>
                                                     {room_rate?.filter((like) => like.user_liked === user?.id && like.room === room.id)
@@ -216,7 +216,7 @@ const Room = ({ recordsbool, records, user, data, children }) => {
                                                         )}
                                                 </Stack>
                                             )}
-                                            <span className="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">{RoomRateAverage(room.id)}</span>
+                                            <span className="bg-blue-100 text-blue-800 text-xs sm:text-sm font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">{RoomRateAverage(room.id)}</span>
                                             {/* {isLiked ? 'text-red-500' : 'text-gray-500'} */}
                                         </div>
                                         {user && room_likes &&
@@ -227,16 +227,16 @@ const Room = ({ recordsbool, records, user, data, children }) => {
                                     </div>
                                     <div className="px-5 pb-5">
                                         <div>
-                                            <div className=' flex justify-between'>
-                                                <Link state={{ data: room }} to={`/room/${encodeURIComponent(room.room_name)}`} className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_name}</Link>
-                                                <h5 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.beds} beds</h5>
+                                            <div className='flex flex-col sm:flex-row justify-between'>
+                                                <Link state={{ data: room }} to={`/room/${encodeURIComponent(room.room_name)}`} className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_name}</Link>
+                                                <h5 className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.beds} beds</h5>
                                             </div>
-                                            <div className=' flex justify-between'>
+                                            <div className='flex flex-col sm:flex-row justify-between'>
                                                 <div >
                                                     <span className="text-lg font-bold text-emerald-400 dark:text-white">${room.price}</span>
                                                     <span className='text-lg font-bold text-slate-400'>/ Per Night</span>
                                                 </div>
-                                                <h5 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_styles.room_type}</h5>
+                                                <h5 className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_styles.room_type}</h5>
                                             </div>
 
                                             <Button variant="text" className=' pl-0'>
@@ -276,10 +276,10 @@ const Room = ({ recordsbool, records, user, data, children }) => {
                         {/* Render children prop */}
                         {children}
                     </div>
-                    <div className='max-w-[80%] h-auto m-auto  flex flex-wrap justify-between align-middle items-center'>
+                    <div className='max-w-7xl mx-auto px-4 sm:px-6 h-auto m-auto  flex flex-wrap justify-between align-middle items-center'>
                         {data && data?.map((room) => (
-                            <div id={`room_${room?.id}`} className="w-[25rem] mt-2 mb-4  bg-white  border-solid border-2 border-neutral-200 rounded-lg dark:bg-gray-800">
-                                <img className="relative top-[-1px] w-[25.1rem] mb-1 h-[20.5rem] rounded-md" src={`${room.main_img}`} alt="product" />
+                            <div id={`room_${room?.id}`} className="w-full sm:w-80 md:w-96 mt-2 mb-4  bg-white  border-solid border-2 border-neutral-200 rounded-lg dark:bg-gray-800">
+                                <img className="relative top-[-1px] w-full mb-1 h-52 sm:h-64 md:h-80 rounded-md" src={`${room.main_img}`} alt={room.room_name} />
 
                               
                                 <div className='flex justify-between'>
@@ -311,7 +311,7 @@ const Room = ({ recordsbool, records, user, data, children }) => {
                                                     )}
                                             </Stack>
                                         )}
-                                        <span className="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">{RoomRateAverage(room.id)}</span>
+                                        <span className="bg-blue-100 text-blue-800 text-xs sm:text-sm font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">{RoomRateAverage(room.id)}</span>
                                         {/* {isLiked ? 'text-red-500' : 'text-gray-500'} */}
                                     </div>
                                     {user && room_likes &&
@@ -322,16 +322,16 @@ const Room = ({ recordsbool, records, user, data, children }) => {
                                 </div>
                                 <div className="px-5 pb-5">
                                     <div>
-                                        <div className=' flex justify-between'>
-                                            <Link state={{ data: room }} to={`/room/${encodeURIComponent(room.room_name)}`} className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_name}</Link>
-                                            <h5 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.beds} beds</h5>
+                                        <div className='flex flex-col sm:flex-row justify-between'>
+                                            <Link state={{ data: room }} to={`/room/${encodeURIComponent(room.room_name)}`} className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_name}</Link>
+                                            <h5 className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.beds} beds</h5>
                                         </div>
-                                        <div className=' flex justify-between'>
+                                        <div className='flex flex-col sm:flex-row justify-between'>
                                             <div >
                                                 <span className="text-lg font-bold text-emerald-400 dark:text-white">${room.price}</span>
                                                 <span className='text-lg font-bold text-slate-400'>/ Per Night</span>
                                             </div>
-                                            <h5 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_styles.room_type}</h5>
+                                            <h5 className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_styles.room_type}</h5>
                                         </div>
                                         <Button variant="text" className=' pl-0'>
                                             <Link state={{ data: room }} to={`/room/${encodeURIComponent(room.room_name)}`} className="flex items-center gap-2 text-lg font-semibold tracking-tight text-gray-900 dark:text-white">

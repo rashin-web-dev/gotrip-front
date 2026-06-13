@@ -107,11 +107,11 @@ export default function UpdateUser({ handleUserChange }) {
 
 
     return (
-        <section className=" max-w-[80%] m-auto my-16">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 my-16">
             <div className="h-full">
                 {/* <!-- Left column container with background--> */}
-                <div className="g-6 flex h-full flex-wrap items-center justify-center lg:justify-between">
-                    <div className="shrink-1 mb-12 grow-0 basis-auto md:mb-0 md:w-9/12 md:shrink-0 lg:w-6/12 xl:w-6/12">
+                <div className="gap-6 flex flex-col md:flex-row h-full flex-wrap items-center justify-center lg:justify-between">
+                    <div className="shrink-0 mb-12 grow-0 basis-auto md:mb-0 md:w-1/2 lg:w-1/2 xl:w-1/2">
                         <img
                             src="https://tecdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
                             className="w-full"
@@ -120,7 +120,7 @@ export default function UpdateUser({ handleUserChange }) {
                     </div>
 
                     {/* <!-- Right column container --> */}
-                    <div className="mb-12 md:mb-0 md:w-8/12 lg:w-5/12 xl:w-5/12 mt-5">
+                    <div className="mb-12 md:mb-0 md:w-1/2 lg:w-1/2 xl:w-1/2 mt-5">
                         <form id='my-form' onSubmit={form.handleSubmit}>
 
                             {/* <!-- name input --> */}
