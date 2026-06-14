@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import  {  useState } from 'react';
 import { useAddRateMutation, useAddLikeMutation, useDeleteRoomLikeMutation } from '../redux/services/rooms/roomAPI';
 import { Link } from 'react-router-dom';
 import Rating from '@mui/material/Rating';

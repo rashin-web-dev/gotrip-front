@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGetGalleryQuery } from '../../redux/services/hotel/hotelAPI';
 import { Carousel } from 'react-responsive-carousel';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
@@ -7,7 +6,7 @@ import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
 
 const Gallery = () => {
-  const { data: gallery, isError, error, isLoading } = useGetGalleryQuery();
+  const { data: gallery, isError, isLoading } = useGetGalleryQuery();
 
   if (isLoading) {
     return (

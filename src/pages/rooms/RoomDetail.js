@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import  { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useReservationMutation, useGetReservQuery, useUpdateReservMutation } from '../../redux/services/rooms/reservationAPI';
 import { addDays } from 'date-fns';
@@ -43,7 +43,7 @@ function RoomDetail({ user }) {
   const location = useLocation();
   const room = location?.state?.data;
   const existingReservation = location?.state?.reservation;
-  const [reservation, { error, isError }] = useReservationMutation();
+  const [reservation, { error }] = useReservationMutation();
   const { data: reservData, refetch: refetchReserv } = useGetReservQuery();
   const [addRate, { error: rateError, isError: rateIsError }] = useAddRateMutation();
   const { data: rooms } = useGetRoomQuery();

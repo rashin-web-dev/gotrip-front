@@ -53,7 +53,6 @@ function App() {
   const EnhancedFavorites = CurrentUser(Favorites);
   const EnhancedCheckout = CurrentUser(Checkout);
   const EnhancedDashboard = CurrentUser(Dashboard);
-  const EnhancedTopHeader = CurrentUser(TopHeader, handleUserChange);
 
   return (
     <Provider store={store}>

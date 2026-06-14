@@ -5,7 +5,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 import { RiCloseFill } from 'react-icons/ri';
 
 function Advertising() {
-  const { data: ads, isError, error, isLoading } = useGetAdvertisingQuery();
+  const { data: ads, isError, isLoading } = useGetAdvertisingQuery();
   const [currentAdIndex, setCurrentAdIndex] = useState(0);
   const [show, setShow] = useState(true);
 
