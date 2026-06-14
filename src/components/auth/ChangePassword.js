@@ -1,152 +1,65 @@
-
-import { TEInput, TERipple } from "tw-elements-react";
 import { useChangePasswordMutation } from "../../redux/services/auth/registerAPI";
 import { useFormik } from "formik";
-import { useNavigate } from "react-router-dom";
-// import queryString from 'query-string';
+import { useNavigate, useLocation } from "react-router-dom";
 import Swal from 'sweetalert2';
-import { useLocation } from 'react-router-dom';
-
-
-
-
-
-
 
 export default function ChangePassword({ handleUserChange }) {
-    const location = useLocation();
-    const data = location;
-    console.log(data)
-    const [ChangePassword, { error, isError }] = useChangePasswordMutation();
-    const navigate = useNavigate();
-    const form = useFormik({
-        initialValues: {
-            password: "", repassword: ""
-        },
+  const location = useLocation();
+  const data = location;
+  const [ChangePassword] = useChangePasswordMutation();
+  const navigate = useNavigate();
 
-        onSubmit: async (values, { setSubmitting, resetForm }) => {
-            console.log('ggghhhg')
-            console.log(form.isSubmitting)
-            console.log(values);
-            if (isError) {
-                console.log(error.data.json())
-            }
-            else {
-                const response = await ChangePassword({
-                    id: data?.state?.user?.id,
-                    password: String(values.password),
-                    
-                });
+  const form = useFormik({
+    initialValues: { password: "", repassword: "" },
+    onSubmit: async (values, { setSubmitting, resetForm }) => {
+      const response = await ChangePassword({
+        id: data?.state?.user?.id,
+        password: String(values.password),
+      });
 
-                if (response.data) {
-                    console.log(response.data.user)
+      if (response?.data) {
+        Swal.fire({ icon: 'success', text: response.data || 'Password updated', timer: 1600, showConfirmButton: false });
+        navigate('/dashboard');
+      } else {
+        Swal.fire({ icon: 'warning', text: response?.error?.data || 'Unable to update password.' });
+      }
 
+      resetForm();
+      setTimeout(() => setSubmitting(false), 300);
+    },
+    validate: (values) => {
+      const errors = {};
+      if (!values.password) errors.password = 'Password is required';
+      if (!values.repassword) errors.repassword = 'Please confirm your password';
+      if (values.password !== values.repassword) errors.repassword = 'Passwords do not match';
+      return errors;
+    }
+  });
 
-                    Swal.fire({
-                        icon: 'success',
-                        // title: 'Yes...',
-                        text: response.data
-                        // footer: '<a href="">Why do I have this issue?</a>'
-                    })
-                    console.log(response)
+  const fieldClass = (name) => `field ${form.errors[name] && form.touched[name] ? 'border-red-300 ring-4 ring-red-50' : ''}`;
 
-                    navigate('/dashboard');
-                    setTimeout(() => {
-                        setSubmitting(false)
-                    }, 2000);
-                } else {
-                    Swal.fire({
-                        icon: 'warning',
-                        // title: 'Yes...',
-                        text: response.error.data,
-                    })
-                }
-                resetForm()
+  return (
+    <section className="bg-surface py-12 sm:py-16">
+      <div className="section-shell max-w-3xl">
+        <div className="premium-card bg-white p-6 sm:p-8">
+          <span className="eyebrow">Security</span>
+          <h1 className="section-title mt-5">Change password</h1>
+          <p className="section-copy">Use a strong password to keep your bookings and personal details secure.</p>
 
+          <form onSubmit={form.handleSubmit} className="mt-8 space-y-5">
+            <label><span className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">New password</span><input className={fieldClass('password')} name="password" type="password" value={form.values.password} onChange={form.handleChange} onBlur={form.handleBlur} /></label>
+            {form.errors.password && form.touched.password && <p className="text-sm font-bold text-red-500">{form.errors.password}</p>}
 
-            }
+            <label><span className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Confirm password</span><input className={fieldClass('repassword')} name="repassword" type="password" value={form.values.repassword} onChange={form.handleChange} onBlur={form.handleBlur} /></label>
+            {form.errors.repassword && form.touched.repassword && <p className="text-sm font-bold text-red-500">{form.errors.repassword}</p>}
 
-        },
-        validate: (values) => {
-            const errors = {};
-            if (!values.password) {
-                errors.password = 'write a password please'
-
-            }
-            if (!values.repassword) {
-                errors.repassword = 'write repassword please'
-
-            }
-            if (values.password !== values.repassword) {
-                errors.repassword = 'The password and its repassword are not the same'
-            }
-            return errors
-        }
-    })
-
-
-    return (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 my-12">
-            <div className="h-full">
-                {/* <!-- Left column container with background--> */}
-                <div className="gap-6 flex flex-col md:flex-row h-full flex-wrap items-center justify-center lg:justify-between">
-                    <div className="shrink-0 mb-12 grow-0 basis-auto md:mb-0 md:w-1/2 lg:w-1/2 xl:w-1/2">
-                        <img
-                            src="https://tecdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
-                            className="w-full"
-                            alt="Sample"
-                        />
-                    </div>
-
-                    {/* <!-- Right column container --> */}
-                    <div className="mb-12 md:mb-0 md:w-1/2 lg:w-1/2 xl:w-1/2">
-                        <form id='my-form' onSubmit={form.handleSubmit}>
-
-                            {/* <!--Password input--> */}
-                            <TEInput
-                                type="password"
-                                label="Password"
-                                className="mb-6"
-                                name="password"
-                                size="lg"
-                                value={form.values.password}
-                                onChange={form.handleChange}
-                                onBlur={form.handleBlur}
-                            ></TEInput>
-                            {form.errors.password && form.touched.password &&
-                                <span className=" relative top-[-1.5rem] text-[#e34543]">{form.errors.password}</span>}
-                            {/* <!--Repassword input--> */}
-                            <TEInput
-                                type="password"
-                                label="Repassword"
-                                className="mb-6"
-                                name="repassword"
-                                size="lg"
-                                value={form.values.repassword}
-                                onChange={form.handleChange}
-                                onBlur={form.handleBlur}
-                            ></TEInput>
-                            {form.errors.repassword && form.touched.repassword &&
-                                <span className=" relative top-[-1.5rem] text-[#e34543]">{form.errors.repassword}</span>}
-
-                            <div className="text-center lg:text-left">
-                                <TERipple rippleColor="light">
-                                    <button
-                                        type="submit"
-                                        disabled={form.isSubmitting}
-                                        className="inline-block rounded bg-primary px-7 pb-2.5 pt-3 text-sm font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_#3b71ca] transition duration-150 ease-in-out hover:bg-primary-600 hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:bg-primary-600 focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:outline-none focus:ring-0 active:bg-primary-700 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
-                                    >
-                                        {form.isSubmitting ? <span>Loading...</span> : <span>Update</span>}
-
-                                    </button>
-                                </TERipple>
-
-
-                            </div>
-                        </form>
-                    </div>
-                </div>
+            <div className="flex justify-end gap-3">
+              <button type="button" onClick={() => window.history.back()} className="btn-secondary">Cancel</button>
+              <button type="submit" disabled={form.isSubmitting} className="btn-primary">{form.isSubmitting ? 'Loading...' : 'Update password'}</button>
             </div>
-        </section>
-    );
+          </form>
+        </div>
+      </div>
+    </section>
+  );
 }

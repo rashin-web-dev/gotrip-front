@@ -1,247 +1,177 @@
+import { useState, useCallback } from "react";
 import { useGetFoodQuery } from "../../redux/services/foods/foodAPI ";
 import { useGetFoodTypesQuery } from "../../redux/services/foods/foodTypesAPI";
-import { useAddOrderMutation } from "../../redux/services/foods/orderAPI";
-import "react-responsive-carousel/lib/styles/carousel.min.css";
-import { useState, useCallback } from "react";
 import Food from "../../components/Food";
-import React from "react";
-import Box from "@mui/material/Box";
-import LinearProgress from "@mui/material/LinearProgress";
-import { motion, AnimatePresence } from "framer-motion";
 
 const Foods = ({ user }) => {
-  const { data: foods, isError, error, isLoading } = useGetFoodQuery();
+  const { isLoading, isError, error } = useGetFoodQuery();
   const { data: foodTypes } = useGetFoodTypesQuery();
-  const [addOrder] = useAddOrderMutation();
-  const [activeTypeId, setActiveTypeId] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeTypeId, setActiveTypeId] = useState(foodTypes?.[0]?.id || null);
   const [selectedFood, setSelectedFood] = useState(null);
 
-  const openModal = useCallback((food) => {
-    setIsModalOpen(true);
-    setSelectedFood(food);
-  }, []);
-
-  const closeModal = useCallback(() => {
-    setIsModalOpen(false);
-    setSelectedFood(null);
-  }, []);
-
-  const handleTypeClick = useCallback((type) => {
-    setActiveTypeId((prev) => (prev === type.id ? null : type.id));
-  }, []);
-
-  const handleKeyDown = useCallback((e, type) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      handleTypeClick(type);
-    }
-  }, [handleTypeClick]);
-
-  const addToOrder = async (foodId) => {
-    try {
-      const userId = user?.user?.id || 1;
-      await addOrder({
-        foods_number: 1,
-        Client: userId,
-        food: foodId,
-        id: foodId,
-      }).unwrap();
-    } catch (err) {
-      console.error("Order failed:", err);
-    }
-  };
+  const openModal = useCallback((food) => setSelectedFood(food), []);
+  const closeModal = useCallback(() => setSelectedFood(null), []);
 
   if (isLoading) {
-    return (
-      <Box sx={{ width: "100%" }}>
-        <LinearProgress />
-      </Box>
-    );
+    return <div className="section-shell py-24 text-center text-muted">Loading menu...</div>;
   }
 
   if (isError) {
-    return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <p className="text-red-500 text-lg">Error: {error?.data?.message || error.message}</p>
-      </div>
-    );
+    return <div className="section-shell py-24 text-center text-red-500">Error: {error?.data?.message || error?.message}</div>;
   }
 
   return (
-    <div className="bg-white relative">
-      <div className="font-Barlow-Regular max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24">
-        {/* Header Section */}
-        <div className="text-center mb-12 sm:mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-block text-amber-500 text-sm sm:text-base font-semibold tracking-wider uppercase mb-3"
-          >
-            FRESH FOODS
-          </motion.span>
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900"
-          >
-            Restaurant Menu
-          </motion.h3>
+    <section className="bg-white py-12 sm:py-16">
+      <div className="section-shell">
+        <div className="mx-auto mb-10 max-w-3xl text-center">
+          <span className="eyebrow">Restaurant booking</span>
+          <h1 className="section-title mt-5">Curated dining menu</h1>
+          <p className="section-copy mx-auto">
+            Order fresh dishes, explore ingredients, and keep restaurant
+            reservations in the same flow as your stay.
+          </p>
         </div>
 
-        {/* Food Types Section */}
-        <div className="mb-20">
-          {foodTypes && foodTypes.length > 0 ? (
-            <div className="flex flex-col gap-12 sm:gap-16">
-              {foodTypes.map((type, i) => {
-                const isActive = activeTypeId === type.id;
-                const isEven = i % 2 === 0;
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-10">
+          <div>
+            <div className="lg:sticky lg:top-24">
+              <p className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">
+                Menu categories
+              </p>
+              <div className="flex gap-2 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-3 sm:pb-0 lg:flex lg:flex-col lg:gap-3">
+                {(foodTypes || []).map((type) => {
+                  const isActive = activeTypeId === type.id;
+                  return (
+                    <button
+                      key={type.id}
+                      type="button"
+                      onClick={() => setActiveTypeId(isActive ? null : type.id)}
+                      className={`shrink-0 rounded-2xl border p-3 text-left shadow-sm transition duration-300 ${isActive ? "border-gotrip-200 bg-gotrip-50 shadow-soft" : "border-line bg-white hover:border-gotrip-200 hover:bg-surface"}`}
+                      aria-pressed={isActive}
+                    >
+                      <img
+                        src={type.food_img}
+                        alt={type.name || "Food category"}
+                        className="h-40 w-full rounded-xl object-contain"
+                        loading="lazy"
+                      />
+                      <div className="px-1 py-2">
+                        <p className="text-sm font-bold uppercase tracking-wide text-gotrip-700">
+                          {type.name}
+                        </p>
+                        <p className="mt-1 text-xs font-semibold text-muted">
+                          {type.foods_type?.length || 0} dishes
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
 
-                return (
-                  <motion.div
-                    key={type.id}
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.6, delay: i * 0.1 }}
-                    className={`flex flex-col md:flex-row items-center gap-6 sm:gap-10 ${
-                      isEven ? "md:flex-row" : "md:flex-row-reverse"
-                    }`}
-                  >
-                    {/* Food Type Circle */}
-                    <div className="flex-shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleTypeClick(type)}
-                        onKeyDown={(e) => handleKeyDown(e, type)}
-                        aria-pressed={isActive}
-                        aria-label={`${type.name} food type`}
-                        className={`relative rounded-full border-4 transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 focus-visible:ring-offset-2 cursor-pointer
-                          w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64
-                          ${
-                            isActive
-                              ? "border-y-red-600 border-x-amber-400 scale-105 shadow-xl"
-                              : "border-amber-400 hover:border-amber-500 hover:scale-105 hover:shadow-lg"
-                          }`}
+          <div className="space-y-5">
+            {(foodTypes || [])
+              .filter((type) => activeTypeId === type.id)
+              .map((type) => (
+                <div key={type.id} className="premium-card bg-white p-5 sm:p-7">
+                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                    <div>
+                      <p className="text-sm font-bold uppercase tracking-wide text-gotrip-700">
+                        Menu section
+                      </p>
+                      <h2 className="mt-2 text-2xl font-black tracking-tight text-ink sm:text-3xl">
+                        {type.name}
+                      </h2>
+                    </div>
+                    <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-700">
+                      Fresh today
+                    </span>
+                  </div>
+
+                  <div className="mt-6 divide-y divide-line">
+                    {(type.foods_type || []).map((food) => (
+                      <article
+                        key={food.id}
+                        className="grid gap-5 py-6 first:pt-0 sm:grid-cols-[10rem_1fr]"
                       >
                         <img
-                          src={type.food_img}
-                          alt={type.name || "Food type"}
-                          className="w-full h-full rounded-full object-cover"
+                          src={food.food_img}
+                          alt={food.name}
+                          className="h-32 w-full rounded-2xl object-contain sm:h-full"
                           loading="lazy"
                         />
-                      </button>
-                    </div>
-
-                    {/* Food Type Details */}
-                    <AnimatePresence mode="wait">
-                      {isActive && (
-                        <motion.div
-                          key={type.id}
-                          initial={{ opacity: 0, x: isEven ? -40 : 40 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: isEven ? -20 : 20 }}
-                          transition={{ duration: 0.4 }}
-                          className="flex-1 w-full"
-                        >
-                          <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
-                            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">
-                              {type.name}
-                            </h2>
-                            <div className="space-y-6">
-                              {type.foods_type?.map((food) => (
-                                <div
-                                  key={food.id}
-                                  className="pb-6 border-b border-gray-100 last:border-0 last:pb-0"
-                                >
-                                  <h3 className="text-lg font-bold text-gray-800 mb-2">
-                                    {food.name}
-                                  </h3>
-
-                                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                    <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                                      {food.food_content?.map((c, idx) => (
-                                        <React.Fragment key={c.name || idx}>
-                                          {c.name}
-                                          {idx < (food.food_content?.length || 0) - 1 && ", "}
-                                        </React.Fragment>
-                                      ))}
-                                    </p>
-                                  </div>
-
-                                  <div className="flex items-center justify-between mt-4">
-                                    <span className="text-lg sm:text-xl font-bold text-emerald-600">
-                                      ${food.price}
+                        <div className="flex flex-col justify-center">
+                          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                            <div>
+                              <h3 className="text-lg font-black tracking-tight text-ink sm:text-xl">
+                                {food.name}
+                              </h3>
+                              <p className="mt-1.5 text-sm leading-6 text-muted">
+                                {(food.food_content || []).map(
+                                  (content, idx) => (
+                                    <span key={`${content.name}-${idx}`}>
+                                      {content.name}
+                                      {idx < (food.food_content?.length || 0) - 1 ? ", " : ""}
                                     </span>
-                                    <button
-                                      type="button"
-                                      onClick={() => openModal(food)}
-                                      className="relative inline-flex items-center justify-center px-5 py-2.5 sm:px-6 sm:py-3 overflow-hidden font-medium text-white bg-red-500 rounded-xl group transition-all duration-300 hover:bg-red-600 hover:shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-red-300"
-                                    >
-                                      <span className="absolute top-0 right-0 inline-block w-4 h-4 transition-all duration-500 ease-in-out bg-red-700 rounded group-hover:-mr-4 group-hover:-mt-4">
-                                        <span className="absolute top-0 right-0 w-5 h-5 rotate-45 translate-x-1/2 -translate-y-1/2 bg-white" />
-                                      </span>
-                                      <span className="absolute bottom-0 left-0 w-full h-full transition-all duration-500 ease-in-out delay-200 -translate-x-full translate-y-full bg-red-600 rounded-2xl group-hover:mb-12 group-hover:translate-x-0" />
-                                      <span className="relative transition-colors duration-200">
-                                        Detail
-                                      </span>
-                                    </button>
-                                  </div>
-                                </div>
-                              ))}
+                                  ),
+                                )}
+                              </p>
                             </div>
+                            <p className="text-xl font-black text-ink sm:text-2xl">
+                              ${food.price}
+                            </p>
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
-                );
-              })}
-            </div>
-          ) : (
-            <p className="text-center text-gray-500 py-12">No food types available</p>
-          )}
-        </div>
+                          <div className="mt-4 flex flex-col gap-2 sm:mt-3 sm:flex-row">
+                            <button
+                              type="button"
+                              onClick={() => openModal(food)}
+                              className="btn-secondary btn-xs flex-1"
+                            >
+                              View Details
+                            </button>
 
-        {/* Food Modal */}
-        <div className="relative">
-          <AnimatePresence>
-            {isModalOpen && selectedFood && (
-              <Food
-                food={selectedFood}
-                addToOrder={addToOrder}
-                condition={true}
-                user={user}
-              >
-                <button
-                  type="button"
-                  onClick={closeModal}
-                  className="absolute -left-8 sm:-left-10 md:-left-12 top-2 text-gray-500 hover:text-gray-700 transition-colors z-10"
-                  aria-label="Close food details"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-              </Food>
+                            {!user && (
+                              // <button
+                              //   type="button"
+                              //   onClick={() => openModal(food)}
+                              //   className="btn-primary btn-xs flex-1"
+                              // >
+                              //   Order Now
+                              // </button>
+                            // ) : (
+                              <a href="/login" className="btn-primary btn-xs flex-1 text-center">
+                                Login to Order
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ))}
+
+            {!(foodTypes || []).find((type) => type.id === activeTypeId) && (
+              <div className="premium-card p-10 text-center">
+                <p className="text-lg font-bold text-muted">
+                  Select a category to view dishes
+                </p>
+              </div>
             )}
-          </AnimatePresence>
+          </div>
         </div>
       </div>
-    </div>
+
+      {selectedFood && (
+        <Food
+          food={selectedFood}
+          condition={true}
+          user={user}
+          onClose={closeModal}
+        />
+      )}
+    </section>
   );
 };
 

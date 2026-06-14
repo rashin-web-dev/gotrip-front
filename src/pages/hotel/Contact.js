@@ -1,220 +1,123 @@
-
-import { TEInput, TERipple } from "tw-elements-react";
 import { useAddMessageMutation } from "../../redux/services/hotel/hotelAPI";
 import { useFormik } from "formik";
 import { useNavigate } from "react-router-dom";
 import Swal from 'sweetalert2';
 
+export default function Contact() {
+  const [addMessage, { error, isError }] = useAddMessageMutation();
+  const navigate = useNavigate();
 
+  const form = useFormik({
+    initialValues: {
+      name: "", family: "", mobile_number: "",
+      email: "", subject: "", message: ""
+    },
+    onSubmit: async (values, { setSubmitting, resetForm }) => {
+      if (isError) {
+        Swal.fire({ icon: 'error', text: error?.data || 'Unable to send message.' });
+        setSubmitting(false);
+        return;
+      }
 
+      const response = await addMessage({
+        first_name: values.name,
+        last_name: values.family,
+        email: values.email,
+        mobile_number: values.mobile_number,
+        subject: values.subject,
+        message: values.message,
+      });
 
+      if (response?.data) {
+        Swal.fire({ icon: 'success', text: response.data.message, timer: 1800, showConfirmButton: false });
+        resetForm();
+        navigate('/');
+      } else {
+        Swal.fire({ icon: 'warning', text: response?.error?.data || 'Unable to send message.' });
+      }
 
+      setTimeout(() => setSubmitting(false), 300);
+    },
+    validate: (values) => {
+      const errors = {};
+      if (!values.name) errors.name = 'Name is required';
+      if (!values.family) errors.family = 'Family name is required';
+      if (!values.mobile_number) errors.mobile_number = 'Mobile number is required';
+      if (!values.email) errors.email = 'Email is required';
+      if (!values.subject) errors.subject = 'Subject is required';
+      if (!values.message) errors.message = 'Message is required';
+      return errors;
+    }
+  });
 
-export default function UpdateUser() {
+  const fieldClass = (name) => `field ${form.errors[name] && form.touched[name] ? 'border-red-300 ring-4 ring-red-50' : ''}`;
 
-    const [addMessage, { error, isError }] = useAddMessageMutation();
-    const navigate = useNavigate();
-    const form = useFormik({
-        initialValues: {
-            name: "", family: "", mobile_number: "",
-            email: "", subject: "", message: ""
-        },
+  return (
+    <section className="bg-surface py-12 sm:py-16">
+      <div className="section-shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+        <div className="premium-card bg-slate-950 p-8 text-white">
+          <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-black uppercase tracking-[0.2em]">Support</span>
+          <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-5xl">We are here to help you book with confidence.</h1>
+          <p className="mt-5 text-lg leading-8 text-slate-300">Questions about rooms, restaurant reservations, payments, or account details? Send us a message and our team will follow up quickly.</p>
 
-        onSubmit: async (values, { setSubmitting, resetForm }) => {
-            console.log('gggg')
-            console.log(form.isSubmitting)
-            console.log(values);
-            if (isError) {
-                console.log(error.data.json())
-            }
-            else {
-                const response = await addMessage({
-                    first_name: values.name,
-                    last_name: values.family,
-                    email: values.email,
-                    mobile_number: values.mobile_number,
-                    subject: values.subject,
-                    message: values.message,
-                });
-                console.log(response)
-                if (response.data) {
-                    console.log(response.data.user)
-
-                    Swal.fire({
-                        icon: 'success',
-                        // title: 'Yes...',
-                        text: response.data.message
-                        // footer: '<a href="">Why do I have this issue?</a>'
-                    })
-                    
-                    navigate('/');
-
-                    setTimeout(() => {
-                        setSubmitting(false)
-                    }, 2000);
-                } else {
-                    Swal.fire({
-                        icon: 'warning',
-                        // title: 'Yes...',
-                        text: response.error.data,
-                    })
-                }
-                resetForm()
-
-
-            }
-
-        },
-        validate: (values) => {
-            const errors = {};
-            if (!values.name) {
-                errors.name = 'write your name please'
-            } else if (values.name.length < 2) {
-                errors.name = 'complete your name'
-            }
-            if (!values.family) {
-                errors.family = 'write your family please'
-            } else if (values.name.length < 2) {
-                errors.family = 'complete your family'
-            }
-            if (!values.mobile_number) {
-                errors.mobile_number = 'we need your mobile_number'
-
-            }
-            if (!values.email) {
-                errors.email = 'we need your email number'
-
-            }
-            if (!values.subject) {
-                errors.subject = 'write a subject please'
-
-            }
-            if (!values.message) {
-                errors.message = 'write the message please'
-
-            }
-
-
-
-            return errors
-        }
-    })
-
-
-    return (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 my-12">
-            <div className="h-full">
-                {/* <!-- Left column container with background--> */}
-                <div className="g-6 flex h-full flex-wrap items-center justify-center lg:justify-between">
-                    <div className="shrink-1 mb-12 grow-0 basis-auto md:mb-0 md:w-9/12 md:shrink-0 lg:w-6/12 xl:w-6/12">
-                        <img
-                            src="https://tecdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
-                            className="w-full"
-                            alt="Sample"
-                        />
-                    </div>
-
-                    {/* <!-- Right column container --> */}
-                    <div className="mb-12 md:mb-0 md:w-8/12 lg:w-5/12 xl:w-5/12 mt-5">
-                        <form id='my-form' onSubmit={form.handleSubmit}>
-
-                            {/* <!-- name input --> */}
-                            <TEInput
-                                type="text"
-                                label="Name"
-                                size="lg"
-                                className="mb-6"
-                                name="name"
-                                value={form.values.name}
-                                onChange={form.handleChange}
-                                onBlur={form.handleBlur}
-                            ></TEInput>
-                            {form.errors.name && form.touched.name &&
-                                <span className=" relative top-[-1.5rem] text-[#e34543]">{form.errors.name}</span>}
-                            {/* <!-- Family input --> */}
-                            <TEInput
-                                type="text"
-                                label="Family"
-                                size="lg"
-                                className="mb-6"
-                                name="family"
-                                value={form.values.family}
-                                onChange={form.handleChange}
-                                onBlur={form.handleBlur}
-                            ></TEInput>
-                            {form.errors.family && form.touched.family &&
-                                <span className=" relative top-[-1.5rem] text-[#e34543]">{form.errors.family}</span>}
-                            {/* <!-- Mobile input --> */}
-                            <TEInput
-                                type="text"
-                                label="Mobile Number"
-                                size="lg"
-                                className="mb-3"
-                                name="mobile_number"
-                                value={form.values.mobile_number}
-                                onChange={form.handleChange}
-                                onBlur={form.handleBlur}
-                            ></TEInput>
-                            {form.errors.mobile_number && form.touched.mobile_number &&
-                                <span className=" relative top-[-0.9rem] text-[#e34543]">{form.errors.mobile_number}</span>}
-                            {/* <!-- Email input --> */}
-                            <TEInput
-                                type="email"
-                                label="Email"
-                                size="lg"
-                                className="mb-6"
-                                name="email"
-                                value={form.values.email}
-                                onChange={form.handleChange}
-                                onBlur={form.handleBlur}
-                            ></TEInput>
-                            {form.errors.email && form.touched.email &&
-                                <span className=" relative top-[-1.5rem] text-[#e34543]">{form.errors.email}</span>}
-
-                            {/* <!-- subject input --> */}
-                            <TEInput
-                                type="text"
-                                label="Subject"
-                                size="lg"
-                                className="mb-6"
-                                name="subject"
-                                value={form.values.subject}
-                                onChange={form.handleChange}
-                                onBlur={form.handleBlur}
-                            ></TEInput>
-                            {form.errors.subject && form.touched.subject &&
-                                <span className=" relative top-[-1.5rem] text-[#e34543]">{form.errors.subject}</span>}
-                            {/* <!-- message input --> */}
-                            <TEInput
-                                type="text"
-                                label="Message"
-                                size="lg"
-                                className="mb-6"
-                                name="message"
-                                value={form.values.message}
-                                onChange={form.handleChange}
-                                onBlur={form.handleBlur}
-                            ></TEInput>
-                            {form.errors.message && form.touched.message &&
-                                <span className=" relative top-[-1.5rem] text-[#e34543]">{form.errors.message}</span>}
-                            <div className="text-center lg:text-left">
-                                <TERipple rippleColor="light">
-                                    <button
-                                        type="submit"
-                                        disabled={form.isSubmitting}
-                                        className="inline-block rounded bg-primary px-7 pb-2.5 pt-3 text-sm font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_#3b71ca] transition duration-150 ease-in-out hover:bg-primary-600 hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:bg-primary-600 focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:outline-none focus:ring-0 active:bg-primary-700 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
-                                    >
-                                        {form.isSubmitting ? <span>Loading...</span> : <span>Send</span>}
-
-                                    </button>
-                                </TERipple>
-
-
-                            </div>
-                        </form>
-                    </div>
-                </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            <div className="rounded-3xl bg-white/10 p-5">
+              <p className="text-2xl font-black">24/7</p>
+              <p className="mt-2 text-sm text-slate-300">Support window</p>
             </div>
-        </section>
-    );
+            <div className="rounded-3xl bg-white/10 p-5">
+              <p className="text-2xl font-black">Fast</p>
+              <p className="mt-2 text-sm text-slate-300">Response time</p>
+            </div>
+            <div className="rounded-3xl bg-white/10 p-5 sm:col-span-1">
+              <p className="text-2xl font-black">Trusted</p>
+              <p className="mt-2 text-sm text-slate-300">Booking guidance</p>
+            </div>
+          </div>
+        </div>
+
+        <form onSubmit={form.handleSubmit} className="premium-card bg-white p-6 sm:p-8">
+          <h2 className="text-2xl font-black tracking-tight text-ink">Send a message</h2>
+          <p className="mt-3 leading-7 text-muted">Tell us what you need and we will route your request to the right support channel.</p>
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            <label>
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Name</span>
+              <input className={fieldClass('name')} name="name" value={form.values.name} onChange={form.handleChange} onBlur={form.handleBlur} />
+              {form.errors.name && form.touched.name && <p className="mt-2 text-sm font-bold text-red-500">{form.errors.name}</p>}
+            </label>
+            <label>
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Family</span>
+              <input className={fieldClass('family')} name="family" value={form.values.family} onChange={form.handleChange} onBlur={form.handleBlur} />
+              {form.errors.family && form.touched.family && <p className="mt-2 text-sm font-bold text-red-500">{form.errors.family}</p>}
+            </label>
+            <label>
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Mobile</span>
+              <input className={fieldClass('mobile_number')} name="mobile_number" value={form.values.mobile_number} onChange={form.handleChange} onBlur={form.handleBlur} />
+              {form.errors.mobile_number && form.touched.mobile_number && <p className="mt-2 text-sm font-bold text-red-500">{form.errors.mobile_number}</p>}
+            </label>
+            <label>
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Email</span>
+              <input className={fieldClass('email')} name="email" type="email" value={form.values.email} onChange={form.handleChange} onBlur={form.handleBlur} />
+              {form.errors.email && form.touched.email && <p className="mt-2 text-sm font-bold text-red-500">{form.errors.email}</p>}
+            </label>
+            <label className="sm:col-span-2">
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Subject</span>
+              <input className={fieldClass('subject')} name="subject" value={form.values.subject} onChange={form.handleChange} onBlur={form.handleBlur} />
+              {form.errors.subject && form.touched.subject && <p className="mt-2 text-sm font-bold text-red-500">{form.errors.subject}</p>}
+            </label>
+            <label className="sm:col-span-2">
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Message</span>
+              <textarea className={fieldClass('message')} name="message" rows="5" value={form.values.message} onChange={form.handleChange} onBlur={form.handleBlur} />
+              {form.errors.message && form.touched.message && <p className="mt-2 text-sm font-bold text-red-500">{form.errors.message}</p>}
+            </label>
+          </div>
+
+          <button type="submit" disabled={form.isSubmitting} className="btn-primary mt-6 w-full">
+            Send message
+          </button>
+        </form>
+      </div>
+    </section>
+  );
 }

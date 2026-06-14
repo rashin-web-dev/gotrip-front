@@ -1,406 +1,216 @@
 import React, { useContext, useState } from "react";
-
-// import CurrentUser from '../../CurrentUser';
 import { Link } from "react-router-dom";
 import { useDeleteReservMutation } from "../../redux/services/rooms/reservationAPI";
 import Swal from "sweetalert2";
-import { useUpdateOrderMutation } from "../../redux/services/foods/orderAPI";
-import { useDeleteOrderMutation } from "../../redux/services/foods/orderAPI";
-// import { useGetReservQuery } from '../../redux/services/rooms/reservationAPI';
+import { useUpdateOrderMutation, useDeleteOrderMutation } from "../../redux/services/foods/orderAPI";
 import { useGetCartQuery } from "../../redux/services/userPnael/userPnaelAPI";
 import { BiSolidTrashAlt } from "react-icons/bi";
 import { BiSolidCalendarEdit } from "react-icons/bi";
 import { UserContext } from "../../components/UserContext";
-import { motion } from "framer-motion";
-import {  useSelector } from "react-redux";
 
 function Cart() {
   const { user } = useContext(UserContext);
-  const sliceFoods = useSelector((state) => state.foodOrders.orderList);
-  const {
-    data: cart,
-    isLoading,
-    isError,
-    error,
-    refetch: Cartrefetch,
-  } = useGetCartQuery(user?.id);
+  const { data: cart, isLoading, isError, error, refetch: Cartrefetch } = useGetCartQuery(user?.id);
 
   const [deletedReservationId, setDeletedReservationId] = useState(null);
   const [deleteReserv] = useDeleteReservMutation();
   const [deleteOrder] = useDeleteOrderMutation();
   const [updateOrder] = useUpdateOrderMutation();
-  const totalOrderCost = cart?.orders?.reduce(
-    (sum, order) => sum + order.total_price,
-    0,
-  );
-  const totalOrderCost2 = sliceFoods
-    .filter((order) => order.Client === user?.id)
-    .reduce((sum, order) => sum + order.food.price * order.foods_number, 0);
-  // const totalOrderCost2 = sliceFoods.filter(order=>order.Client === user?.id);
-  console.log("totalOrderCost2");
-  console.log(totalOrderCost2);
-  console.log(sliceFoods);
-  const totalReservCost = cart?.reservations.reduce(
-    (sum, reserv) => sum + reserv.total_price,
-    0,
-  );
+
+  const reservations = cart?.reservations || [];
+  const orders = cart?.orders || [];
+  const totalOrderCost = orders.reduce((sum, order) => sum + (order.total_price || Number(order.food?.price || 0) * Number(order.foods_number || 0)), 0);
+  const totalReservCost = reservations.reduce((sum, reserv) => sum + Number(reserv.total_price || 0), 0);
   const total = totalOrderCost + totalReservCost;
   const taxes = total * 0.05;
+
   const DateDifference = (start_date, end_date) => {
     const startDate = new Date(start_date);
     const endDate = new Date(end_date);
-
     const diffInMilliseconds = Math.abs(endDate - startDate);
-    const diffInDays = Math.ceil(diffInMilliseconds / (1000 * 60 * 60 * 24));
-    return diffInDays;
+    return Math.max(1, Math.ceil(diffInMilliseconds / (1000 * 60 * 60 * 24)));
   };
 
-  // convert 2023-10-04T01:01:06.511311Z to 2023-10-04 01:01:06
   const DateTimeFormat = (originalDateString) => {
-    const formattedDate = new Date(originalDateString).toLocaleString("en-US", {
+    return new Date(originalDateString).toLocaleString("en-US", {
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
       hour: "2-digit",
       minute: "2-digit",
-      second: "2-digit",
     });
-    return formattedDate;
   };
+
   const handleDelete = async (id, action) => {
     if (action === "reservation") {
-      deleteReserv(id);
-      const reservDiv = document.getElementById(`reservDiv_${id}`);
-      reservDiv.style.transition = "opacity 0.3s";
-      reservDiv.style.opacity = 0;
-      await Cartrefetch();
+      await deleteReserv(id);
       setDeletedReservationId(id);
-    } else if (action === "order") {
-      await deleteOrder(id);
-      const orderDiv = document.getElementById(`orderDiv_${id}`);
-      orderDiv.style.transition = "opacity 0.3s";
-      orderDiv.style.opacity = 0;
-      await Cartrefetch();
-    }
-
-    Swal.fire({
-      icon: "success",
-      // title: 'Yes...',
-      text: "Successfully delete",
-      // footer: '<a href="">Why do I have this issue?</a>'
-    });
-  };
-  const changeNumber = async (status, id, foodsNumber) => {
-    console.log(status);
-    console.log(id);
-    console.log(foodsNumber);
-
-    if (status) {
-      try {
-        const response = await updateOrder({
-          id: id,
-          foods_number: foodsNumber + 1,
-          Client: user?.id,
-        });
-
-        Cartrefetch();
-
-        console.log(response);
-      } catch (error) {
-        console.log(error);
-      }
     } else {
-      if (foodsNumber >= 2) {
-        try {
-          const response = await updateOrder({
-            id: id,
-            foods_number: foodsNumber - 1,
-            Client: user?.id,
-          });
+      await deleteOrder(id);
+    }
+    await Cartrefetch();
+    Swal.fire({ icon: "success", text: "Successfully deleted", timer: 1400, showConfirmButton: false, toast: true, position: "top-end" });
+  };
 
-          Cartrefetch();
+  const changeNumber = async (status, id, foodsNumber) => {
+    const nextNumber = status ? foodsNumber + 1 : foodsNumber - 1;
+    if (!status && nextNumber < 1) return;
 
-          console.log(response);
-        } catch (error) {
-          console.log(error);
-        }
-      }
+    try {
+      await updateOrder({ id, foods_number: nextNumber, Client: user?.id });
+      await Cartrefetch();
+    } catch {
+      Swal.fire({ icon: "warning", text: "Unable to update quantity." });
     }
   };
-  // useEffect(() => {
-  //     // updateOrder(queryString.stringify({
-  //     //     id: order.food.id,
-  //     //     foods_number: q
-  //     // }));
-  // }, [updateOrder]);
+
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div className="section-shell py-24 text-center text-muted">Loading cart...</div>;
   }
+
   if (isError) {
+    return <div className="section-shell py-24 text-center text-red-500">Error: {error?.status || error?.message}</div>;
+  }
+
+  if (!reservations.length && !orders.length) {
     return (
-      <div>
-        Error: {error.status} {console.log(error)}
-      </div>
+      <section className="bg-surface py-20">
+        <div className="section-shell">
+          <div className="premium-card p-10 text-center">
+            <h1 className="section-title">Your cart is empty</h1>
+            <p className="section-copy mx-auto">Add a room reservation or restaurant order to start building your trip.</p>
+            <div className="flex justify-center gap-3">
+              <Link to="/rooms" className="btn-primary">Browse rooms</Link>
+              <Link to="/foods" className="btn-secondary">Explore dining</Link>
+            </div>
+          </div>
+        </div>
+      </section>
     );
   }
 
   return (
-    <div>
-      <div className="bg-gray-100 h-auto py-8 font-Barlow-Regular mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row gap-6">
-            <div className="flex-1 mt-5">
-                {/* {console.log(reservation)} */}
-                <div className="">
-<div className="bg-white rounded-lg shadow-md p-6 mb-4">
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-sm sm:text-base">
-                      <thead>
-                        <tr>
-                          <th className="text-center font-semibold">Room</th>
-                          <th className="text-center font-semibold">Cost</th>
-                          <th className="text-center font-semibold">
-                            Entry Date
-                          </th>
-                          <th className="text-center font-semibold">
-                            Exit Date
-                          </th>
-                          <th className="text-center font-semibold">guests</th>
-                          <th className="text-center font-semibold">Days</th>
-                          <th className="text-center font-semibold">
-                            Total Cost
-                          </th>
-                          <th className="text-center font-semibold">Edit</th>
-                          <th className="text-center font-semibold">Delete</th>
+    <section className="bg-surface py-12 sm:py-16">
+      <div className="section-shell">
+        <div className="mb-8">
+          <span className="eyebrow">Checkout cart</span>
+          <h1 className="section-title mt-5">Review your trip</h1>
+          <p className="section-copy">A single place to manage hotel stays, dining orders, quantities, and totals.</p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
+          <div className="space-y-6">
+            {reservations.length > 0 && (
+              <div className="table-shell">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead className="bg-slate-50 text-left text-xs font-black uppercase tracking-wide text-muted">
+                      <tr>
+                        <th className="px-5 py-4">Room</th>
+                        <th className="px-5 py-4">Dates</th>
+                        <th className="px-5 py-4">Guests</th>
+                        <th className="px-5 py-4">Nights</th>
+                        <th className="px-5 py-4">Total</th>
+                        <th className="px-5 py-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {reservations.map((reservation) => (
+                        <tr key={reservation.id} className={deletedReservationId === reservation.id ? 'opacity-0 transition duration-300' : ''}>
+                          <td className="px-5 py-5">
+                            <div className="flex items-center gap-3">
+                              <img className="h-14 w-14 rounded-2xl object-cover" src={reservation.room.main_img} alt={reservation.room.room_name} />
+                              <div>
+                                <p className="font-black text-ink">{reservation.room.room_name}</p>
+                                <p className="text-sm text-muted">${reservation.room.price}/night</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-5 py-5 text-muted">
+                            <p>{reservation.entry_date}</p>
+                            <p>{reservation.exit_date}</p>
+                          </td>
+                          <td className="px-5 py-5 font-bold text-ink">{reservation.persons_number}</td>
+                          <td className="px-5 py-5 font-bold text-ink">{DateDifference(reservation.entry_date, reservation.exit_date)}</td>
+                          <td className="px-5 py-5 font-black text-ink">${DateDifference(reservation.entry_date, reservation.exit_date) * reservation.room.price}</td>
+                          <td className="px-5 py-5">
+                            <div className="flex justify-end gap-2">
+                              <Link state={{ data: reservation.room, reservation }} to={`/room/${encodeURIComponent(reservation.room.room_name)}`} className="grid h-10 w-10 place-items-center rounded-full bg-gotrip-50 text-gotrip-700 transition hover:bg-gotrip-100" aria-label="Edit reservation">
+                                <BiSolidCalendarEdit />
+                              </Link>
+                              <button type="button" onClick={() => handleDelete(reservation.id, "reservation")} className="grid h-10 w-10 place-items-center rounded-full bg-red-50 text-red-600 transition hover:bg-red-100" aria-label="Delete reservation">
+                                <BiSolidTrashAlt />
+                              </button>
+                            </div>
+                          </td>
                         </tr>
-                      </thead>
-
-{cart.reservations &&
-                         cart.reservations.map((reservation) => (
-                           <motion.tbody
-                             key={reservation.id}
-                             initial={{ opacity: 0, x: -60 }}
-                             animate={{
-                               opacity:
-                                 reservation.id === deletedReservationId ? 0 : 1,
-                               x:
-                                 reservation.id === deletedReservationId
-                                   ? -100
-                                   : 0,
-                             }}
-                             transition={{ duration: 0.5 }}
-                             className="text-center"
-                             id={`reservDiv_${reservation.id}`}
-                           >
-                             <tr>
-                               <td className="py-4">
-                                 <div className="flex items-center flex-col align-middle">
-                                   <img
-                                     className="h-16 w-16 m-auto rounded-sm"
-                                     src={`${reservation.room.main_img}`}
-                                     alt="Product_image"
-                                   />
-                                   <span className="font-semibold">
-                                     {reservation.room.room_name}
-                                   </span>
-                                 </div>
-                               </td>
-                               <td className="py-4">${reservation.room.price}</td>
-                               <td className="py-4">{reservation.entry_date}</td>
-                               <td className="py-4">{reservation.exit_date}</td>
-                               <td className="py-4">{reservation.persons_number}</td>
-                               <td className="py-4">
-                                 {DateDifference(reservation.entry_date, reservation.exit_date)} days
-                               </td>
-                               <td className="py-4">
-                                 ${DateDifference(reservation.entry_date, reservation.exit_date) * reservation.room.price}
-                               </td>
-                               <td className="py-4">
-                                 <Link
-                                   state={{
-                                     data: reservation.room,
-                                     reservation: reservation,
-                                   }}
-                                   to={`/room/${encodeURIComponent(reservation.room.room_name)}`}
-                                   className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
-                                 >
-                                   <BiSolidCalendarEdit style={{ margin: "auto" }} />
-                                 </Link>
-                               </td>
-                               <td
-                                 onClick={() => handleDelete(reservation.id, "reservation")}
-                                 className="py-4 cursor-pointer m-auto"
-                               >
-                                 <BiSolidTrashAlt style={{ margin: "auto" }} />
-                               </td>
-                             </tr>
-                           </motion.tbody>
-                          ))}
-                       </table>
-                     </div>
-                   </div>
-
-                 <div className="">
-                  <div className="bg-white rounded-lg shadow-md p-6 mb-4">
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-sm sm:text-base">
-                        <thead>
-                          <tr>
-                            <th className="text-center font-semibold">Food</th>
-                            <th className="text-center font-semibold">Price</th>
-                            <th className="text-center font-semibold">Quantity</th>
-                            <th className="text-center font-semibold">Order Date</th>
-                            <th className="text-center font-semibold">Total</th>
-                            <th className="text-center font-semibold">Delete</th>
-                          </tr>
-                        </thead>
-                        {cart.orders &&
-                          cart.orders.map((order) => (
-                            <motion.tbody
-                              key={order.id}
-                              initial={{ opacity: 0, x: -60 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ duration: 0.5 }}
-                              className="text-center"
-                              id={`orderDiv_${order.id}`}
-                            >
-                              <tr>
-                                <td className="py-4">
-                                  <div className="flex items-center flex-col align-middle">
-                                    <img
-                                      className="h-16 w-16 m-auto"
-                                      src={`${order.food.food_img}`}
-                                      alt="Product_image"
-                                    />
-                                    <span className="font-semibold">{order.food.name}</span>
-                                  </div>
-                                </td>
-                                <td className="py-4">${order.food.price}</td>
-                                <td className="py-4">
-                                  <div className="flex items-center justify-center align-middle">
-                                    <button
-                                      onClick={() => changeNumber(false, order.id, order.foods_number)}
-                                      className="border rounded-md py-2 px-4 mr-2"
-                                    >
-                                      -
-                                    </button>
-                                    <span className="text-center w-8">{order.foods_number}</span>
-                                    <button
-                                      onClick={() => changeNumber(true, order.id, order.foods_number)}
-                                      className="border rounded-md py-2 px-4 ml-2"
-                                    >
-                                      +
-                                    </button>
-                                  </div>
-                                </td>
-                                <td className="py-4">{DateTimeFormat(order.order_date)}</td>
-                                <td className="py-4">${order.food.price * order.foods_number}</td>
-                                <td
-                                  onClick={() => handleDelete(order.id, "order")}
-                                  className="py-4 cursor-pointer m-auto"
-                                >
-                                  <BiSolidTrashAlt style={{ margin: "auto" }} />
-                                </td>
-                              </tr>
-                            </motion.tbody>
-                           ))}
-                       </table>
-                     </div>
-                   </div>
-
-                 <div className="">
-                  <div className="bg-white rounded-lg shadow-md p-6 mb-4">
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-sm sm:text-base">
-                        <thead>
-                          <tr>
-                            <th className="text-center font-semibold">Food</th>
-                            <th className="text-center font-semibold">Price</th>
-                            <th className="text-center font-semibold">Quantity</th>
-                            <th className="text-center font-semibold">Order Date</th>
-                            <th className="text-center font-semibold">Total</th>
-                            <th className="text-center font-semibold">Delete</th>
-                          </tr>
-                        </thead>
-                        {cart.orders &&
-                          cart.orders.map((order) => (
-                            <motion.tbody
-                              key={order.id}
-                              initial={{ opacity: 0, x: -60 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ duration: 0.5 }}
-                              className="text-center"
-                              id={`orderDiv_${order.id}`}
-                            >
-                              <tr>
-                                <td className="py-4">
-                                  <div className="flex items-center flex-col align-middle">
-                                    <img
-                                      className="h-16 w-16 m-auto"
-                                      src={`${order.food.food_img}`}
-                                      alt="Product_image"
-                                    />
-                                    <span className="font-semibold">{order.food.name}</span>
-                                  </div>
-                                </td>
-                                <td className="py-4">${order.food.price}</td>
-                                <td className="py-4">
-                                  <div className="flex items-center justify-center align-middle">
-                                    <button
-                                      onClick={() => changeNumber(false, order.id, order.foods_number)}
-                                      className="border rounded-md py-2 px-4 mr-2"
-                                    >
-                                      -
-                                    </button>
-                                    <span className="text-center w-8">{order.foods_number}</span>
-                                    <button
-                                      onClick={() => changeNumber(true, order.id, order.foods_number)}
-                                      className="border rounded-md py-2 px-4 ml-2"
-                                    >
-                                      +
-                                    </button>
-                                  </div>
-                                </td>
-                                <td className="py-4">{DateTimeFormat(order.order_date)}</td>
-                                <td className="py-4">${order.food.price * order.foods_number}</td>
-                                <td
-                                  onClick={() => handleDelete(order.id, "order")}
-                                  className="py-4 cursor-pointer m-auto"
-                                >
-                                  <BiSolidTrashAlt style={{ margin: "auto" }} />
-                                </td>
-                              </tr>
-                            </motion.tbody>
-                          ))}
-                      </table>
-                    </div>
-                  </div>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
+            )}
 
-              <div className="w-full lg:w-80">
-                  <div className="bg-gray-100 rounded-lg shadow-md p-6 mb-4">
-                    <h2 className="text-xl font-bold mb-3">Order Summary</h2>
-                    <div className="flex justify-between mb-2">
-                      <span>Subtotal</span>
-                      <span>${total}</span>
-                    </div>
-                    <div className="flex justify-between mb-2">
-                      <span>Taxes</span>
-                      <span>${taxes}</span>
-                    </div>
-                    <div className="flex justify-between font-bold">
-                      <span>Total</span>
-                      <span>${total + taxes}</span>
-                    </div>
-                  </div>
+            {orders.length > 0 && (
+              <div className="table-shell">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead className="bg-slate-50 text-left text-xs font-black uppercase tracking-wide text-muted">
+                      <tr>
+                        <th className="px-5 py-4">Dish</th>
+                        <th className="px-5 py-4">Price</th>
+                        <th className="px-5 py-4">Quantity</th>
+                        <th className="px-5 py-4">Ordered</th>
+                        <th className="px-5 py-4">Total</th>
+                        <th className="px-5 py-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {orders.map((order) => (
+                        <tr key={order.id}>
+                          <td className="px-5 py-5">
+                            <div className="flex items-center gap-3">
+                              <img className="h-14 w-14 rounded-2xl object-cover" src={order.food.food_img} alt={order.food.name} />
+                              <p className="font-black text-ink">{order.food.name}</p>
+                            </div>
+                          </td>
+                          <td className="px-5 py-5 text-muted">${order.food.price}</td>
+                          <td className="px-5 py-5">
+                            <div className="inline-flex items-center rounded-2xl bg-slate-100 p-1">
+                              <button type="button" onClick={() => changeNumber(false, order.id, order.foods_number)} className="grid h-8 w-8 place-items-center rounded-xl font-black text-ink transition hover:bg-white">−</button>
+                              <span className="w-8 text-center text-sm font-black">{order.foods_number}</span>
+                              <button type="button" onClick={() => changeNumber(true, order.id, order.foods_number)} className="grid h-8 w-8 place-items-center rounded-xl font-black text-ink transition hover:bg-white">+</button>
+                            </div>
+                          </td>
+                          <td className="px-5 py-5 text-muted">{DateTimeFormat(order.order_date)}</td>
+                          <td className="px-5 py-5 font-black text-ink">${order.food.price * order.foods_number}</td>
+                          <td className="px-5 py-5 text-right">
+                            <button type="button" onClick={() => handleDelete(order.id, "order")} className="grid h-10 w-10 place-items-center rounded-full bg-red-50 text-red-600 transition hover:bg-red-100" aria-label="Delete order">
+                              <BiSolidTrashAlt />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
-            </div>
+            )}
           </div>
+
+          <aside className="h-fit premium-card bg-white p-6">
+            <h2 className="text-xl font-black tracking-tight text-ink">Order summary</h2>
+            <div className="mt-6 space-y-4 text-sm">
+              <div className="flex justify-between text-muted"><span>Subtotal</span><span>${total}</span></div>
+              <div className="flex justify-between text-muted"><span>Service tax</span><span>${taxes}</span></div>
+              <div className="border-t border-line pt-4 text-lg font-black text-ink"><div className="flex justify-between"><span>Total</span><span>${total + taxes}</span></div></div>
+            </div>
+            <Link to="/checkout" className="btn-primary mt-6 w-full">Continue checkout</Link>
+            <p className="mt-4 text-xs leading-6 text-muted">Review your selections before completing the reservation.</p>
+          </aside>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

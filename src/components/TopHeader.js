@@ -1,183 +1,84 @@
-import  { useState } from "react";
-import {
-  BiLogoPinterestAlt,
-  BiLogoFacebook,
-  BiLogoLinkedin,
-  BiLogoTwitter,
-} from "react-icons/bi";
-import { Link } from "react-router-dom";
-import { NavLink } from "react-router-dom";
+import { useState } from "react";
+import { BiLogoFacebook, BiLogoLinkedin, BiLogoPinterestAlt, BiLogoTwitter } from "react-icons/bi";
+import { Link, NavLink } from "react-router-dom";
 import { useLogoutUserQuery } from "../redux/services/auth/logoutAPI";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 
-// import BaseHeader from './BaseHeader';
+const socials = [
+  { icon: BiLogoTwitter, label: "Twitter" },
+  { icon: BiLogoLinkedin, label: "LinkedIn" },
+  { icon: BiLogoFacebook, label: "Facebook" },
+  { icon: BiLogoPinterestAlt, label: "Pinterest" },
+];
 
 const TopHeader = ({ user, handleUserChange }) => {
   const { refetch } = useLogoutUserQuery();
-  const [isTwitterHovered, setIsTwitterHovered] = useState(false);
-  const [isLinkedinHovered, setIsLinkedinHovered] = useState(false);
-  const [isFacebookHovered, setIsFacebookHovered] = useState(false);
-  const [isPinterestHovered, setIsPinterestHovered] = useState(false);
-  // const [user, setUser] = useState(null);
   const navigate = useNavigate();
-
-  const handleTwitterHover = () => {
-    setIsTwitterHovered(!isTwitterHovered);
-  };
-
-  const handleLinkedinHover = () => {
-    setIsLinkedinHovered(!isLinkedinHovered);
-  };
-
-  const handleFacebookHover = () => {
-    setIsFacebookHovered(!isFacebookHovered);
-  };
-
-  const handlePinterestHover = () => {
-    setIsPinterestHovered(!isPinterestHovered);
-  };
-
-  const innerStyle = {
-    animation: "flip 2s ",
-    transformStyle: "preserve-3d",
-    transition: "transform 3s ease-in-out",
-  };
-  // useEffect(() => {
-  //     // const storedData = localStorage.getItem('user');
-  //     // const parsedData = JSON.parse(storedData);
-  //     // setUser(parsedData);
-  //     window.addEventListener('scroll', isSticky);
-  //     return () => {
-  //         window.removeEventListener('scroll', isSticky);
-  //     };
-  // }, []);
-  /* Method that will fix header after a specific scrollable */
-  // const isSticky = (e) => {
-  //     const header = document.querySelector('#header');
-  //     const scrollTop = window.scrollY;
-  //     if (scrollTop >= 50) {
-  //         header.classList.add('wiggle', 'sticky', 'top-0');
-  //     } else {
-  //         header.classList.remove('wiggle', 'sticky', 'top-0');
-  //     }
-  // };
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const logoutHandle = async () => {
     refetch();
     localStorage.removeItem("user");
-    await handleUserChange();
+    handleUserChange?.(null);
     const Toast = Swal.mixin({
       toast: true,
       position: "top-end",
       showConfirmButton: false,
       timer: 3000,
       timerProgressBar: true,
-      didOpen: (toast) => {
-        toast.addEventListener("mouseenter", Swal.stopTimer);
-        toast.addEventListener("mouseleave", Swal.resumeTimer);
-      },
     });
     Toast.fire({
       icon: "success",
-      title: "You have logout successfully",
+      title: "You have logged out successfully",
     });
     navigate("/");
-    window.location.reload();
   };
 
   return (
-    <div id="header" className="w-full z-[99] fixed">
-      <div className="  bg-slate-900 ">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex flex-wrap justify-between items-center">
-          <div className="flex font-Barlow-Regular text-sm child:cursor-pointer text-gray-50 items-center gap-7">
-            {user && user ? (
-              <li className="relative group list-none">
-                <NavLink
-                  exact="true"
-                  className=" text-white mb-[69px] hover:text-[#264247] text-sm sm:text-base "
-                >
-                  <h2>
-                    {user?.name} {user?.family}
-                  </h2>
-                </NavLink>
-                {/* <a  className="text-black hover:text-[#264247]">PAGES</a> */}
-                <ul
-                  className=" bg-slate-900 pt-[0.8rem] z-[99] absolute  w-40   hidden space-y-4  group-hover:block child:list-none text-center  mb-4 
-                                          [&>*:first-child]:w-40 [&>*:first-child]:pt-8 [&>*:first-child]:border-[#c7cacf] [&>*:first-child]:border-t-[5px] [&>*:last-child]:pb-8"
-                >
-                  <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <li className="hover:text-amber-400">
-                      <NavLink exact="true" to="/dashboard">
-                        Dashboard
-                      </NavLink>
-                    </li>
-                    {/* <li><NavLink exact='true' to={`/cart/${user?.id}`}>Cart</NavLink></li> */}
-                    <li className="hover:text-amber-400">
-                      <NavLink exact="true" to={`/cart`}>
-                        Cart
-                      </NavLink>
-                    </li>
-                    <li className="hover:text-amber-400">
-                      <NavLink exact="true" to="/favorites">
-                        Favorites
-                      </NavLink>
-                    </li>
-                    <li
-                      className=" cursor-pointer hover:text-amber-400"
-                      onClick={logoutHandle}
-                    >
-                      Log Out
-                    </li>
-                  </motion.div>
-                </ul>
-              </li>
-            ) : (
-              <>
-                <Link to="./register">Register</Link>
-                <Link to="./login">Login</Link>
-              </>
-            )}
-          </div>
+    <div className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/95 text-white backdrop-blur-xl">
+      <div className="section-shell flex h-14 items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3 text-sm">
+          {user ? (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-semibold text-slate-100 transition hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/10"
+                aria-expanded={menuOpen}
+              >
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                <span className="max-w-[12rem] truncate">{user?.name} {user?.family}</span>
+              </button>
 
-          <div className="flex items-center gap-2 sm:gap-4 child-hover:cursor-pointer text-gray-50 child-hover:text-[#fd7e14]">
-            <div
-              style={isTwitterHovered ? innerStyle : {}}
-              onMouseEnter={handleTwitterHover}
-              className="text-xs sm:text-sm"
-            >
-              <BiLogoTwitter className="w-4 h-4 sm:w-5 sm:h-5" />
+              {menuOpen && (
+                <div className="absolute left-0 top-full mt-2 w-48 overflow-hidden rounded-2xl border border-white/10 bg-slate-900 py-2 shadow-2xl">
+                  <NavLink to="/dashboard" onClick={() => setMenuOpen(false)} className="block px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10">Dashboard</NavLink>
+                  <NavLink to="/cart" onClick={() => setMenuOpen(false)} className="block px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10">Cart</NavLink>
+                  <NavLink to="/favorites" onClick={() => setMenuOpen(false)} className="block px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10">Favorites</NavLink>
+                  <button type="button" onClick={logoutHandle} className="block w-full px-4 py-2.5 text-left text-sm font-semibold text-coral transition hover:bg-white/10">Log Out</button>
+                </div>
+              )}
             </div>
-            <div
-              style={isLinkedinHovered ? innerStyle : {}}
-              onMouseEnter={handleLinkedinHover}
-              className="text-xs sm:text-sm"
-            >
-              <BiLogoLinkedin className="w-4 h-4 sm:w-5 sm:h-5" />
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link to="/register" className="rounded-full px-3 py-1.5 text-sm font-bold text-slate-200 transition hover:bg-white/10">Register</Link>
+              <Link to="/login" className="rounded-full bg-white px-3 py-1.5 text-sm font-bold text-slate-950 transition hover:bg-slate-100">Login</Link>
             </div>
-            <div
-              style={isFacebookHovered ? innerStyle : {}}
-              onMouseEnter={handleFacebookHover}
-              className="text-xs sm:text-sm"
-            >
-              <BiLogoFacebook className="w-4 h-4 sm:w-5 sm:h-5" />
-            </div>
-            <div
-              style={isPinterestHovered ? innerStyle : {}}
-              onMouseEnter={handlePinterestHover}
-              className="text-xs sm:text-sm"
-            >
-              <BiLogoPinterestAlt className="w-4 h-4 sm:w-5 sm:h-5" />
-            </div>
-          </div>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1 text-slate-300" aria-label="Social links">
+          {socials.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a key={item.label} href="#!" aria-label={item.label} className="grid h-8 w-8 place-items-center rounded-full transition hover:bg-white/10 hover:text-white">
+                <Icon className="h-4 w-4" />
+              </a>
+            );
+          })}
         </div>
       </div>
-      {/* <BaseHeader /> */}
     </div>
   );
 };

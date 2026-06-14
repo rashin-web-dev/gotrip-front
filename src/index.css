@@ -1,104 +1,125 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-
-
-.carousel .slider-wrapper{
-    z-index: 90;
-    position: relative;
-}
 @layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
 
-    @font-face {
-        font-family: 'Barlow Regular';
-        src: local('Barlow Regular'), local('Barlow-Regular'),
-            /* url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2'); */
-            url('../public/static/styles/fonts/Barlow/BarlowCondensed-Regular.ttf') format('woff2');
+  body {
+    @apply bg-surface text-ink font-inter;
+    min-width: 320px;
+  }
 
-        font-weight: 400;
-        font-style: normal;
-    }
+  ::selection {
+    @apply bg-gotrip-100 text-gotrip-950;
+  }
 
-    @font-face {
-        font-family: 'Chalk';
-        src: local('Chalk'), local('Chalk'),
-            url('../public/static/styles/fonts/Chalk-Regular.ttf') format('truetype');
+  a {
+    @apply transition-colors duration-200;
+  }
 
-        font-weight: 400;
-        font-style: normal;
-    }
-
-    @font-face {
-        font-family: 'Marker';
-        src: local('Marker'), local('Marker'),
-            url('../public/static/styles/fonts/PermanentMarker-Regular.ttf') format('truetype');
-
-    }
-
-    @font-face {
-        font-family: 'ChalklineOutline';
-        src: local('ChalklineOutline'), local('ChalklineOutline'),
-            url('../public/static/styles/fonts/ChalklineOutline-AjZM.otf') format('otf');
-
-        /* font-style: normal; */
-    }
-
-    @font-face {
-        font-family: 'Kalam-Bold';
-        src: local('Kalam-Bold'), local('Kalam-Bold'),
-            url('../public/static/styles/fonts/Kalam/Kalam-Bold.ttf') format('truetype');
-
-
-    }
-
-    @font-face {
-        font-family: 'Kalam-Light';
-        src: local('Kalam-Light'), local('Kalam-Light'),
-            url('../public/static/styles/fonts/Kalam/Kalam-Light.ttf') format('truetype');
-
-    }
-
-    @font-face {
-        font-family: 'Kalam-Regular';
-        src: local('Kalam-Regular'), local('Kalam-Regular'),
-            url('../public/static/styles/fonts/Kalam/Kalam-Regular.ttf') format('truetype');
-
-
-    }
-
-
-
+  button,
+  input,
+  select,
+  textarea {
+    @apply font-sans;
+  }
 }
 
 @layer components {
-    .leading-paint {
-        line-height: 0.25rem !important;
-    }
+  .section-shell {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-gotrip-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.22em] text-gotrip-700;
+  }
+
+  .display-title {
+    @apply text-4xl font-black tracking-tight text-ink sm:text-5xl lg:text-7xl;
+  }
+
+  .section-title {
+    @apply text-3xl font-black tracking-tight text-ink sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply mt-4 max-w-2xl text-base leading-8 text-muted sm:text-lg;
+  }
+
+  .premium-card {
+    @apply overflow-hidden rounded-3xl border border-white/70 bg-white/90 shadow-card backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-soft;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm font-medium text-ink outline-none transition placeholder:text-muted focus:border-gotrip-400 focus:ring-4 focus:ring-gotrip-100;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gotrip-700 px-5 py-3 text-sm font-bold  shadow-glow transition duration-200 hover:-translate-y-0.5 hover:bg-gotrip-800 focus:outline-none focus:ring-4 focus:ring-gotrip-200 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-line bg-white px-5 py-3 text-sm font-bold text-ink shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-gotrip-200 hover:bg-gotrip-50 focus:outline-none focus:ring-4 focus:ring-gotrip-100 active:translate-y-0;
+  }
+
+  .btn-xs {
+    @apply px-4 py-2 text-xs;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold text-gotrip-700 transition duration-200 hover:bg-gotrip-50 focus:outline-none focus:ring-4 focus:ring-gotrip-100;
+  }
+
+  .table-shell {
+    @apply overflow-hidden rounded-3xl border border-line bg-white shadow-sm;
+  }
+
+  .nav-link {
+    @apply rounded-full px-4 py-2 text-sm font-bold text-muted transition duration-200 hover:bg-gotrip-50 hover:text-gotrip-700;
+  }
+
+  .nav-link-active {
+    @apply bg-gotrip-100 text-gotrip-800;
+  }
+
+  .react-datepicker-wrapper,
+  .react-datepicker__input-container,
+  .react-datepicker__input-container input {
+    @apply w-full;
+  }
+
+  .react-datepicker__input-container input {
+    @apply field min-h-[48px] rounded-2xl;
+  }
 }
 
+.carousel .slider-wrapper {
+  z-index: 90;
+  position: relative;
+}
 
-/* @layer components {
-    .arrow-button {
-        @apply relative inline-block px-4 py-2 bg-gray-300 border-none outline-none cursor-pointer text-lg font-bold;
+.carousel .slide {
+  min-height: 100vh;
+}
 
-        &::before,
-        &::after {
-            @apply content "";
-            @apply absolute top-1/2 transform -translate-y-1/2 w-4 h-4 bg-black;
-        }
+.carousel .control-dots {
+  bottom: 1.5rem;
+}
 
-        &::before {
-            @apply left-4 border-t-2 border-l-2 transform rotate-45;
-        }
+.carousel .control-dots .dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0 0.35rem;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
 
-        &::after {
-            @apply right-4 border-t-2 border-r-2 transform rotate-45;
-        }
-    }
-
-    .arrow-button__text {
-        @apply relative z-10;
-    }
-} */
+.carousel .control-dots .dot.selected {
+  background: #fff;
+  transform: scale(1.25);
+}

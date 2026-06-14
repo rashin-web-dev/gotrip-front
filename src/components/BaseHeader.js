@@ -1,282 +1,84 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+
+const navItems = [
+  { label: "Home", to: "/" },
+  { label: "Rooms", to: "/rooms" },
+  { label: "Foods", to: "/foods" },
+  { label: "Blog", to: "/blog" },
+  { label: "Contact", to: "/contact" },
+];
 
 const BaseHeader = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [openSubmenu, setOpenSubmenu] = useState(null);
 
-  const handleNavClick = () => {
-    setIsOpen(false);
-    setOpenSubmenu(null);
-  };
+  const linkClass = ({ isActive }) =>
+    `nav-link ${isActive ? "nav-link-active" : ""}`;
 
   return (
-    <header className="h-20 w-full bg-white shadow-md sticky top-0 z-50 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center h-full">
-        {/* Logo */}
-        <Link to="/" className="flex items-center">
-          <img
-            src="../../media/logo/logo.png.webp"
-            alt="Gotrip logo"
-            className="h-8 sm:h-10"
-          />
+    <header className="sticky top-14 z-40 w-full border-b border-line/70 bg-white/85 backdrop-blur-xl">
+      <div className="section-shell flex h-20 items-center justify-between gap-4">
+        <Link to="/" className="group flex shrink-0 items-center gap-3" aria-label="GoTrip home">
+          <img src="/media/logo/logo.png.webp" alt="GoTrip logo" className="h-9 w-auto" />
+          <span className="hidden text-lg font-black tracking-tight text-ink xl:block">
+            GoTrip
+          </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
-          <NavLink
-            exact
-            to="/"
-            className={({ isActive }) =>
-              `font-Barlow-Regular font-semibold text-[15px] transition-colors duration-200 ${
-                isActive
-                  ? "text-[#014b85]"
-                  : "text-[#264247] hover:text-[#014b85]"
-              }`
-            }
-          >
-            ABOUT US
-          </NavLink>
-          <NavLink
-            exact
-            to="/blog"
-            className={({ isActive }) =>
-              `font-Barlow-Regular font-semibold text-[15px] transition-colors duration-200 ${
-                isActive
-                  ? "text-[#014b85]"
-                  : "text-[#264247] hover:text-[#014b85]"
-              }`
-            }
-          >
-            BLOG
-          </NavLink>
-
-          <li className="relative group list-none">
-            <NavLink
-              exact
-              to="/pages"
-              className={({ isActive }) =>
-                `font-Barlow-Regular font-semibold text-[15px] transition-colors duration-200 ${
-                  isActive
-                    ? "text-[#014b85]"
-                    : "text-[#264247] hover:text-[#264247]"
-                }`
-              }
-            >
-              PAGES
+        <nav className="hidden flex-1 items-center justify-center gap-1 md:!flex" aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <NavLink key={item.to} to={item.to} className={linkClass} end={item.to === "/"}>
+              {item.label}
             </NavLink>
-            <ul className="pt-5 z-[99] absolute w-48 hidden group-hover:block list-none text-center mb-4 bg-white shadow-lg rounded-lg overflow-hidden border border-gray-100">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <li>
-                  <NavLink
-                    to="/rooms"
-                    className={({ isActive }) =>
-                      `block w-full px-4 py-3 text-sm transition-colors duration-200 ${
-                        isActive
-                          ? "text-[#014b85] bg-blue-50"
-                          : "text-gray-700 hover:text-[#014b85] hover:bg-gray-50"
-                      }`
-                    }
-                  >
-                    Rooms
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink
-                    to="/foods"
-                    className={({ isActive }) =>
-                      `block w-full px-4 py-3 text-sm transition-colors duration-200 ${
-                        isActive
-                          ? "text-[#014b85] bg-blue-50"
-                          : "text-gray-700 hover:text-[#014b85] hover:bg-gray-50"
-                      }`
-                    }
-                  >
-                    Foods
-                  </NavLink>
-                </li>
-              </motion.div>
-            </ul>
-          </li>
-
-          <NavLink
-            exact
-            to="/contact"
-            className={({ isActive }) =>
-              `font-Barlow-Regular font-semibold text-[15px] transition-colors duration-200 ${
-                isActive
-                  ? "text-[#014b85]"
-                  : "text-[#264247] hover:text-[#014b85]"
-              }`
-            }
-          >
-            CONTACT US
-          </NavLink>
+          ))}
         </nav>
 
-        {/* Mobile Menu Button */}
+        <div className="hidden items-center gap-3 xl:flex">
+          <Link to="/rooms" className="btn-secondary">Explore stays</Link>
+          <Link to="/foods" className="btn-primary">Book dining</Link>
+        </div>
+
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg hover:bg-gray-100 transition-colors"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-white text-ink shadow-sm transition hover:bg-gotrip-50 focus:outline-none focus:ring-4 focus:ring-gotrip-100 md:!hidden"
           aria-label="Toggle menu"
           aria-expanded={isOpen}
         >
-          <motion.div
-            animate={isOpen ? "open" : "closed"}
-            className="flex flex-col justify-center items-center w-5 h-5"
-          >
-            <motion.span
-              variants={{
-                closed: { rotate: 0, y: 0 },
-                open: { rotate: 45, y: 6 },
-              }}
-              className="block w-5 h-0.5 bg-gray-700 mb-1"
-            />
-            <motion.span
-              variants={{
-                closed: { opacity: 1 },
-                open: { opacity: 0 },
-              }}
-              className="block w-5 h-0.5 bg-gray-700 mb-1"
-            />
-            <motion.span
-              variants={{
-                closed: { rotate: 0, y: 0 },
-                open: { rotate: -45, y: -6 },
-              }}
-              className="block w-5 h-0.5 bg-gray-700"
-            />
-          </motion.div>
+          <span className="sr-only">Toggle menu</span>
+          <span className="relative h-5 w-5">
+            <span className={`absolute left-0 top-0.5 h-0.5 w-5 rounded-full bg-ink transition duration-200 ${isOpen ? "rotate-45 translate-y-2" : ""}`} />
+            <span className={`absolute left-0 top-2 h-0.5 w-5 rounded-full bg-ink transition duration-200 ${isOpen ? "opacity-0" : ""}`} />
+            <span className={`absolute left-0 top-[14px] h-0.5 w-5 rounded-full bg-ink transition duration-200 ${isOpen ? "-rotate-45 translate-y-[-9px]" : ""}`} />
+          </span>
         </button>
       </div>
 
-      {/* Mobile Navigation */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden overflow-hidden bg-white border-t border-gray-100"
-          >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1">
+      {isOpen && (
+        <nav className="border-t border-line bg-white px-4 pb-4 pt-2 md:!hidden" aria-label="Mobile navigation">
+          <div className="section-shell flex flex-col gap-1">
+            {navItems.map((item) => (
               <NavLink
-                exact
-                to="/"
-                onClick={handleNavClick}
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
-                  `px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-                    isActive
-                      ? "text-[#014b85] bg-blue-50"
-                      : "text-gray-700 hover:bg-gray-50"
+                  `rounded-2xl px-4 py-3 text-sm font-bold transition ${
+                    isActive ? "bg-gotrip-100 text-gotrip-800" : "text-muted hover:bg-gotrip-50 hover:text-gotrip-700"
                   }`
                 }
               >
-                ABOUT US
+                {item.label}
               </NavLink>
-              <NavLink
-                exact
-                to="/blog"
-                onClick={handleNavClick}
-                className={({ isActive }) =>
-                  `px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-                    isActive
-                      ? "text-[#014b85] bg-blue-50"
-                      : "text-gray-700 hover:bg-gray-50"
-                  }`
-                }
-              >
-                BLOG
-              </NavLink>
-
-              <div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenSubmenu(openSubmenu === "pages" ? null : "pages")
-                  }
-                  className="w-full flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50 transition-colors"
-                >
-                  PAGES
-                  <motion.span
-                    animate={{
-                      rotate: openSubmenu === "pages" ? 180 : 0,
-                    }}
-                    transition={{ duration: 0.2 }}
-                    className="text-gray-400"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </motion.span>
-                </button>
-                <AnimatePresence>
-                  {openSubmenu === "pages" && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pl-4 pr-2 py-2 space-y-1">
-                        <NavLink
-                          to="/rooms"
-                          onClick={handleNavClick}
-                          className={({ isActive }) =>
-                            `block px-4 py-2 rounded-lg text-sm transition-colors ${
-                              isActive
-                                ? "text-[#014b85] bg-blue-50"
-                                : "text-gray-600 hover:text-[#014b85] hover:bg-gray-50"
-                            }`
-                          }
-                        >
-                          Rooms
-                        </NavLink>
-                        <NavLink
-                          to="/foods"
-                          onClick={handleNavClick}
-                          className={({ isActive }) =>
-                            `block px-4 py-2 rounded-lg text-sm transition-colors ${
-                              isActive
-                                ? "text-[#014b85] bg-blue-50"
-                                : "text-gray-600 hover:text-[#014b85] hover:bg-gray-50"
-                            }`
-                          }
-                        >
-                          Foods
-                        </NavLink>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <NavLink
-                exact
-                to="/contact"
-                onClick={handleNavClick}
-                className={({ isActive }) =>
-                  `px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-                    isActive
-                      ? "text-[#014b85] bg-blue-50"
-                      : "text-gray-700 hover:bg-gray-50"
-                  }`
-                }
-              >
-                CONTACT US
-              </NavLink>
+            ))}
+            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <Link to="/rooms" onClick={() => setIsOpen(false)} className="btn-secondary">Explore stays</Link>
+              <Link to="/foods" onClick={() => setIsOpen(false)} className="btn-primary">Book dining</Link>
             </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+          </div>
+        </nav>
+      )}
     </header>
   );
 };

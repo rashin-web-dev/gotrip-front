@@ -1,95 +1,69 @@
 import React, { memo } from 'react';
 import { NavLink } from 'react-router-dom';
-import { BiLogoPinterestAlt, BiLogoFacebook, BiLogoLinkedin, BiLogoTwitter, } from "react-icons/bi";
-// BsSuitHeartFill
-import { BsSuitHeartFill } from "react-icons/bs";
+import { BiLogoFacebook, BiLogoLinkedin, BiLogoPinterestAlt, BiLogoTwitter } from "react-icons/bi";
 
-
+const socials = [BiLogoTwitter, BiLogoLinkedin, BiLogoFacebook, BiLogoPinterestAlt];
 
 const Footer = memo(() => {
-    return (
-        // <div className='text-white h-[calc(100vh-7rem)] bg-sky-950'>
-        <div className='text-white h-auto bg-sky-950 relative'>
-            <div className=' child:mt-12 child:mr-5  max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'>
+  const year = new Date().getFullYear();
 
-                <div>
-                    <img className=' mb-5' src='../../media/logo/logo.png.webp' alt='logo' />
-                    <span className=' sm:w-72 block text-slate-300'>Lorem iaspsum doldfor sit amvset, consectetur adipisicing cvelit csed do eiusmod tempor incididucvccnt ut labovre.</span>
-                </div>
-                <div className=''>
-                    <h4 className='text-xl font-semibold mb-8 capitalize font-Barlow-Regular'>Quick Links</h4>
-                    <nav>
-                        <nav className=' block  child:block font-extralight text-slate-300 child:mb-6 '>
-                            <NavLink className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer' exact='true' to='/about'>
-                                <h3>ABOUT US</h3>
-                            </NavLink>
-                            <NavLink className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer' exact='true' to='/package'>
-                                <h3>PACKAGE</h3>
-                            </NavLink>
-                            <NavLink className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer' exact='true' to='/blog'>
-                                <h3>BLOG</h3>
-                            </NavLink>
-                            <li className="relative group list-none">
-                                <NavLink className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer' exact='true' to='/pages'>
-                                    <h3>PAGES</h3>
-                                </NavLink>
-                            </li>
-                            <NavLink exact='true' to='/contact'>CONTACT US</NavLink>
-                        </nav>
-                    </nav>
-                </div>
-                <div className=' child:block'>
-                    <h4 className=' text-xl font-semibold mb-8 capitalize font-Barlow-Regular'>New Foods</h4>
-                    <ul className='child:font-extralight text-slate-300 child:mb-6 '>
-                        <li className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer'>fish</li>
-                        <li className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer'>kabab</li>
-                        <li className='hover:text-orange-500 hover:ml-2  hover:transition ease-out duration-700 cursor-pointer'>pizza</li>
-                    </ul>
-
-                </div>
-                <div className='child:block'>
-                    <h4 className=' text-xl font-semibold mb-8 capitalize font-Barlow-Regular '>Support</h4>
-                    <ul className='child:font-extralight text-slate-300 child:mb-6'>
-                        <li className='hover:text-orange-500 hover:ml-2  hover:transition hover:ease-out duration-700 cursor-pointer'>Frequently Asked Questions</li>
-                        <li className='hover:text-orange-500 hover:ml-2  hover:transition hover:ease-out duration-700 cursor-pointer'>Terms & Conditions</li>
-                        <li className='hover:text-orange-500 hover:ml-2  hover:transition hover:ease-out duration-700 cursor-pointer'>Privacy Policy</li>
-                        <li className='hover:text-orange-500 hover:ml-2  hover:transition hover:ease-out duration-700 cursor-pointer'>Report a Payment Issue</li>
-                    </ul>
-
-                </div>
+  return (
+    <footer className="bg-slate-950 text-white">
+      <div className="section-shell py-16">
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr_0.8fr_0.8fr]">
+          <div>
+            <NavLink to="/" className="flex items-center gap-3" aria-label="GoTrip home">
+              <img src="/media/logo/logo.png.webp" alt="GoTrip logo" className="h-10 w-auto" />
+              <span className="text-xl font-black tracking-tight">GoTrip</span>
+            </NavLink>
+            <p className="mt-5 max-w-sm leading-7 text-slate-300">An all-in-one booking platform for premium hotel stays and restaurant reservations.</p>
+            <div className="mt-6 flex gap-3">
+              {socials.map((Icon, index) => (
+                <a key={index} href="#!" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-slate-200 transition hover:bg-white hover:text-slate-950">
+                  <Icon className="h-5 w-5" />
+                </a>
+              ))}
             </div>
-            <div className=' text-sm flex flex-wrap justify-between max-w-7xl mx-auto px-4 sm:px-6 pb-4 '>
-                <h4>Copyright ©2023 All rights reserved | This template is made with
-                    <span className='mr-1 ml-1'><BsSuitHeartFill color='#fba902' style={{
-                        display: 'inline',
-                    }} /></span>  by
-                    <img className=' inline ml-2 h-[1.8rem] mb-2' src='../../media/logo/signature.png' alt='rashin' />
-                    </h4>
-                <div className='flex  items-center gap-4  child-hover:animate-spin cursor-pointer text-gray-50 align-middle  child-hover:text-[#fd7e14] text-lg sm:text-xl'>
-                    <div
+          </div>
 
-                    >
-                        <BiLogoTwitter />
-                    </div>
-                    <div
+          <div>
+            <h4 className="text-sm font-black uppercase tracking-[0.2em] text-slate-400">Platform</h4>
+            <nav className="mt-5 space-y-3 text-slate-300">
+              <NavLink to="/rooms" className="block hover:text-white">Rooms</NavLink>
+              <NavLink to="/foods" className="block hover:text-white">Restaurants</NavLink>
+              <NavLink to="/cart" className="block hover:text-white">Cart</NavLink>
+              <NavLink to="/dashboard" className="block hover:text-white">Dashboard</NavLink>
+            </nav>
+          </div>
 
-                    >
-                        <BiLogoLinkedin />
-                    </div>
-                    <div
+          <div>
+            <h4 className="text-sm font-black uppercase tracking-[0.2em] text-slate-400">Company</h4>
+            <nav className="mt-5 space-y-3 text-slate-300">
+              <NavLink to="/" className="block hover:text-white">About</NavLink>
+              <NavLink to="/blog" className="block hover:text-white">Blog</NavLink>
+              <NavLink to="/contact" className="block hover:text-white">Contact</NavLink>
+              <a href="#!" className="block hover:text-white">Careers</a>
+            </nav>
+          </div>
 
-                    >
-                        <BiLogoFacebook />
-                    </div>
-                    <div
-
-                    >
-                        <BiLogoPinterestAlt />
-                    </div>
-                </div>
-            </div>
+          <div>
+            <h4 className="text-sm font-black uppercase tracking-[0.2em] text-slate-400">Support</h4>
+            <nav className="mt-5 space-y-3 text-slate-300">
+              <a href="#!" className="block hover:text-white">Help center</a>
+              <a href="#!" className="block hover:text-white">Terms & conditions</a>
+              <a href="#!" className="block hover:text-white">Privacy policy</a>
+              <a href="#!" className="block hover:text-white">Payment support</a>
+            </nav>
+          </div>
         </div>
-    );
+
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/10 pt-8 text-sm text-slate-400 sm:flex-row">
+          <p>Copyright © {year} GoTrip. All rights reserved.</p>
+          <p>Built as a premium booking and reservation MVP.</p>
+        </div>
+      </div>
+    </footer>
+  );
 });
 
 export default Footer;

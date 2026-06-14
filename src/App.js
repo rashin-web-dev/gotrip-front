@@ -1,11 +1,11 @@
-import  { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import store from './redux/store';
 import Index from './components/Index';
 import { Provider } from "react-redux";
 import ScrollToTopButton from './components/ScrollToTopButton';
-import TopHeader from "./components/TopHeader"
-import BaseHeader from "./components/BaseHeader"
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import TopHeader from "./components/TopHeader";
+import BaseHeader from "./components/BaseHeader";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Login from './components/auth/Login';
 import Register from './components/auth/Register';
 import UpdateUser from './components/auth/UpdateUser';
@@ -24,17 +24,11 @@ import ScrollToTop from './components/ScrollToTop';
 import Checkout from './pages/userPnael/Checkout';
 import ChangePassword from './components/auth/ChangePassword';
 import Advertising from './components/Advertising';
-import Contct from './pages/hotel/Contact'
+import Contact from './pages/hotel/Contact';
 import Articles from './pages/blog/Articles';
-import CheckMobile from './components/auth/CheckMobile'
-// import CurrentUser from './CurrentUser';
-
-// import { useGetRoomQuery } from './redux/services/rooms/roomAPI';
-// import Room from './components/Room';
-
+import CheckMobile from './components/auth/CheckMobile';
 
 function App() {
-  // eslint-disable-next-line no-unused-vars
   const [user, setUser] = useState(null);
   const { data: rooms, isError, error, isLoading } = useGetRoomQuery();
 
@@ -49,7 +43,6 @@ function App() {
     setUser(userData);
   };
 
-
   const EnhancedCart = CurrentUser(Cart);
   const EnhancedFoodsList = CurrentUser(FoodsList);
   const EnhancedRoomDetail = CurrentUser(RoomDetail);
@@ -62,51 +55,41 @@ function App() {
   const EnhancedDashboard = CurrentUser(Dashboard);
   const EnhancedTopHeader = CurrentUser(TopHeader, handleUserChange);
 
-
-
-
   return (
-    <div className=''>
-        <Provider store={store}>
-          <BrowserRouter>
-{/* <Routes>
-           <Route path="/" element={<EnhancedTopHeader handleUserChange={handleUserChange} />} />
+    <Provider store={store}>
+      <BrowserRouter>
+        <ScrollToTop />
+        <TopHeader user={user} handleUserChange={handleUserChange} />
+        <div className="h-14" />
+        <BaseHeader />
+        <Advertising />
 
-         </Routes> */}
-            <ScrollToTop />
-            <ScrollToTopButton />
-            <EnhancedTopHeader handleUserChange={handleUserChange} />
-            {/* <EnhancedTopHeader handleUserChange={handleUserChange} /> */}
-            <BaseHeader />
-            <Advertising/>
+        <main>
+          <Routes>
+            <Route path="/login" element={<EnhancedLogin handleUserChange={handleUserChange} />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/verify" element={<Verify />} />
+            <Route path="/forget-password" element={<CheckMobile />} />
+            <Route path="/change-password/:userId" element={<ChangePassword />} />
+            <Route path='/cart' element={<EnhancedCart />} />
+            <Route path='/update_user/:userId' element={<EnhancedUpdateUser handleUserChange={handleUserChange} />} />
+            <Route path='/favorites' element={<EnhancedFavorites />} />
+            <Route path='/checkout' element={<EnhancedCheckout />} />
+            <Route path='/dashboard' element={<EnhancedDashboard />} />
+            <Route path="/" element={<EnhancedIndex data={rooms} isError={isError} error={error} isLoading={isLoading} />} />
+            <Route path="/foods" element={<EnhancedFoodsList />} />
+            <Route path="/food/:foodName" element={<FoodDetail />} />
+            <Route path="/rooms" element={<EnhancedRoomsList data={rooms} isError={isError} error={error} isLoading={isLoading} />} />
+            <Route path="/room/:roomName" element={<EnhancedRoomDetail />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/blog" element={<Articles />} />
+          </Routes>
+        </main>
 
-            <Routes>
-              <Route path="/login" element={<EnhancedLogin handleUserChange={handleUserChange} />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/verify" element={<Verify />} />
-              <Route path="/forget-password" element={<CheckMobile />} />
-              <Route path="/change-password/:userId" element={<ChangePassword />} />
-              <Route path='/cart' element={<EnhancedCart />} />
-              <Route path='/update_user/:userId' element={<EnhancedUpdateUser handleUserChange={handleUserChange} />} />
-              <Route path='/favorites' element={<EnhancedFavorites />} />
-              <Route path='/checkout' element={<EnhancedCheckout />} />
-              <Route path='/dashboard' element={<EnhancedDashboard />} />
-              <Route path="/" element={<EnhancedIndex data={rooms} isError={isError} error={error} isLoading={isLoading} />} />
-              <Route path="/foods" element={<EnhancedFoodsList />} />
-              <Route path="/food/:foodName" element={<FoodDetail />} />
-              <Route path="/rooms" element={<EnhancedRoomsList data={rooms} isError={isError} error={error} isLoading={isLoading} />} />
-              
-              {/* <Route path="/rooms" component={() => <RoomsList data={rooms?.ser_data} isError={isError} error={error} isLoading={isLoading} room_rate={room_rate} room_likes={room_likes} />} /> */}
-              <Route path="/room/:roomName" element={<EnhancedRoomDetail />} />
-              <Route path="/contact" element={<Contct />} />
-              <Route path="/blog" element={<Articles />} />
-
-            </Routes>
-            <Footer />
-          </BrowserRouter>
-        </Provider>
-    </div>
-
+        <ScrollToTopButton />
+        <Footer />
+      </BrowserRouter>
+    </Provider>
   );
 }
 

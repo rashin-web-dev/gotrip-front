@@ -1,48 +1,43 @@
 import React from 'react';
-// MdKeyboardDoubleArrowRight
-import { MdKeyboardDoubleArrowRight } from 'react-icons/md'
+import { Link } from 'react-router-dom';
 
 function Article({ article }) {
+  const dateObj = (dateString) => {
+    const date = new Date(dateString);
+    return {
+      year: date.getFullYear(),
+      month: date.getMonth() + 1,
+      day: date.getDate(),
+    };
+  };
 
-    const dateObj = (dateString) => {
-        const C_date = new Date(dateString);
-        const year = C_date.getFullYear();
-        const month = C_date.getMonth() + 1; // Adding 1 because months are zero-indexed
-        const day = C_date.getDate();
-        return [year, month, day]
-    }
+  const date = dateObj(article.update_date);
 
-
-    return (
-        <div className=' font-Barlow-Regular max-w-xl border border-y-zinc-200  h-48 sm:h-60 mb-48 sm:mb-64 md:mb-80'>
-            <img className=' h-64 sm:h-80 md:h-96 '
-                src={`${article.main_image}`} alt={article.title}>
-            </img>
-            <div className=' flex justify-between gap-16'>
-                <div className='flex justify-center flex-col align-middle text-white text-lg w-32 
-                 max-w-xs   bg-sky-800 mt-8 text-center h-16 sm:h-20 shrink '>
-                    <span className=' text-lg font-bold'>{dateObj(article.update_date)[2]}</span>
-                    <span className=' text-lg font-bold'>{dateObj(article.update_date)[1]}</span>
-                    <span className=' text-lg font-bold'>{dateObj(article.update_date)[0]}</span>
-
-                </div>
-                <div className=' relative h-52 w-full bg-white 
-                top-[-3rem]  border-solid border-[1px] border-gray-200'>
-                    <div className='flex justify-center flex-col align-middle w-full h-full px-4 sm:px-8 md:px-16'>
-                        <h5 className=' text-lg text-slate-500 mb-4'>|{article?.group_title.group_title}</h5>
-                        <h3 className=' font-bold mb-4  sm:text-2xl xs:text-xl'>{article.title}</h3>
-                        <div className=' text-sm text-slate-500 flex align-middle cursor-pointer'>
-                            READ MORE
-                            <span className=' ml-1 mt-[0.2rem] '><MdKeyboardDoubleArrowRight /></span>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-
+  return (
+    <Link to="#!" className="group block h-full">
+      <div className="premium-card h-full bg-white">
+        <div className="relative h-64 overflow-hidden bg-slate-100">
+          <img className="h-full w-full object-cover transition duration-500 group-hover:scale-105" src={article.main_image} alt={article.title} loading="lazy" />
+          <div className="absolute left-4 top-4 rounded-2xl bg-white/95 p-3 text-center shadow-lg">
+            <p className="text-2xl font-black text-ink">{date.day}</p>
+            <p className="text-xs font-black uppercase tracking-wide text-muted">{date.month}</p>
+            <p className="text-xs font-bold text-muted">{date.year}</p>
+          </div>
         </div>
-    );
+        <div className="p-6">
+          <p className="text-sm font-bold uppercase tracking-wide text-gotrip-700">{article?.group_title?.group_title || 'Travel insights'}</p>
+          <h3 className="mt-3 text-2xl font-black tracking-tight text-ink group-hover:text-gotrip-700">{article.title}</h3>
+          <p className="mt-4 leading-7 text-muted">{article.description || 'Read the latest travel stories, booking tips, and destination guides from GoTrip.'}</p>
+          <div className="mt-6 inline-flex items-center gap-2 text-sm font-black text-gotrip-700">
+            Read article
+            <svg className="h-4 w-4 transition group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
 }
 
 export default Article;

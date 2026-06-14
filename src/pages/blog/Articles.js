@@ -3,72 +3,39 @@ import Article from '../../components/Article';
 import { useGetArticleQuery } from '../../redux/services/blog/ArticleAPI';
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
-import { motion } from "framer-motion";
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: {
-    opacity: 0,
-    y: 40,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-    },
-  },
-};
 
 function Articles() {
-    const { data: articles, isError, error, isLoading } = useGetArticleQuery();
-    if (isLoading) {
-        return (
-            <Box sx={{ width: '100%' }}>
-                <LinearProgress />
-            </Box>
-        );
-    }
-    if (isError) {
+  const { data: articles, isError, error, isLoading } = useGetArticleQuery();
 
-        return <div>Error: {error.message}{console.log(error.status)}{console.log(articles)}</div>
-
-
-    }
-
+  if (isLoading) {
     return (
-      <div className="bg-white relative">
-        <div className="font-Barlow-Regular mt-20 sm:mt-28 md:mt-32 max-w-7xl mx-auto px-4 sm:px-6 h-auto  pb-24">
-          <h4 className=" text-amber-400 text-center text-xl mb-2 pt-5">
-            OUR RECENT NEWS
-          </h4>
-          <h3 className=" text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-12 font-bold">
-            Tourist Blog
-          </h3>
+      <Box sx={{ width: '100%' }}>
+        <LinearProgress />
+      </Box>
+    );
+  }
 
-<motion.div
-            className="flex flex-wrap justify-center gap-6"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {articles &&
-              articles.map((article) => (
-                <motion.div key={article.id} variants={itemVariants}>
-                  <Article article={article} />
-                </motion.div>
-              ))}
-          </motion.div>
+  if (isError) {
+    return <div className="section-shell py-24 text-center text-red-500">Error: {error?.data?.message || error?.message}</div>;
+  }
+
+  return (
+    <section className="bg-surface py-20">
+      <div className="section-shell">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
+          <span className="eyebrow">Journal</span>
+          <h1 className="section-title mt-5">Travel stories and booking insights</h1>
+          <p className="section-copy mx-auto">Editorial content that helps guests plan better stays, better meals, and better trips.</p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {(articles || []).map((article) => (
+            <Article key={article.id} article={article} />
+          ))}
         </div>
       </div>
-    );
+    </section>
+  );
 }
 
 export default Articles;

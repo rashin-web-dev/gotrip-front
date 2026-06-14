@@ -1,375 +1,185 @@
-
-import React, { useState } from 'react';
-
-// import { useGetRoomQuery, useAddLikeMutation } from '../../redux/services/rooms/roomAPI';
-import { useAddLikeMutation } from '../redux/services/rooms/roomAPI'
-import { useAddRateMutation, useGetRoomQuery } from '../redux/services/rooms/roomAPI';
-import 'react-responsive-carousel/lib/styles/carousel.min.css';
+import React, { useMemo, useState } from 'react';
+import { useAddRateMutation, useAddLikeMutation, useDeleteRoomLikeMutation } from '../redux/services/rooms/roomAPI';
 import { Link } from 'react-router-dom';
-// import { useReservationMutation } from '../redux/services/rooms/reservationAPI';
 import Rating from '@mui/material/Rating';
 import Stack from '@mui/material/Stack';
 import queryString from 'query-string';
-// import CurrentUser from '../CurrentUser';
 import Swal from 'sweetalert2';
 import Heart from "react-animated-heart";
-import { useDeleteRoomLikeMutation } from '../redux/services/rooms/roomAPI';
-// import { useGetRateQuery } from '../redux/services/rooms/roomAPI';
-import Box from '@mui/material/Box';
-import LinearProgress from '@mui/material/LinearProgress';
-import { Button } from "@material-tailwind/react";
 
-
-
-
-
-
-
-const Room = ({ recordsbool, records, user, data, children }) => {
-    // const { data: rooms, isError, error, isLoading } = useGetRoomQuery();
-    const [addRate, { error: rateError, isError: rateIsError }] = useAddRateMutation()
-    // const { refetch: Raterefetch } = useGetRateQuery();
-    const [deleteRoomLike] = useDeleteRoomLikeMutation()
-    const [addLike, { error: likeError, isError: likeIsError }] = useAddLikeMutation()
-    const { data: rooms, refetch, isError, error, isLoading, refetch: refetchReserv } = useGetRoomQuery();
-    // const [reservation,] = useReservationMutation();
-    const [isLiked, setIsLiked] = useState(false);
-    const room_likes = rooms?.ser_room_likes;
-    const room_rate = rooms?.ser_room_rating;
-
-    if (isLoading) {
-        return (
-            <Box sx={{ width: '100%' }}>
-                <LinearProgress />
-            </Box>
-        );
-
-    }
-    if (isError) {
-        return (
-            <div>
-                Error: {error.message}
-                {console.log(error.status)}
-
-            </div>
-        );
-    }
-
-    const RoomRateAverage = (room_id) => {
-        let sum = 0;
-        let count = 0;
-
-        room_rate?.forEach((like) => {
-            if (like.room === room_id) {
-                sum += like.score;
-                count++;
-            }
-        });
-
-        const average = count > 0 ? sum / count : 0;
-        return average.toFixed(1);
-    }
-    const handleRating = async (newValue, room_id) => {
-
-        if (rateIsError) {
-            console.log(rateError.data);
-            Swal.fire({
-                icon: 'error',
-                // title: 'Yes...',
-                text: rateError.data,
-                // footer: '<a href="">Why do I have this issue?</a>'
-            })
-        } else {
-            const response = addRate(
-                queryString.stringify({
-                    score: newValue,
-                    room: room_id,
-                    user_liked: user?.id,
-                })
-            );
-            response.then(response => {
-                if (response.data) {
-                    Swal.fire({
-                        icon: 'success',
-                        // title: 'Yes...',
-                        text: response.data.message,
-                        // footer: '<a href="">Why do I have this issue?</a>'
-                    })
-                    refetchReserv()
-                } else {
-                    Swal.fire({
-                        icon: 'warning',
-                        // title: 'Yes...',
-                        text: response.error.data.message,
-                    })
-                }
-            });
-
-        }
-    };
-    const handleLike = async (room_id) => {
-        if (likeIsError) {
-            console.log(likeError.data);
-            Swal.fire({
-                icon: 'error',
-                text: likeError.data,
-            });
-            // deleteRoomLike
-        } else {
-            const like = room_likes?.find(like => like?.user_liked === user?.id && like?.room === room_id);
-            if (like) {
-                await deleteRoomLike(like.id);
-                const roomDiv = document.getElementById(`room_${room_id}`);
-                console.log(roomDiv)
-                roomDiv.style.transition = 'opacity 0.8s';
-                roomDiv.style.opacity = 0;
-                
-                await refetch()
-                // await setIsLoaded(false);
-
-            }
-            else {
-                const response = addLike(queryString.stringify({
-                    room: parseInt(room_id),
-                    user_liked: user?.id,
-                }));
-
-                setIsLiked(!isLiked);
-                response.then(async (response) => {
-                    if (response.data) {
-                        Swal.fire({
-                            icon: 'success',
-                            text: response.data.message,
-                            width: 400,
-                        });
-                        await refetch()
-                        // await setIsLoaded(false);
-
-                    } else {
-                        Swal.fire({
-                            icon: 'warning',
-                            text: response.error.data.message,
-                        });
-
-                    }
-                });
-            }
-
-        }
-    };
-
-
-
-    if (isLoading) {
-        return <div>Loading...</div>;
-    }
-
-    if (isError) {
-        return <div>Error: {error.message}</div>;
-    }
-
-    return (
-        <>
-
-
-            {recordsbool
-                ? (
-                    <div  className='  pb-5 font-Barlow-Regular bg-white relative '>
-                        <div >
-                            {/* Render children prop */}
-                            {children}
-                        </div>
-                        {/* <Fade bottom cascade when={window.isLoaded}> */}
-<div className='max-w-7xl mx-auto px-4 sm:px-6 h-auto m-auto  flex flex-wrap justify-between align-middle items-center'>
-                            {records && records?.map((room) => (
-                                <div id={`room_${room?.id}`} className="w-full sm:w-80 md:w-96 mt-2 mb-4 bg-white   border-solid border-2 border-neutral-200 rounded-lg dark:bg-gray-800 ">
-                                    <Link to="#">
-                                        <img className="relative top-[-1px] w-full mb-1 h-52 sm:h-64 md:h-80 rounded-md" src={`${room.main_img}`} alt={room.room_name} />
-                                    </Link>
-                                    <div className='flex flex-col sm:flex-row justify-between'>
-                                        <div className="flex w-full px-5 items-center mt-2.5 mb-5">
-                                            {user && user && (
-                                                <Stack spacing={1}>
-                                                    {room_rate?.filter((like) => like.user_liked === user?.id && like.room === room.id)
-                                                        .map((like) => (
-                                                            <Rating
-                                                                key={like.id}
-                                                                value={like.score}
-                                                                onChange={(event, newValue) => handleRating(newValue, room.id)}
-                                                                name="half-rating"
-                                                                defaultValue={2.5}
-                                                                disabled='true'
-                                                            // precision={0.5}
-                                                            />
-                                                        ))}
-                                                    {room_rate?.filter((like) => like.user_liked === user?.id && like.room === room.id)
-                                                        .length === 0 && (
-                                                            <Rating
-                                                                value={0}
-                                                                onChange={(event, newValue) => handleRating(newValue, room.id)}
-                                                                name="half-rating"
-                                                                defaultValue={2.5}
-
-                                                            // precision={0.5}
-
-                                                            />
-                                                        )}
-                                                </Stack>
-                                            )}
-                                            <span className="bg-blue-100 text-blue-800 text-xs sm:text-sm font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">{RoomRateAverage(room.id)}</span>
-                                            {/* {isLiked ? 'text-red-500' : 'text-gray-500'} */}
-                                        </div>
-                                        {user && room_likes &&
-                                            <div className="App">
-                                                <Heart isClick={room_likes?.some(like => like?.user_liked === user?.id && like?.room === room.id)} onClick={() => handleLike(room.id)} />
-                                            </div>
-                                        }
-                                    </div>
-                                    <div className="px-5 pb-5">
-                                        <div>
-                                            <div className='flex flex-col sm:flex-row justify-between'>
-                                                <Link state={{ data: room }} to={`/room/${encodeURIComponent(room.room_name)}`} className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_name}</Link>
-                                                <h5 className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.beds} beds</h5>
-                                            </div>
-                                            <div className='flex flex-col sm:flex-row justify-between'>
-                                                <div >
-                                                    <span className="text-lg font-bold text-emerald-400 dark:text-white">${room.price}</span>
-                                                    <span className='text-lg font-bold text-slate-400'>/ Per Night</span>
-                                                </div>
-                                                <h5 className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_styles.room_type}</h5>
-                                            </div>
-
-                                            <Button variant="text" className=' pl-0'>
-                                                <Link state={{ data: room }} to={`/room/${encodeURIComponent(room.room_name)}`} className="flex items-center gap-2 text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
-                                                    Read More{" "}
-                                                    <svg
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                        fill="none"
-                                                        viewBox="0 0 24 24"
-                                                        strokeWidth={2}
-                                                        stroke="currentColor"
-                                                        className="h-5 w-5"
-                                                    >
-                                                        <path
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                            d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
-                                                        />
-                                                    </svg>
-                                                </Link>
-                                            </Button>
-                                            {/* <button onClick={handleReservation} className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Add to cart</button> */}
-                                        </div>
-                                    </div>
-                                </div>
-
-                            ))}
-
-                        </div>
-                        {/* </Fade> */}
-
-                        {/* <Link state={{ data: rooms }} to="/rooms" className="text-white bg-emerald-300 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Rooms List</Link> */}
-
-                    </div>)
-                : (<div className=' pb-52 font-Barlow-Regular bg-white relative '>
-                    <div >
-                        {/* Render children prop */}
-                        {children}
-                    </div>
-                    <div className='max-w-7xl mx-auto px-4 sm:px-6 h-auto m-auto  flex flex-wrap justify-between align-middle items-center'>
-                        {data && data?.map((room) => (
-                            <div id={`room_${room?.id}`} className="w-full sm:w-80 md:w-96 mt-2 mb-4  bg-white  border-solid border-2 border-neutral-200 rounded-lg dark:bg-gray-800">
-                                <img className="relative top-[-1px] w-full mb-1 h-52 sm:h-64 md:h-80 rounded-md" src={`${room.main_img}`} alt={room.room_name} />
-
-                              
-                                <div className='flex justify-between'>
-                                    <div className="flex px-5 items-center mt-2.5 mb-5">
-                                        {user && user && (
-                                            <Stack spacing={1}>
-                                                {room_rate?.filter((like) => like.user_liked === user?.id && like.room === room.id)
-                                                    .map((like) => (
-                                                        <Rating
-                                                            key={like.id}
-                                                            value={like.score}
-                                                            onChange={(event, newValue) => handleRating(newValue, room.id)}
-                                                            name="half-rating"
-                                                            defaultValue={2.5}
-                                                            disabled='true'
-                                                        // precision={0.5}
-                                                        />
-                                                    ))}
-                                                {room_rate?.filter((like) => like.user_liked === user?.id && like.room === room.id)
-                                                    .length === 0 && (
-                                                        <Rating
-                                                            value={0}
-                                                            onChange={(event, newValue) => handleRating(newValue, room.id)}
-                                                            name="half-rating"
-                                                            defaultValue={2.5}
-
-                                                        // precision={0.5}
-                                                        />
-                                                    )}
-                                            </Stack>
-                                        )}
-                                        <span className="bg-blue-100 text-blue-800 text-xs sm:text-sm font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ml-3">{RoomRateAverage(room.id)}</span>
-                                        {/* {isLiked ? 'text-red-500' : 'text-gray-500'} */}
-                                    </div>
-                                    {user && room_likes &&
-                                        <div className="App">
-                                            <Heart isClick={room_likes?.some(like => like?.user_liked === user?.id && like?.room === room.id)} onClick={() => handleLike(room.id)} />
-                                        </div>
-                                    }
-                                </div>
-                                <div className="px-5 pb-5">
-                                    <div>
-                                        <div className='flex flex-col sm:flex-row justify-between'>
-                                            <Link state={{ data: room }} to={`/room/${encodeURIComponent(room.room_name)}`} className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_name}</Link>
-                                            <h5 className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.beds} beds</h5>
-                                        </div>
-                                        <div className='flex flex-col sm:flex-row justify-between'>
-                                            <div >
-                                                <span className="text-lg font-bold text-emerald-400 dark:text-white">${room.price}</span>
-                                                <span className='text-lg font-bold text-slate-400'>/ Per Night</span>
-                                            </div>
-                                            <h5 className="text-lg sm:text-xl font-semibold tracking-tight text-gray-900 dark:text-white">{room.room_styles.room_type}</h5>
-                                        </div>
-                                        <Button variant="text" className=' pl-0'>
-                                            <Link state={{ data: room }} to={`/room/${encodeURIComponent(room.room_name)}`} className="flex items-center gap-2 text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
-                                                Read More{" "}
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    fill="none"
-                                                    viewBox="0 0 24 24"
-                                                    strokeWidth={2}
-                                                    stroke="currentColor"
-                                                    className="h-5 w-5"
-                                                >
-                                                    <path
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                        d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
-                                                    />
-                                                </svg>
-                                            </Link>
-                                        </Button>
-                                        {/* <button onClick={handleReservation} className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Add to cart</button> */}
-                                    </div>
-                                </div>
-                            </div>
-
-                        ))}
-                    </div>
-
-                    {/* <Link state={{ data: rooms }} to="/rooms" className="text-white bg-emerald-300 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Rooms List</Link> */}
-
-                </div >)
-            }
-
-        </>
-
-    )
+const getRoomRate = (roomRate, roomId) => {
+  if (!roomRate?.length) return '0.0';
+  const matches = roomRate.filter((rate) => Number(rate.room) === Number(roomId));
+  if (!matches.length) return '0.0';
+  const average = matches.reduce((sum, rate) => sum + Number(rate.score || 0), 0) / matches.length;
+  return average.toFixed(1);
 };
 
+const Room = ({ recordsbool, records, user, data, children }) => {
+  const [addRate, { error: rateError, isError: rateIsError }] = useAddRateMutation();
+  const [deleteRoomLike] = useDeleteRoomLikeMutation();
+  const [addLike, { error: likeError, isError: likeIsError }] = useAddLikeMutation();
+  const [removedRoomIds, setRemovedRoomIds] = useState([]);
+  const [optimisticLikes, setOptimisticLikes] = useState(data?.ser_room_likes || []);
 
+  const rooms = data;
+  const allRooms = rooms?.ser_data || [];
+  const roomRate = rooms?.ser_room_rating || [];
+  const roomLikes = optimisticLikes;
+  const visibleRooms = recordsbool ? (records || []) : allRooms;
+
+  const handleRating = async (newValue, roomId) => {
+    if (!user) {
+      Swal.fire({ icon: 'info', html: 'Please <a href="/login">login</a> to rate rooms.' });
+      return;
+    }
+
+    if (rateIsError) {
+      Swal.fire({ icon: 'error', text: rateError?.data || 'Rating failed.' });
+      return;
+    }
+
+    const response = await addRate(queryString.stringify({
+      score: newValue,
+      room: roomId,
+      user_liked: user?.id,
+    }));
+
+    if (response?.data) {
+      Swal.fire({ icon: 'success', text: response.data.message, timer: 1600, showConfirmButton: false });
+    } else {
+      Swal.fire({ icon: 'warning', text: response?.error?.data?.message || 'Unable to submit rating.' });
+    }
+  };
+
+  const handleLike = async (roomId) => {
+    if (!user) {
+      Swal.fire({ icon: 'info', html: 'Please <a href="/login">login</a> to save favorites.' });
+      return;
+    }
+
+    if (likeIsError) {
+      Swal.fire({ icon: 'error', text: likeError?.data || 'Favorite action failed.' });
+      return;
+    }
+
+    const like = roomLikes?.find((item) => Number(item?.user_liked) === Number(user?.id) && Number(item?.room) === Number(roomId));
+
+    if (like) {
+      await deleteRoomLike(like.id);
+      setOptimisticLikes((current) => current.filter((item) => item.id !== like.id));
+      setRemovedRoomIds((current) => [...current, roomId]);
+      Swal.fire({ icon: 'success', text: 'Removed from favourites', timer: 1200, showConfirmButton: false, toast: true, position: 'top-end' });
+    } else {
+      const response = await addLike(queryString.stringify({
+        room: parseInt(roomId, 10),
+        user_liked: user?.id,
+      }));
+
+      if (response?.data) {
+        setOptimisticLikes((current) => [...current, { room: roomId, user_liked: user.id }]);
+        Swal.fire({ icon: 'success', text: response.data.message, width: 400, timer: 1600 });
+      } else {
+        Swal.fire({ icon: 'warning', text: response?.error?.data?.message || 'Unable to save favorite.' });
+      }
+    }
+  };
+
+  const renderRoom = (room) => {
+    if (!room) return null;
+    const liked = roomLikes?.some((like) => Number(like?.user_liked) === Number(user?.id) && Number(like?.room) === Number(room.id));
+    const rating = getRoomRate(roomRate, room.id);
+    const roomType = room.room_styles?.room_type || 'Premium stay';
+    const location = room.location || room.city || roomType;
+    const isRemoved = removedRoomIds.includes(room.id);
+
+    return (
+      <article key={room.id} className={`premium-card ${isRemoved ? 'opacity-0' : 'opacity-100'}`}>
+        <Link to={`/room/${encodeURIComponent(room.room_name)}`} state={{ data: room }}>
+          <div className="relative h-64 overflow-hidden bg-slate-100 sm:h-72">
+            <img className="h-full w-full object-cover transition duration-500 group-hover:scale-105" src={room.main_img} alt={room.room_name} loading="lazy" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
+            <div className="absolute left-4 top-4 flex gap-2">
+              <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-black uppercase tracking-wide text-ink shadow-sm">Available</span>
+              <span className="rounded-full bg-gotrip-700/90 px-3 py-1 text-xs font-bold text-white shadow-sm">{room.beds} beds</span>
+            </div>
+            {user && (
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleLike(room.id);
+                }}
+                aria-label={liked ? "Remove from favorites" : "Add to favorites"}
+              >
+                <Heart isClick={liked} />
+              </button>
+            )}
+          </div>
+        </Link>
+
+        <div className="p-5">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-sm font-bold text-gotrip-700">{location}</p>
+              <Link to={`/room/${encodeURIComponent(room.room_name)}`} state={{ data: room }} className="mt-1 block text-xl font-black tracking-tight text-ink hover:text-gotrip-700">
+                {room.room_name}
+              </Link>
+            </div>
+            <div className="rounded-2xl bg-amber-50 px-3 py-2 text-right">
+              <p className="text-xs font-black uppercase tracking-wide text-amber-600">Rating</p>
+              <p className="text-lg font-black text-amber-600">{rating}</p>
+            </div>
+          </div>
+
+          {user && (
+            <div className="mt-4 flex items-center gap-3">
+              <Stack spacing={1}>
+                <Rating
+                  value={roomRate?.find((rate) => Number(rate.user_liked) === Number(user?.id) && Number(rate.room) === Number(room.id))?.score || 0}
+                  onChange={(_, newValue) => handleRating(newValue, room.id)}
+                  precision={0.5}
+                  size="small"
+                />
+              </Stack>
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-bold text-muted">{rating}/5</span>
+            </div>
+          )}
+
+          <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-muted">From</p>
+              <p className="text-2xl font-black text-ink">${room.price}</p>
+            </div>
+            <Link to={`/room/${encodeURIComponent(room.room_name)}`} state={{ data: room }} className="btn-primary">
+              View room
+            </Link>
+          </div>
+        </div>
+      </article>
+    );
+  };
+
+  return (
+    <section className="bg-white py-20">
+      <div className="section-shell">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          {children}
+        </div>
+
+        {visibleRooms.length > 0 ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleRooms.map(renderRoom)}
+          </div>
+        ) : (
+          <div className="premium-card p-10 text-center">
+            <p className="text-lg font-bold text-muted">No rooms match your current search.</p>
+            <Link to="/rooms" className="btn-secondary mt-5">Reset filters</Link>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
 
 export default Room;

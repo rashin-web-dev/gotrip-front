@@ -1,107 +1,55 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useGetAdvertisingQuery } from '../redux/services/blog/AdvertisingAPI';
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
-import { motion } from "framer-motion";
-// AiOutlineCloseSquare
 import { RiCloseFill } from 'react-icons/ri';
 
 function Advertising() {
-    const { data: ads, isError, error, isLoading } = useGetAdvertisingQuery();
-    const [currentAdIndex, setCurrentAdIndex] = useState(0);
-    const [show, setShow] = useState(true);
+  const { data: ads, isError, error, isLoading } = useGetAdvertisingQuery();
+  const [currentAdIndex, setCurrentAdIndex] = useState(0);
+  const [show, setShow] = useState(true);
 
+  useEffect(() => {
+    if (!ads?.length) return;
+    const timer = setTimeout(() => {
+      setCurrentAdIndex((prevIndex) => (prevIndex + 1) % ads.length);
+    }, 5000);
 
-    // const handleNextAd = () => {
-    //     console.log(currentAdIndex)
-    //     console.log(ads)
-    //     // console.log(ads.length)
-    //     if (ads && ads.length > currentAdIndex) {
-    //         setCurrentAdIndex((prevIndex) => prevIndex + 1);
-    //     }
+    return () => clearTimeout(timer);
+  }, [ads, currentAdIndex]);
 
-    // };
-
-    useEffect(() => {
-        setTimeout(() => {
-            if (ads && ads.length <= currentAdIndex) {
-                setCurrentAdIndex(0);
-            } else {
-                setCurrentAdIndex((prevIndex) => prevIndex + 1);
-            }
-        }, 2000)
-    }, [ads, currentAdIndex])
-
-
-    const handlePopupClose = () => {
-        setShow(false);
-    };
-
-
-    if (isLoading) {
-        return (
-            <Box sx={{ width: '100%' }}>
-                <LinearProgress />
-            </Box>
-        );
-    }
-    if (isError) {
-        return <div>Error: {error.message}{console.log(error.status)}{console.log(ads)}</div>
-    }
-
+  if (isLoading) {
     return (
-      <div
-        dir="rtl"
-        className="font-Barlow-Regular w-full sm:w-auto max-w-4xl mx-auto h-auto mb-24 fixed z-[99] mx-4 sm:mx-auto"
-      >
-        {ads &&
-          ads.length > 0 &&
-          ads.map((ad, index) => (
-            <div key={ad.id}>
-              {index === currentAdIndex && show && (
-                <>
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.4 }}
-                  >
-                    <div className="relative right-0 top-[-2.5rem]">
-                      <div className="top-4 left-0 relative cursor-pointer">
-                        <RiCloseFill onClick={handlePopupClose} />
-                      </div>
-
-                      <img
-                        className="h-48 sm:h-64 md:h-80 cursor-pointer"
-                        src={`https://gotrip-okdz.onrender.com${ad.main_image}`}
-                        alt={ad.title}
-                      />
-                    </div>
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <div className="relative right-0 top-[-2.5rem]">
-                      <div className="top-4 left-0 relative cursor-pointer">
-                        <RiCloseFill onClick={handlePopupClose} />
-                      </div>
-
-                      <img
-                        className="h-48 sm:h-64 md:h-80 cursor-pointer"
-                        src={`https://gotrip-okdz.onrender.com${ad.main_image}`}
-                        alt={ad.title}
-                      />
-                    </div>
-                  </motion.div>
-                </>
-              )}
-            </div>
-          ))}
-      </div>
+      <Box sx={{ width: '100%' }}>
+        <LinearProgress />
+      </Box>
     );
+  }
+
+  if (isError || !ads?.length || !show) return null;
+
+  const ad = ads[currentAdIndex];
+  const image = ad?.main_image?.startsWith('http') ? ad.main_image : `https://gotrip-okdz.onrender.com${ad.main_image}`;
+
+  return (
+    <div className="fixed inset-x-0 bottom-4 z-40 px-4 sm:bottom-6">
+      <div className="section-shell">
+        <div className="overflow-hidden rounded-[2rem] border border-white/70 bg-white/95 p-3 shadow-soft backdrop-blur">
+          <div className="grid gap-4 sm:grid-cols-[9rem_1fr_auto] sm:items-center">
+            <img src={image} alt={ad.title} className="h-28 w-full rounded-2xl object-cover sm:h-24" />
+            <div className="min-w-0">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-gotrip-700">GoTrip update</p>
+              <h2 className="mt-1 truncate text-lg font-black tracking-tight text-ink">{ad.title}</h2>
+              <p className="mt-1 max-h-12 overflow-hidden text-sm leading-6 text-muted">{ad.description || 'Explore curated stays and dining experiences with a smoother booking flow.'}</p>
+            </div>
+            <button type="button" onClick={() => setShow(false)} className="self-start rounded-full p-2 text-muted transition hover:bg-slate-100 hover:text-ink" aria-label="Close announcement">
+              <RiCloseFill className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default Advertising;
