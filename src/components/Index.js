@@ -6,10 +6,38 @@ import Articles from '../pages/blog/Articles';
 import ScrollToTopButton from './ScrollToTopButton';
 
 function Index({ data, isError, error, isLoading, user }) {
-  const sliceData = data?.ser_data?.slice(0, 3);
+  const sliceData = data?.ser_data;
 
   return (
     <div>
+      <section className="bg-surface py-16">
+        <div className="section-shell">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="eyebrow">Built by Rashin Web Dev</span>
+            <h1 className="section-title mt-5">GoTrip reservation platform</h1>
+            <p className="section-copy mx-auto">A full-stack hotel and restaurant booking MVP built with product thinking, modern UI/UX, and scalable architecture.</p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <article className="premium-card p-6">
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-gotrip-700">Problem</p>
+              <h2 className="mt-3 text-xl font-black text-ink">Fragmented booking workflows</h2>
+              <p className="mt-3 leading-7 text-muted">Rooms, dining, accounts, and reservations can feel disconnected for guests and operators.</p>
+            </article>
+            <article className="premium-card p-6">
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-gotrip-700">Transformation</p>
+              <h2 className="mt-3 text-xl font-black text-ink">Unified product experience</h2>
+              <p className="mt-3 leading-7 text-muted">The platform brings room discovery, restaurant ordering, favorites, cart, and dashboard flows into one interface.</p>
+            </article>
+            <article className="premium-card p-6">
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-gotrip-700">Result</p>
+              <h2 className="mt-3 text-xl font-black text-ink">Clearer booking journey</h2>
+              <p className="mt-3 leading-7 text-muted">Users get structured details, responsive layouts, and direct paths from discovery to reservation actions.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <Gallery />
       <section className="bg-white py-16">
         <div className="section-shell grid gap-6 md:grid-cols-3">
@@ -44,20 +72,20 @@ function Index({ data, isError, error, isLoading, user }) {
           </div>
         </div>
       </section>
-      <Room data={sliceData} isError={isError} error={error} isLoading={isLoading} user={user}>
+      <Room data={data} isError={isError} error={error} isLoading={isLoading} user={user} sliceFirstThree>
         <div>
-          <span className="eyebrow">Popular stays</span>
-          <h2 className="section-title mt-5">Most requested rooms</h2>
-          <p className="section-copy mx-auto">Handpicked rooms with the clarity and polish guests expect from a modern booking platform.</p>
+          <span className="eyebrow">Featured stays</span>
+          <h2 className="section-title mt-5">Rooms designed for booking clarity</h2>
+          <p className="section-copy mx-auto">A responsive room listing experience that emphasizes availability, details, ratings, and the next booking action.</p>
         </div>
       </Room>
       <Foods user={user} />
       <section className="bg-slate-950 py-20 text-white">
         <div className="section-shell grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.22em] text-white">Booking MVP</span>
+            <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.22em] text-white">Full-Stack MVP</span>
             <h2 className="mt-5 text-3xl font-black tracking-tight sm:text-5xl">Built like a product, not a template.</h2>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">GoTrip combines hospitality UX with SaaS-style management, creating a portfolio-ready reservation platform.</p>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">GoTrip combines hospitality UX with modern management workflows, creating a portfolio-ready reservation platform.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-3xl border border-white/10 bg-white/10 p-6 backdrop-blur">

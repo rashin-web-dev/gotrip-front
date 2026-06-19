@@ -50,7 +50,7 @@ export default function Register() {
         <div className="premium-card bg-slate-950 p-8 text-white">
           <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-black uppercase tracking-[0.2em]">New account</span>
           <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-5xl">Create your GoTrip account.</h1>
-          <p className="mt-5 text-lg leading-8 text-slate-300">Join a premium booking platform for hotel stays, restaurant reservations, favorites, and secure checkout.</p>
+          <p className="mt-5 text-lg leading-8 text-slate-300">Join a modern booking platform for hotel stays, restaurant reservations, favorites, and secure checkout.</p>
           <div className="mt-10 space-y-4">
             <div className="rounded-3xl bg-white/10 p-5"><p className="font-black">One account</p><p className="mt-2 text-sm text-slate-300">Manage rooms and dining from one dashboard.</p></div>
             <div className="rounded-3xl bg-white/10 p-5"><p className="font-black">Instant access</p><p className="mt-2 text-sm text-slate-300">Book, edit, and track reservations quickly.</p></div>

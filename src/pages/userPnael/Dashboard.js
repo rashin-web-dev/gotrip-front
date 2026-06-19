@@ -36,7 +36,7 @@ function Dashboard({ user }) {
           <div>
             <span className="eyebrow">User dashboard</span>
             <h1 className="section-title mt-5">Manage your GoTrip experience</h1>
-            <p className="section-copy">A SaaS-style command center for profile details, bookings, and account actions.</p>
+            <p className="section-copy">A product-focused command center for profile details, bookings, favorites, and account actions.</p>
           </div>
           <button type="button" onClick={logoutHandle} className="btn-secondary">Log out</button>
         </div>

@@ -114,7 +114,7 @@ function Food({ food, condition, user, onClose }) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-bold uppercase tracking-wide text-amber-600">
-                Restaurant
+                Restaurant Ordering
               </p>
               <h2 className="mt-2 text-2xl font-black tracking-tight text-ink">
                 {food.name}
@@ -170,7 +170,7 @@ function Food({ food, condition, user, onClose }) {
               <>
                 {foodIdExists ? (
                   <div className="inline-flex items-center justify-center rounded-2xl bg-emerald-50 px-5 py-3 text-sm font-black text-emerald-700">
-                    In your order
+                    In your cart
                   </div>
                 ) : (
                   <button
@@ -178,7 +178,7 @@ function Food({ food, condition, user, onClose }) {
                     onClick={addToOrder}
                     className="btn-primary"
                   >
-                    Add to order
+                    Add to cart
                   </button>
                 )}
               </>

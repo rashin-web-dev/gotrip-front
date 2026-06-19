@@ -16,7 +16,9 @@ const Footer = memo(() => {
               <img src="/media/logo/logo.png.webp" alt="GoTrip logo" className="h-10 w-auto" />
               <span className="text-xl font-black tracking-tight">GoTrip</span>
             </NavLink>
-            <p className="mt-5 max-w-sm leading-7 text-slate-300">An all-in-one booking platform for premium hotel stays and restaurant reservations.</p>
+            <p className="mt-5 max-w-sm leading-7 text-slate-300">A modern booking platform for hotel stays, restaurant reservations, favorites, cart flows, and user dashboards.</p>
+            <p className="mt-4 text-sm leading-7 text-slate-400">Built by Rashin Web Dev · Full-Stack Product & MVP Development.</p>
+            <a href="https://www.rashin-web-dev.ir" className="mt-3 inline-flex text-sm font-bold text-white underline decoration-white/40 underline-offset-4 hover:text-gotrip-200">www.rashin-web-dev.ir</a>
             <div className="mt-6 flex gap-3">
               {socials.map((Icon, index) => (
                 <a key={index} href="#!" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-slate-200 transition hover:bg-white hover:text-slate-950">
@@ -42,7 +44,7 @@ const Footer = memo(() => {
               <NavLink to="/" className="block hover:text-white">About</NavLink>
               <NavLink to="/blog" className="block hover:text-white">Blog</NavLink>
               <NavLink to="/contact" className="block hover:text-white">Contact</NavLink>
-              <a href="#!" className="block hover:text-white">Careers</a>
+              <a href="https://www.rashin-web-dev.ir" className="block hover:text-white">Portfolio</a>
             </nav>
           </div>
 
@@ -59,7 +61,7 @@ const Footer = memo(() => {
 
         <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/10 pt-8 text-sm text-slate-400 sm:flex-row">
           <p>Copyright © {year} GoTrip. All rights reserved.</p>
-          <p>Built as a premium booking and reservation MVP.</p>
+          <p>Built by Rashin Web Dev · Building products from idea to deployment.</p>
         </div>
       </div>
     </footer>

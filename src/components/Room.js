@@ -15,7 +15,7 @@ const getRoomRate = (roomRate, roomId) => {
   return average.toFixed(1);
 };
 
-const Room = ({ recordsbool, records, user, data, children }) => {
+const Room = ({ recordsbool, records, user, data, children, sliceFirstThree }) => {
   const [addRate, { error: rateError, isError: rateIsError }] = useAddRateMutation();
   const [deleteRoomLike] = useDeleteRoomLikeMutation();
   const [addLike, { error: likeError, isError: likeIsError }] = useAddLikeMutation();
@@ -26,7 +26,7 @@ const Room = ({ recordsbool, records, user, data, children }) => {
   const allRooms = rooms?.ser_data || [];
   const roomRate = rooms?.ser_room_rating || [];
   const roomLikes = optimisticLikes;
-  const visibleRooms = recordsbool ? (records || []) : allRooms;
+  const visibleRooms = recordsbool ? (records || []) : (sliceFirstThree ? allRooms.slice(0, 3) : allRooms);
 
   const handleRating = async (newValue, roomId) => {
     if (!user) {
@@ -146,13 +146,18 @@ const Room = ({ recordsbool, records, user, data, children }) => {
             </div>
           )}
 
+          <div className="mt-4 rounded-2xl bg-gotrip-50 p-4">
+            <p className="text-xs font-black uppercase tracking-wide text-gotrip-700">Product Transformation</p>
+            <p className="mt-2 text-sm leading-6 text-muted">Room details, ratings, pricing, and booking actions are grouped into one clear decision card.</p>
+          </div>
+
           <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-wide text-muted">From</p>
               <p className="text-2xl font-black text-ink">${room.price}</p>
             </div>
             <Link to={`/room/${encodeURIComponent(room.room_name)}`} state={{ data: room }} className="btn-primary">
-              View room
+              Review details
             </Link>
           </div>
         </div>
