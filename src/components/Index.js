@@ -6,7 +6,6 @@ import Articles from '../pages/blog/Articles';
 import ScrollToTopButton from './ScrollToTopButton';
 
 function Index({ data, isError, error, isLoading, user }) {
-  const sliceData = data?.ser_data;
 
   return (
     <div>
