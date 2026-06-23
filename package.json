@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "A full-stack hotel and restaurant reservation MVP built by Rashin Web Dev.",
-  "homepage": "https://https://gotrip-front.latifyrashin.workers.dev//",
+  "homepage": "https://gotrip-front.latifyrashin.workers.dev",
   "dependencies": {
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
@@ -49,9 +49,11 @@
     "web-vitals": "^3.5.0"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
+    "start": "craco start",
+    "build": "craco build",
+    "postinstall": "npm run strip-animated-heart-sourcemaps",
+    "strip-animated-heart-sourcemaps": "find node_modules/react-animated-heart -name '*.js.map' -delete && sed -i '/sourceMappingURL/d' node_modules/react-animated-heart/dist/esm/index.js 2>/dev/null || true",
+    "test": "craco test",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
