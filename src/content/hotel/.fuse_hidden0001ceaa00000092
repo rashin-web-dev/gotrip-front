@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1",
+    "name": "hal",
+    "is_active": true,
+    "slug": "one"
+  },
+  {
+    "id": "2",
+    "name": "out",
+    "is_active": true,
+    "slug": "two"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "2",
+    "type_name": "Drink",
+    "food_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780313963/8d021e03-1d48-4371-b902-985097be3f6f_ipy9x3.png",
+    "is_active": true,
+    "description": "",
+    "slug": "drink"
+  },
+  {
+    "id": "1",
+    "type_name": "Fast Food",
+    "food_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780314218/4db869d8-f0bb-45d5-91f7-2d6610c9e2ed_fqkpfu.png",
+    "is_active": true,
+    "description": "",
+    "slug": "fast-food"
+  }
+]

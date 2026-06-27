@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1",
+    "title": "Ponot Waterfall",
+    "main_image": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780313954/a68ddf48-435b-4bee-95de-a2cf375f643a_brxs4y.jpg",
+    "text": "This might be the biggest Indonesia waterfall of all, with a height of more than 250 meters (820 feet).\r\n\r\nPonot Waterfall is a giant 3-step waterfall near the famous Lake Toba in North Sumatra, and you can visit it on a day trip from east Toba with about 2 hours of driving.\r\n\r\nYou can see it from the parking lot, or hike to the base of the falls in about 10-15 minutes.",
+    "key_words": "trip-waterfall",
+    "register_date": "2024-07-29T10:53:36.000Z",
+    "publish_date": "2024-07-29T10:50:39.000Z",
+    "update_date": "2026-06-02T06:43:11.711Z",
+    "is_active": true,
+    "slug": "waterfall",
+    "group_title_id": "1"
+  },
+  {
+    "id": "2",
+    "title": "From London to Cologne",
+    "main_image": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1781583602/image2_a06f4d41-5cb6-447b-9e4f-1714b9be5c7d_vdap4o.jpg",
+    "text": "I’ve done my fair share of flying this year, and this time I decided to switch things up and explore sustainable travel instead. As a 'gay' traveller keen on destinations that blend eco-conscious practices with LGBTQ+ inclusivity, Cologne, Germany, has long been on my radar. This vibrant hub of culture, history, and queer-friendly spaces shines bright as a perfect city getaway for the eco-minded traveler.",
+    "key_words": "trip-waterfall",
+    "register_date": "2026-06-16T04:22:14.470Z",
+    "publish_date": "2026-06-16T04:20:23.000Z",
+    "update_date": "2026-06-16T04:22:14.470Z",
+    "is_active": true,
+    "slug": "cologne",
+    "group_title_id": "2"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1",
+    "title": "Trip",
+    "main_image": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780297356/samples/man-on-a-street.jpg",
+    "link": "https://rashin-web-dev.com",
+    "start_date": "2024-07-28T20:30:00.000Z",
+    "end_date": "2029-05-17T20:30:00.000Z",
+    "created_at": "2024-07-29T10:49:00.000Z",
+    "updated_at": "2026-06-02T06:45:30.173Z",
+    "is_active": false
+  }
+]
