@@ -30,12 +30,22 @@ const Room = ({ recordsbool, records, user, data, children }) => {
 
   const handleRating = async (newValue, roomId) => {
     if (!user) {
-      Swal.fire({ icon: 'info', html: 'Please <a href="/login">login</a> to rate rooms.' });
+      Swal.fire({
+        icon: 'info',
+        html: 'Please <a href="/login">login</a> to rate rooms.',
+        confirmButtonText: 'Got it',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
       return;
     }
 
     if (rateIsError) {
-      Swal.fire({ icon: 'error', text: rateError?.data || 'Rating failed.' });
+      Swal.fire({
+        icon: 'error',
+        text: rateError?.data || 'Rating failed.',
+        confirmButtonText: 'Try again',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
       return;
     }
 
@@ -46,20 +56,41 @@ const Room = ({ recordsbool, records, user, data, children }) => {
     }));
 
     if (response?.data) {
-      Swal.fire({ icon: 'success', text: response.data.message, timer: 1600, showConfirmButton: false });
+      Swal.fire({
+        icon: 'success',
+        text: response.data.message,
+        timer: 1600,
+        showConfirmButton: false,
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
     } else {
-      Swal.fire({ icon: 'warning', text: response?.error?.data?.message || 'Unable to submit rating.' });
+      Swal.fire({
+        icon: 'warning',
+        text: response?.error?.data?.message || 'Unable to submit rating.',
+        confirmButtonText: 'OK',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
     }
   };
 
   const handleLike = async (roomId) => {
     if (!user) {
-      Swal.fire({ icon: 'info', html: 'Please <a href="/login">login</a> to save favorites.' });
+      Swal.fire({
+        icon: 'info',
+        html: 'Please <a href="/login">login</a> to save favorites.',
+        confirmButtonText: 'Got it',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
       return;
     }
 
     if (likeIsError) {
-      Swal.fire({ icon: 'error', text: likeError?.data || 'Favorite action failed.' });
+      Swal.fire({
+        icon: 'error',
+        text: likeError?.data || 'Favorite action failed.',
+        confirmButtonText: 'Try again',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
       return;
     }
 
@@ -69,7 +100,15 @@ const Room = ({ recordsbool, records, user, data, children }) => {
       await deleteRoomLike(like.id);
       setOptimisticLikes((current) => current.filter((item) => item.id !== like.id));
       setRemovedRoomIds((current) => [...current, roomId]);
-      Swal.fire({ icon: 'success', text: 'Removed from favourites', timer: 1200, showConfirmButton: false, toast: true, position: 'top-end' });
+      Swal.fire({
+        icon: 'success',
+        text: 'Removed from favourites',
+        timer: 1200,
+        showConfirmButton: false,
+        toast: true,
+        position: 'top-end',
+        customClass: { popup: 'sweetalert2-toast-custom' },
+      });
     } else {
       const response = await addLike(queryString.stringify({
         room: parseInt(roomId, 10),
@@ -78,9 +117,21 @@ const Room = ({ recordsbool, records, user, data, children }) => {
 
       if (response?.data) {
         setOptimisticLikes((current) => [...current, { room: roomId, user_liked: user.id }]);
-        Swal.fire({ icon: 'success', text: response.data.message, width: 400, timer: 1600 });
+        Swal.fire({
+          icon: 'success',
+          text: response.data.message,
+          width: 400,
+          timer: 1600,
+          showConfirmButton: false,
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
       } else {
-        Swal.fire({ icon: 'warning', text: response?.error?.data?.message || 'Unable to save favorite.' });
+        Swal.fire({
+          icon: 'warning',
+          text: response?.error?.data?.message || 'Unable to save favorite.',
+          confirmButtonText: 'OK',
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
       }
     }
   };

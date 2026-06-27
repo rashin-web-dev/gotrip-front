@@ -5,36 +5,38 @@ import { Link } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
 
+const slides = [
+  { id: 'hero-1', image: '/media/images/bg1.jpg' },
+  { id: 'hero-2', image: '/media/images/bg2.jpg' },
+  { id: 'hero-3', image: '/media/images/brown-wood.jpg' },
+  { id: 'hero-4', image: '/media/images/black-wood.jpg' },
+  { id: 'hero-5', image: '/media/images/download.jpg' },
+  { id: 'hero-6', image: '/media/images/Simple Black Gourmet Menu Background Wallpaper Image For Free Download - Pngtree.jpg' },
+  { id: 'hero-7', image: '/media/images/Simple Atmospheric Black Striped Background Wallpaper Image For Free Download - Pngtree.jpg' },
+  { id: 'hero-8', image: '/media/images/Premium Photo _ Restaurant menu_ top view of woodboard menu laying on the rustic wooden desk with accessories_.jpg' },
+];
+
 const Gallery = () => {
   const { data: gallery, isError, isLoading } = useGetGalleryQuery();
-
-  if (isLoading) {
-    return (
-      <Box sx={{ width: '100%' }}>
-        <LinearProgress />
-      </Box>
-    );
-  }
-
-  if (isError) {
-    return <div className="section-shell py-20 text-center text-red-500">Unable to load featured imagery.</div>;
-  }
-
-  const slides = gallery?.length ? gallery : [
-    { id: 'hero-1', image: '/media/images/bg1.jpg' },
-    { id: 'hero-2', image: '/media/images/bg2.jpg' },
-  ];
 
   return (
     <section className="relative isolate overflow-hidden bg-slate-950">
       <div className="absolute inset-0 -z-10">
-        <Carousel showArrows={false} showStatus={false} showThumbs={false} autoPlay infiniteLoop animationHandler="fade" transitionTime={700}>
-          {slides.map((image) => (
-            <div key={image.id} className="h-[720px] min-h-[620px]">
-              <img className="h-full w-full object-cover" src={image.image} alt="GoTrip featured stay" />
-            </div>
-          ))}
-        </Carousel>
+        {isLoading ? (
+          <Box sx={{ width: '100%', height: '720px' }}>
+            <LinearProgress />
+          </Box>
+        ) : isError ? (
+          <div className="section-shell py-20 text-center text-red-500">Unable to load featured imagery.</div>
+        ) : (
+          <Carousel showArrows={false} showStatus={false} showThumbs={false} autoPlay infiniteLoop animationHandler="fade" transitionTime={700} className="w-full">
+            {(gallery?.length ? gallery : slides).map((image) => (
+              <div key={image.id} className="h-[720px] min-h-[620px] w-full">
+                <img className="h-full w-full object-cover" src={image.image} alt="GoTrip featured stay" />
+              </div>
+            ))}
+          </Carousel>
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-slate-950/20" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(59,130,246,0.28),transparent_30%),radial-gradient(circle_at_80%_10%,rgba(245,158,11,0.18),transparent_28%)]" />
       </div>
@@ -57,7 +59,7 @@ const Gallery = () => {
             <Link to="/contact" className="btn-ghost text-white hover:bg-white/10">Contact support</Link>
           </div>
 
-          <div className=" grid max-w-2xl grid-cols-3 gap-3 rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur">
+          <div className="grid max-w-2xl grid-cols-3 gap-3 rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur">
             <div>
               <p className="text-2xl font-black text-white">4.8</p>
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">Avg rating</p>

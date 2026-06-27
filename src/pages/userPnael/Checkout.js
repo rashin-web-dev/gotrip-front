@@ -34,12 +34,12 @@ function Checkout() {
     },
     onSubmit: async (values, { setSubmitting, resetForm }) => {
       if (values.password !== values.repassword) {
-        Swal.fire({ icon: 'warning', text: 'Passwords do not match.' });
+        Swal.fire({ icon: 'warning', text: 'Passwords do not match.', confirmButtonText: 'OK', customClass: { popup: 'sweetalert2-custom-popup' } });
         setSubmitting(false);
         return;
       }
 
-      Swal.fire({ icon: 'success', text: "Checkout information received", timer: 1600, showConfirmButton: false });
+      Swal.fire({ icon: 'success', text: "Checkout information received", timer: 1600, showConfirmButton: false, customClass: { popup: 'sweetalert2-custom-popup' } });
       if (values.saveInfo) {
         localStorage.setItem('checkout_profile', JSON.stringify({
           name: values.name,

@@ -1,17 +1,4 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { useStaticQuery } from '../../../helpers/useStaticData';
+import { getCart } from '../../../helpers/data';
 
-export const userPnaelAPI = createApi({ 
-    reducerPath: 'cartAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip-okdz.onrender.com'}),
-    endpoints: (builder) => ({
-        getCart: builder.query({
-            query: (userId) => `accounts/UserCartAPI/${userId}`,
-            providesTags: ['cart'],
-        }),
-
-
-    })
-})
-// useAddListMutation, useDeleteListMutation
-export const {useGetCartQuery,} = userPnaelAPI;
-
+export const useGetCartQuery = (userId) => useStaticQuery(() => getCart());

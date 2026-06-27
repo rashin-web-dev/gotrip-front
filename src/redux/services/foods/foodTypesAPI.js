@@ -1,15 +1,4 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { useStaticQuery } from '../../../helpers/useStaticData';
+import { getFoodTypesResponse } from '../../../helpers/data';
 
-export const foodTypesAPI = createApi({ 
-    reducerPath: 'foodTypesAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip-okdz.onrender.com'}),
-    endpoints: (builder) => ({
-        getFoodTypes: builder.query({
-            query: ()=>'foodsAPI/food-types/',
-            providesTags: ['foodTypes'],
-        }),
-
-    })
-})
-export const {useGetFoodTypesQuery,} = foodTypesAPI;
-
+export const useGetFoodTypesQuery = () => useStaticQuery(() => getFoodTypesResponse());

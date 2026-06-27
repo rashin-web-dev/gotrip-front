@@ -100,10 +100,35 @@
 .carousel .slider-wrapper {
   z-index: 90;
   position: relative;
+  width: 100% !important;
+}
+
+.carousel .slider-wrapper .slider {
+  width: 100% !important;
+}
+
+.carousel .slider-wrapper .slider .slide {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.carousel .slide img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.carousel {
+  width: 100% !important;
 }
 
 .carousel .slide {
   min-height: 100vh;
+  width: 100% !important;
 }
 
 .carousel .control-dots {
@@ -119,7 +144,33 @@
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.carousel .control-dots .dot.selected {
-  background: #fff;
-  transform: scale(1.25);
-}
+  .carousel .control-dots .dot.selected {
+    background: #fff;
+    transform: scale(1.25);
+  }
+
+  .room-favorite-btn {
+    @apply absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-md transition-all duration-200 hover:scale-110 hover:bg-white focus:outline-none focus:ring-2 focus:ring-gotrip-400 active:scale-95;
+  }
+
+  .room-favorite-btn svg {
+    @apply h-6 w-6;
+  }
+
+  .swal2-popup.swal2-show {
+    animation: swal2-show !important;
+  }
+
+  .swal2-popup.swal2-toast {
+    animation: swal2-toast-show !important;
+  }
+
+  @keyframes swal2-show {
+    0% { transform: scale(0.9) translateY(10px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  @keyframes swal2-toast-show {
+    0% { transform: translateX(100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }

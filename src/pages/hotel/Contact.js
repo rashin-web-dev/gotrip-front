@@ -14,7 +14,7 @@ export default function Contact() {
     },
     onSubmit: async (values, { setSubmitting, resetForm }) => {
       if (isError) {
-        Swal.fire({ icon: 'error', text: error?.data || 'Unable to send message.' });
+        Swal.fire({ icon: 'error', text: error?.data || 'Unable to send message.', confirmButtonText: 'OK', customClass: { popup: 'sweetalert2-custom-popup' } });
         setSubmitting(false);
         return;
       }
@@ -29,11 +29,11 @@ export default function Contact() {
       });
 
       if (response?.data) {
-        Swal.fire({ icon: 'success', text: response.data.message, timer: 1800, showConfirmButton: false });
+        Swal.fire({ icon: 'success', text: response.data.message, timer: 1800, showConfirmButton: false, customClass: { popup: 'sweetalert2-custom-popup' } });
         resetForm();
         navigate('/');
       } else {
-        Swal.fire({ icon: 'warning', text: response?.error?.data || 'Unable to send message.' });
+        Swal.fire({ icon: 'warning', text: response?.error?.data || 'Unable to send message.', confirmButtonText: 'OK', customClass: { popup: 'sweetalert2-custom-popup' } });
       }
 
       setTimeout(() => setSubmitting(false), 300);

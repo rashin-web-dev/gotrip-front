@@ -1,53 +1,12 @@
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { fetchBaseQuery } from '@reduxjs/toolkit/query'
+import { useStaticQuery, useStaticMutation } from '../../../helpers/useStaticData';
+import { getRoomsResponse } from '../../../helpers/data';
 
-export const roomAPI = createApi({ 
-    reducerPath: 'roomAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip-okdz.onrender.com'}),
-    endpoints: (builder) => ({
-        getRoom: builder.query({
-            query: ()=>'/roomsAPI/rooms/',
-            providesTags: 'rooms',
-        }),
-        getRate: builder.query({
-            query: ()=>'/roomsAPI/rooms/',
-            providesTags: 'rooms',
-        }),
+export const useGetRoomQuery = () => useStaticQuery(() => getRoomsResponse());
 
-        addRate: builder.mutation({
-            query: (newRate) => ({
-                url: '/roomsAPI/rooms/',
-                method: 'POST',
-                headers: {
-                    'Accept': 'application/json',
-                    "Content-Type": "application/x-www-form-urlencoded",
-                },
-                body: newRate
-            }),
-            invalidatesTag: ['Rates'],
-        }),
-        addLike: builder.mutation({
-            query: (newLike) => ({
-                url: '/roomsAPI/room-like/',
-                method: 'POST',
-                headers: {
-                    'Accept': 'application/json',
-                    "Content-Type": "application/x-www-form-urlencoded",
-                },
-                body: newLike
-            }),
-            invalidatesTag: ['Likes'],
-        }),
+export const useAddRateMutation = () => useStaticMutation();
 
-        deleteRoomLike: builder.mutation({
-            query: (roomLikeId) =>({
-                url: `/roomsAPI/delete-roomLike/${roomLikeId}`, 
-                method: 'DELETE'
-            }),
-            invalidatesTag: ['Likes']           
-        })
-    })
-})
-// useAddListMutation, useDeleteListMutation
-export const {useGetRoomQuery, useAddRateMutation, useAddLikeMutation, useDeleteRoomLikeMutation, useGetRateQuery} = roomAPI;
+export const useAddLikeMutation = () => useStaticMutation();
 
+export const useDeleteRoomLikeMutation = () => useStaticMutation();
+
+export const useGetRateQuery = () => useStaticQuery(() => ({ data: [] }));

@@ -1,24 +1,19 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { useStaticMutation } from '../../../helpers/useStaticData';
 
-export const verifyAPI = createApi({ 
-    reducerPath: 'verifyAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip-okdz.onrender.com'}),
-    endpoints: (builder) => ({
-        verifyUser: builder.mutation({
-            query: (loginUser)=>({
-            url: 'accounts/VerifyAPI/',
-            method: 'POST',
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body: loginUser,
-            credentials: "include"
-        }),
-        invalidatesTag: ['users'],
-    }),
+export const useVerifyUserMutation = () => {
+  const trigger = async (payload) => {
+    const response = {
+      data: {
+        message: 'Verification successful (static mode)',
+        user: {
+          id: 1,
+          name: 'Demo',
+          family: 'User',
+        },
+      },
+    };
+    return response;
+  };
 
-
-    })
-})
-export const {useVerifyUserMutation} = verifyAPI;
-
+  return [trigger, { data: null, error: null, isError: false, isSuccess: false, isLoading: false }];
+};

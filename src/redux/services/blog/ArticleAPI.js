@@ -1,13 +1,4 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { useStaticQuery } from '../../../helpers/useStaticData';
+import { getArticlesResponse } from '../../../helpers/data';
 
-export const articleAPI = createApi({
-  reducerPath: "ArticleAPI",
-  baseQuery: fetchBaseQuery({ baseUrl: "https://gotrip-okdz.onrender.com/" }),
-  endpoints: (builder) => ({
-    getArticle: builder.query({
-      query: () => "blogAPI/article",
-      providesTags: ["article"],
-    }),
-  }),
-});
-export const {useGetArticleQuery,} = articleAPI;
+export const useGetArticleQuery = () => useStaticQuery(() => getArticlesResponse());

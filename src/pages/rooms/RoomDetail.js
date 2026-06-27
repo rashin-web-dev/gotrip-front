@@ -65,7 +65,12 @@ function RoomDetail({ user }) {
     },
     onSubmit: async (values, { setSubmitting, resetForm }) => {
       if (!user) {
-        Swal.fire({ icon: 'info', html: 'Please <a href="/login">login</a> or <a href="/register">register</a> to book a room.' });
+        Swal.fire({
+          icon: 'info',
+          html: 'Please <a href="/login">login</a> or <a href="/register">register</a> to book a room.',
+          confirmButtonText: 'Got it',
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
         setSubmitting(false);
         return;
       }
@@ -87,17 +92,38 @@ function RoomDetail({ user }) {
           : await reservation(queryString.stringify(payload));
 
         if (response?.data) {
-          Swal.fire({ icon: 'success', text: response.data.message, timer: 1800, showConfirmButton: false });
+          Swal.fire({
+            icon: 'success',
+            text: response.data.message,
+            timer: 1800,
+            showConfirmButton: false,
+            customClass: { popup: 'sweetalert2-custom-popup' },
+          });
           resetForm();
           await Cartrefetch();
           navigate('/cart');
         } else if (response?.error?.data) {
-          Swal.fire({ icon: 'warning', text: response.error.data?.non_field_errors?.[0] || response.error.data?.message || 'Unable to complete booking.' });
+          Swal.fire({
+            icon: 'warning',
+            text: response.error.data?.non_field_errors?.[0] || response.error.data?.message || 'Unable to complete booking.',
+            confirmButtonText: 'OK',
+            customClass: { popup: 'sweetalert2-custom-popup' },
+          });
         } else {
-          Swal.fire({ icon: 'warning', text: 'Unknown error occurred.' });
+          Swal.fire({
+            icon: 'warning',
+            text: 'Unknown error occurred.',
+            confirmButtonText: 'OK',
+            customClass: { popup: 'sweetalert2-custom-popup' },
+          });
         }
       } catch (erro) {
-        Swal.fire({ icon: 'info', html: 'Please <a href="/login">login</a> or <a href="/register">register</a> to book a room.' });
+        Swal.fire({
+          icon: 'info',
+          html: 'Please <a href="/login">login</a> or <a href="/register">register</a> to book a room.',
+          confirmButtonText: 'Got it',
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
       } finally {
         setTimeout(() => setSubmitting(false), 300);
       }
@@ -127,12 +153,22 @@ function RoomDetail({ user }) {
 
   const handleRating = async (newValue) => {
     if (!user) {
-      Swal.fire({ icon: 'info', html: 'Please <a href="/login">login</a> to rate this room.' });
+      Swal.fire({
+        icon: 'info',
+        html: 'Please <a href="/login">login</a> to rate this room.',
+        confirmButtonText: 'Got it',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
       return;
     }
 
     if (rateIsError) {
-      Swal.fire({ icon: 'error', text: rateError?.data || 'Unable to submit rating.' });
+      Swal.fire({
+        icon: 'error',
+        text: rateError?.data || 'Unable to submit rating.',
+        confirmButtonText: 'Try again',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
       return;
     }
 
@@ -143,10 +179,21 @@ function RoomDetail({ user }) {
     }));
 
     if (response?.data) {
-      Swal.fire({ icon: 'success', text: response.data.message, timer: 1500, showConfirmButton: false });
+      Swal.fire({
+        icon: 'success',
+        text: response.data.message,
+        timer: 1500,
+        showConfirmButton: false,
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
       refetchReserv();
     } else {
-      Swal.fire({ icon: 'warning', text: response?.error?.data?.message || 'Unable to submit rating.' });
+      Swal.fire({
+        icon: 'warning',
+        text: response?.error?.data?.message || 'Unable to submit rating.',
+        confirmButtonText: 'OK',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
     }
   };
 

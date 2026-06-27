@@ -49,7 +49,7 @@ function Cart() {
       await deleteOrder(id);
     }
     await Cartrefetch();
-    Swal.fire({ icon: "success", text: "Successfully deleted", timer: 1400, showConfirmButton: false, toast: true, position: "top-end" });
+    Swal.fire({ icon: "success", text: "Successfully deleted", timer: 1400, showConfirmButton: false, toast: true, position: "top-end", customClass: { popup: 'sweetalert2-toast-custom' } });
   };
 
   const changeNumber = async (status, id, foodsNumber) => {
@@ -60,7 +60,7 @@ function Cart() {
       await updateOrder({ id, foods_number: nextNumber, Client: user?.id });
       await Cartrefetch();
     } catch {
-      Swal.fire({ icon: "warning", text: "Unable to update quantity." });
+      Swal.fire({ icon: "warning", text: "Unable to update quantity.", confirmButtonText: 'OK', customClass: { popup: 'sweetalert2-custom-popup' } });
     }
   };
 

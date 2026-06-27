@@ -1,51 +1,10 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { useStaticQuery, useStaticMutation } from '../../../helpers/useStaticData';
+import { getFoodOrders } from '../../../helpers/data';
 
-export const orderAPI = createApi({
-    reducerPath: 'orderAPI',
-    baseQuery: fetchBaseQuery({ baseUrl: 'https://gotrip-okdz.onrender.com' }),
-    endpoints: (builder) => ({
-        getOrder: builder.query({
-            query: () => `foodsAPI/get-orders/`,
-            providesTags: 'reservData',
-        }),
+export const useGetOrderQuery = () => useStaticQuery(() => getFoodOrders());
 
-        addOrder: builder.mutation({
-            query: (newOrder) => {
-                console.log('newOrder:', newOrder); // Log the newOrder object
-                return {
-                    url: 'foodsAPI/get-orders/',
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/json',
-                        "Content-Type": "application/x-www-form-urlencoded",
-                    },
-                    body: newOrder,
+export const useAddOrderMutation = () => useStaticMutation();
 
-                };
-            },
-            invalidatesTags: ['Order'],
-        }),
-        updateOrder: builder.mutation({
-            query: (data ) => ({
-                url: `foodsAPI/order/${data.id}/`,
-                // url: `roomsAPI/Foodation/${id}/`,
-                method: 'PUT',
+export const useUpdateOrderMutation = () => useStaticMutation();
 
-                body: data,
-            }),
-            invalidatesTags: ['Order'],
-        }),
-        deleteOrder: builder.mutation({
-            query: (id) => ({
-                url: `foodsAPI/delete-order/${id}/`,
-                method: 'DELETE',
-            }),
-            invalidatesTags: ['Order'],
-        })
-
-    })
-})
-export const { useAddOrderMutation, useUpdateOrderMutation, useDeleteOrderMutation, useGetOrderQuery } = orderAPI;
-
-
-
+export const useDeleteOrderMutation = () => useStaticMutation();

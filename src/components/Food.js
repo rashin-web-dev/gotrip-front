@@ -25,12 +25,20 @@ function Food({ food, condition, user, onClose }) {
     try {
       await Cartrefetch();
       if (isError) {
-        Swal.fire({ icon: 'error', text: error?.data || 'Unable to place order.' });
+        Swal.fire({
+          icon: 'error',
+          text: error?.data || 'Unable to place order.',
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
         return;
       }
 
       if (await isFind(food.id)) {
-        Swal.fire({ icon: 'warning', text: 'You have already ordered this food.' });
+        Swal.fire({
+          icon: 'warning',
+          text: 'You have already ordered this food.',
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
         return;
       }
 
@@ -43,25 +51,54 @@ function Food({ food, condition, user, onClose }) {
       await Cartrefetch();
 
       if (response?.data) {
-        Swal.fire({ icon: 'success', text: response.data.message, timer: 1500, showConfirmButton: false });
+        Swal.fire({
+          icon: 'success',
+          text: response.data.message,
+          timer: 1500,
+          showConfirmButton: false,
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
       } else if (response?.error?.data) {
-        Swal.fire({ icon: 'warning', text: response.error.data.message || 'Unable to place order.' });
+        Swal.fire({
+          icon: 'warning',
+          text: response.error.data.message || 'Unable to place order.',
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
       } else {
-        Swal.fire({ icon: 'warning', text: 'Unknown error occurred.' });
+        Swal.fire({
+          icon: 'warning',
+          text: 'Unknown error occurred.',
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
       }
     } catch {
-      Swal.fire({ icon: 'info', html: 'You have to <b><a href="/login">Login</a></b> or <b><a href="/register">Register</a></b> first.' });
+      Swal.fire({
+        icon: 'info',
+        html: 'You have to <b><a href="/login">Login</a></b> or <b><a href="/register">Register</a></b> first.',
+        confirmButtonText: 'Got it',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
     }
   };
 
   const handleLike = async () => {
     if (!user) {
-      Swal.fire({ icon: 'info', html: 'Please <a href="/login">login</a> to save favorites.' });
+      Swal.fire({
+        icon: 'info',
+        html: 'Please <a href="/login">login</a> to save favorites.',
+        confirmButtonText: 'Got it',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
       return;
     }
 
     if (likeIsError) {
-      Swal.fire({ icon: 'error', text: likeError?.data || 'Favorite action failed.' });
+      Swal.fire({
+        icon: 'error',
+        text: likeError?.data || 'Favorite action failed.',
+        confirmButtonText: 'Try again',
+        customClass: { popup: 'sweetalert2-custom-popup' },
+      });
       return;
     }
 
@@ -70,7 +107,15 @@ function Food({ food, condition, user, onClose }) {
     if (like) {
       await deleteFoodLike(like.id);
       await refetch();
-      Swal.fire({ icon: 'success', text: 'Removed from favourites', timer: 1200, showConfirmButton: false, toast: true, position: 'top-end' });
+      Swal.fire({
+        icon: 'success',
+        text: 'Removed from favourites',
+        timer: 1200,
+        showConfirmButton: false,
+        toast: true,
+        position: 'top-end',
+        customClass: { popup: 'sweetalert2-toast-custom' },
+      });
     } else {
       const response = await addLike(queryString.stringify({
         food: parseInt(food.id, 10),
@@ -79,9 +124,21 @@ function Food({ food, condition, user, onClose }) {
 
       if (response?.data) {
         await refetch();
-        Swal.fire({ icon: 'success', text: response.data.message, width: 400, timer: 1600 });
+        Swal.fire({
+          icon: 'success',
+          text: response.data.message,
+          width: 400,
+          timer: 1600,
+          showConfirmButton: false,
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
       } else {
-        Swal.fire({ icon: 'warning', text: response?.error?.data?.message || 'Unable to save favorite.' });
+        Swal.fire({
+          icon: 'warning',
+          text: response?.error?.data?.message || 'Unable to save favorite.',
+          confirmButtonText: 'OK',
+          customClass: { popup: 'sweetalert2-custom-popup' },
+        });
       }
     }
   };

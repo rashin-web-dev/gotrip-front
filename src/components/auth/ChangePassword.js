@@ -18,10 +18,10 @@ export default function ChangePassword({ handleUserChange }) {
       });
 
       if (response?.data) {
-        Swal.fire({ icon: 'success', text: response.data || 'Password updated', timer: 1600, showConfirmButton: false });
+        Swal.fire({ icon: 'success', text: response.data || 'Password updated', timer: 1600, showConfirmButton: false, customClass: { popup: 'sweetalert2-custom-popup' } });
         navigate('/dashboard');
       } else {
-        Swal.fire({ icon: 'warning', text: response?.error?.data || 'Unable to update password.' });
+        Swal.fire({ icon: 'warning', text: response?.error?.data || 'Unable to update password.', confirmButtonText: 'OK', customClass: { popup: 'sweetalert2-custom-popup' } });
       }
 
       resetForm();

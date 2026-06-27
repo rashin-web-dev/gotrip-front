@@ -17,10 +17,10 @@ export default function CheckMobile() {
       }));
 
       if (response.data) {
-        Swal.fire({ icon: 'success', text: `Active code is sent to your email`, timer: 1600, showConfirmButton: false });
+        Swal.fire({ icon: 'success', text: `Active code is sent to your email`, timer: 1600, showConfirmButton: false, customClass: { popup: 'sweetalert2-custom-popup' } });
         navigate('/verify', { state: { check_mobile: true, user_id: response.data.user.id } });
       } else {
-        Swal.fire({ icon: 'warning', text: response.error?.data?.non_field_errors?.[0] || response.error?.data?.message || 'Unable to send code.' });
+        Swal.fire({ icon: 'warning', text: response.error?.data?.non_field_errors?.[0] || response.error?.data?.message || 'Unable to send code.', confirmButtonText: 'OK', customClass: { popup: 'sweetalert2-custom-popup' } });
       }
 
       resetForm();

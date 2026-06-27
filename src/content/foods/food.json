@@ -1,0 +1,46 @@
+[
+  {
+    "id": "4",
+    "name": "orange juice",
+    "description": "Ice cream is a frozen dessert typically made from milk or cream that has been flavoured with a sweetener, either sugar or an alternative, and a spice, such as cocoa or vanilla, or with fruit, such as strawberries or peaches",
+    "price": "20",
+    "food_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780313616/fd088408-2e8b-4eaa-84fd-f23a20b7ccd8_ug5acl.png",
+    "is_active": true,
+    "is_available": true,
+    "slug": "orange",
+    "type_id": "2"
+  },
+  {
+    "id": "3",
+    "name": "Ice cream",
+    "description": "Ice cream is a frozen dessert typically made from milk or cream that has been flavoured with a sweetener, either sugar or an alternative, and a spice, such as cocoa or vanilla, or with fruit, such as strawberries or peaches",
+    "price": "100",
+    "food_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780313645/aab6c6e0-79ec-4e7c-a130-710bf455daae_kowcvf.png",
+    "is_active": true,
+    "is_available": true,
+    "slug": "cream",
+    "type_id": "2"
+  },
+  {
+    "id": "2",
+    "name": "Chiken Sandwich",
+    "description": "We stuffed this salad to the gills with some of our go-to toppings. Cucumbers, tomato, feta, olives, and avocado combine to create a Mediterranean-inspired salad that may just be your go-to light dinner from here on out.",
+    "price": "2000",
+    "food_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780313996/afe0662b-3de7-4aee-886f-0e6cd89cccfa_n10dao.png",
+    "is_active": true,
+    "is_available": true,
+    "slug": "chiken",
+    "type_id": "1"
+  },
+  {
+    "id": "1",
+    "name": "Hamberger",
+    "description": "A hamburger, or simply a burger, is a dish consisting of fillings—usually a patty of ground meat, typically beef—placed inside a sliced bun or bread roll.",
+    "price": "3000",
+    "food_img": "https://res.cloudinary.com/dbdq78gdj/image/upload/q_auto/f_auto/v1780313656/f2442e5e-12ce-40b0-81f2-2c4723f37ce0_kvhj94.png",
+    "is_active": true,
+    "is_available": true,
+    "slug": "hamberger",
+    "type_id": "1"
+  }
+]

@@ -21,10 +21,10 @@ export default function Register() {
       }));
 
       if (response.data) {
-        Swal.fire({ icon: 'success', text: "Active code is sent to your email", timer: 1800, showConfirmButton: false });
+        Swal.fire({ icon: 'success', text: "Active code is sent to your email", timer: 1800, showConfirmButton: false, customClass: { popup: 'sweetalert2-custom-popup' } });
         navigate('/verify');
       } else {
-        Swal.fire({ icon: 'warning', text: response.error?.data?.mobile_number || response.error?.data?.message || 'Registration failed.' });
+        Swal.fire({ icon: 'warning', text: response.error?.data?.mobile_number || response.error?.data?.message || 'Registration failed.', confirmButtonText: 'OK', customClass: { popup: 'sweetalert2-custom-popup' } });
       }
 
       resetForm();

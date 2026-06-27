@@ -63,9 +63,9 @@ export default function Verify() {
                 else {
                     Swal.fire({
                         icon: 'success',
-                        // title: 'Yes...',
                         text: "You have successfully registered",
-                        // footer: '<a href="">Why do I have this issue?</a>'
+                        confirmButtonText: 'Got it',
+                        customClass: { popup: 'sweetalert2-custom-popup' },
                     })
                     navigate('/login');
                 }

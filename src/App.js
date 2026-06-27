@@ -27,6 +27,7 @@ import Advertising from './components/Advertising';
 import Contact from './pages/hotel/Contact';
 import Articles from './pages/blog/Articles';
 import CheckMobile from './components/auth/CheckMobile';
+import './components/sweetalert2-custom.css';
 
 function App() {
   const [user, setUser] = useState(null);

@@ -1,27 +1,6 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { useStaticQuery, useStaticMutation } from '../../../helpers/useStaticData';
+import { getGallery } from '../../../helpers/data';
 
-export const hotelAPI = createApi({ 
-    reducerPath: 'galleryAPI',
-    baseQuery: fetchBaseQuery({baseUrl:'https://gotrip-okdz.onrender.com'}),
-    endpoints: (builder) => ({
-        getGallery: builder.query({
-            query: ()=>'gallery',
-            providesTags: ['gallery'],
-        }),
-        addMessage: builder.mutation({
-            query: (newMessage) => ({
-                url: '/contact-us/',
-                method: 'POST',
-                // headers: {
-                //     'Accept': 'application/json',
-                //     "Content-Type": "application/x-www-form-urlencoded",
-                // },
-                body: newMessage
-            }),
-            invalidatesTag: ['message'],
-        }),
+export const useGetGalleryQuery = () => useStaticQuery(() => getGallery());
 
-    })
-})
-export const {useGetGalleryQuery, useAddMessageMutation} = hotelAPI;
-
+export const useAddMessageMutation = () => useStaticMutation();

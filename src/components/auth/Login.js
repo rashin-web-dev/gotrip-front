@@ -24,10 +24,10 @@ export default function Login({ handleUserChange }) {
         localStorage.setItem("loginCheck", true);
         handleUserChange?.(user);
 
-        Swal.fire({ icon: 'success', title: response.data.message, timer: 1600, showConfirmButton: false, toast: true, position: 'top-end' });
+        Swal.fire({ icon: 'success', title: response.data.message, timer: 1600, showConfirmButton: false, toast: true, position: 'top-end', customClass: { popup: 'sweetalert2-toast-custom' } });
         navigate('/');
       } else {
-        Swal.fire({ icon: 'warning', title: response.error?.data?.message || 'Login failed.' });
+        Swal.fire({ icon: 'warning', title: response.error?.data?.message || 'Login failed.', confirmButtonText: 'OK', customClass: { popup: 'sweetalert2-custom-popup' } });
       }
 
       resetForm();

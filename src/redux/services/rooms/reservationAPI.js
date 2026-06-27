@@ -1,52 +1,10 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { useStaticQuery, useStaticMutation } from '../../../helpers/useStaticData';
+import { getReservations } from '../../../helpers/data';
 
+export const useGetReservQuery = () => useStaticQuery(() => getReservations());
 
-export const reservationAPI = createApi({
+export const useReservationMutation = () => useStaticMutation();
 
-    reducerPath: 'reservationAPI',
-    baseQuery: fetchBaseQuery({ baseUrl: 'https://gotrip-okdz.onrender.com' }),
-    endpoints: (builder) => ({
-        getReserv: builder.query({
-            query: () => 'roomsAPI/reservation/',
-            providesTags: 'reservData',
-        }),
+export const useUpdateReservMutation = () => useStaticMutation();
 
-        reservation: builder.mutation({
-            query: (data) => ({
-                url: 'roomsAPI/reservation/',
-                method: 'POST',
-                headers: {
-                    'Accept': 'application/json',
-                    "Content-Type": "application/x-www-form-urlencoded",
-                },
-                body: data,
-
-            }),
-            invalidatesTags: ['RoomReserv'],
-        }),
-
-        updateReserv: builder.mutation({
-            query: (data) => {
-                console.log(data.id);
-                console.log(data);
-
-                return {
-                    url: `roomsAPI/reservation/${data.id}/`,
-                    method: 'PUT',
-                    body: data,
-                };
-            },
-            invalidatesTags: ['RoomReserv'],
-        }),
-        deleteReserv: builder.mutation({
-            query: (id) => ({
-                url: `roomsAPI/delete-reservation/${id}/`,
-                method: 'DELETE',
-            }),
-            invalidatesTags: ['RoomReserv'],
-        })
-
-    }),
-});
-
-export const { useReservationMutation, useGetReservQuery, useUpdateReservMutation, useDeleteReservMutation } = reservationAPI;
+export const useDeleteReservMutation = () => useStaticMutation();

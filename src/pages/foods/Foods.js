@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useGetFoodQuery } from "../../redux/services/foods/foodAPI ";
 import { useGetFoodTypesQuery } from "../../redux/services/foods/foodTypesAPI";
 import Food from "../../components/Food";
@@ -6,8 +6,14 @@ import Food from "../../components/Food";
 const Foods = ({ user }) => {
   const { isLoading, isError, error } = useGetFoodQuery();
   const { data: foodTypes } = useGetFoodTypesQuery();
-  const [activeTypeId, setActiveTypeId] = useState(foodTypes?.[0]?.id || null);
+  const [activeTypeId, setActiveTypeId] = useState(null);
   const [selectedFood, setSelectedFood] = useState(null);
+
+  useEffect(() => {
+    if (!activeTypeId && foodTypes?.length) {
+      setActiveTypeId(foodTypes[0].id);
+    }
+  }, [foodTypes, activeTypeId]);
 
   const openModal = useCallback((food) => setSelectedFood(food), []);
   const closeModal = useCallback(() => setSelectedFood(null), []);

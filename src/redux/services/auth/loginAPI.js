@@ -1,26 +1,25 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { useStaticMutation } from '../../../helpers/useStaticData';
 
-export const loginAPI = createApi({
-    reducerPath: 'loginAPI',
-    baseQuery: fetchBaseQuery({ baseUrl: 'https://gotrip-okdz.onrender.com' }),
-    endpoints: (builder) => ({
-        loginUser: builder.mutation({
-            query: (newUser) => {
-                console.log(newUser); // Log the newUser parameter
-                return {
-                    url: 'accounts/LoginUserAPI/',
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/json',
-                        "Content-Type": "application/x-www-form-urlencoded",
-                    },
-                    body: newUser
-                };
-            },
-            invalidatesTag: ['users'],
-        }),
+export const useLoginUserMutation = () => {
+  const mockUser = {
+    id: 1,
+    name: 'Demo',
+    family: 'User',
+    mobile_number: '09123456789',
+    email: 'demo@example.com',
+    address: 'Tehran, Iran',
+    register_date: '2025-01-01',
+  };
 
-    })
-})
-export const { useLoginUserMutation } = loginAPI;
+  const trigger = async (payload) => {
+    const response = {
+      data: {
+        message: 'Login successful (static mode)',
+        user: mockUser,
+      },
+    };
+    return response;
+  };
 
+  return [trigger, { data: null, error: null, isError: false, isSuccess: false, isLoading: false }];
+};

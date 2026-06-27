@@ -1,0 +1,57 @@
+[
+  {
+    "id": "1",
+    "name": "cheese",
+    "grams_weight": 20
+  },
+  {
+    "id": "2",
+    "name": "lettuce",
+    "grams_weight": 15
+  },
+  {
+    "id": "3",
+    "name": "tomato",
+    "grams_weight": 25
+  },
+  {
+    "id": "4",
+    "name": "onion",
+    "grams_weight": 25
+  },
+  {
+    "id": "5",
+    "name": "pickles",
+    "grams_weight": 30
+  },
+  {
+    "id": "6",
+    "name": "bacon",
+    "grams_weight": 25
+  },
+  {
+    "id": "7",
+    "name": "chiken",
+    "grams_weight": 20
+  },
+  {
+    "id": "8",
+    "name": "ice",
+    "grams_weight": 20
+  },
+  {
+    "id": "9",
+    "name": "milk",
+    "grams_weight": 50
+  },
+  {
+    "id": "10",
+    "name": "cream",
+    "grams_weight": 100
+  },
+  {
+    "id": "11",
+    "name": "orange",
+    "grams_weight": 2
+  }
+]
