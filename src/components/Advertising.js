@@ -16,7 +16,8 @@ function Advertising() {
     }, 5000);
 
     return () => clearTimeout(timer);
-  }, [ads, currentAdIndex]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ads?.length]);
 
   if (isLoading) {
     return (
