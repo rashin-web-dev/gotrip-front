@@ -1,5 +1,3 @@
-import { useStaticMutation } from '../../../helpers/useStaticData';
-
 export const useVerifyUserMutation = () => {
   const trigger = async (payload) => {
     const response = {

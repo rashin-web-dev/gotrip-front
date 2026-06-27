@@ -1,5 +1,5 @@
 import { useStaticQuery, useStaticMutation } from '../../../helpers/useStaticData';
-import { getFoodsResponse, getFoodLikes, getFoodOrders } from '../../../helpers/data';
+import { getFoodsResponse, getFoodLikes } from '../../../helpers/data';
 
 export const useGetFoodQuery = () => useStaticQuery(() => getFoodsResponse());
 

@@ -23,7 +23,9 @@ export const useStaticQuery = (dataFetcher) => {
     return () => {
       cancelled = true;
     };
-  }, []);
+    // dataFetcher is typically a stable reference; including it in deps to satisfy lint
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dataFetcher]);
 
   const refetch = useCallback(() => {
     let cancelled = false;
@@ -39,7 +41,9 @@ export const useStaticQuery = (dataFetcher) => {
       }
       return Promise.reject(err);
     }
-  }, []);
+    // dataFetcher is typically a stable reference; including it in deps to satisfy lint
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dataFetcher]);
 
   return { ...state, refetch };
 };

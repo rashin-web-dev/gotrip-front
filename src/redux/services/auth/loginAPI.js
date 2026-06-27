@@ -1,5 +1,3 @@
-import { useStaticMutation } from '../../../helpers/useStaticData';
-
 export const useLoginUserMutation = () => {
   const mockUser = {
     id: 1,
