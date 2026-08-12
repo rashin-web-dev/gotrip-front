@@ -32,10 +32,14 @@ export default function UpdateUser({ handleUserChange }) {
 
       if (response?.data) {
         const updatedUser = response.data.user;
-        Swal.fire({ icon: 'success', text: response.data.message, timer: 1600, showConfirmButton: false, customClass: { popup: 'sweetalert2-custom-popup' } });
-        updateUserContext(updatedUser);
-        localStorage.setItem('user', JSON.stringify(updatedUser));
-        handleUserChange?.(updatedUser);
+        if (updatedUser) {
+          Swal.fire({ icon: 'success', text: response.data.message, timer: 1600, showConfirmButton: false, customClass: { popup: 'sweetalert2-custom-popup' } });
+          updateUserContext(updatedUser);
+          localStorage.setItem('user', JSON.stringify(updatedUser));
+          handleUserChange?.(updatedUser);
+        } else {
+          Swal.fire({ icon: 'warning', text: response.data.message || 'Unable to update profile.', confirmButtonText: 'OK', customClass: { popup: 'sweetalert2-custom-popup' } });
+        }
         resetForm();
         navigate('/dashboard');
       } else {

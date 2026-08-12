@@ -34,9 +34,13 @@ function App() {
   const { data: rooms, isError, error, isLoading } = useGetRoomQuery();
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    try {
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      }
+    } catch {
+      setUser(null);
     }
   }, []);
 

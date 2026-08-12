@@ -19,10 +19,12 @@ export default function Login({ handleUserChange }) {
 
       if (response.data) {
         const user = response.data.user;
-        localStorage.setItem('user', JSON.stringify(user));
-        localStorage.setItem("mobile_number", values.mobile_number);
-        localStorage.setItem("loginCheck", true);
-        handleUserChange?.(user);
+        if (user) {
+          localStorage.setItem('user', JSON.stringify(user));
+          localStorage.setItem("mobile_number", values.mobile_number);
+          localStorage.setItem("loginCheck", true);
+          handleUserChange?.(user);
+        }
 
         Swal.fire({ icon: 'success', title: response.data.message, timer: 1600, showConfirmButton: false, toast: true, position: 'top-end', customClass: { popup: 'sweetalert2-toast-custom' } });
         navigate('/');
