@@ -232,7 +232,7 @@ Factual outcomes include:
 ## Live Demo
 
 - **Live Website:** https://gotrip-front.latifyrashin.workers.dev
-- **Repository:** Add repository URL here
+- **Repository:** https://github.com/rashin-web-dev/gotrip-front
 - **Portfolio Case Study:** https://www.rashin-web-dev.ir
 
 ## SEO
@@ -352,6 +352,6 @@ My work focuses on:
 
 Website: https://www.rashin-web-dev.ir
 
-GitLab: https://gitlab.com/rashin-web/
+GitHub: https://github.com/rashin-web-dev/gotrip-front
 
 Crafted by Rashin Web Dev
