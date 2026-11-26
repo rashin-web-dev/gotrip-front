@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 
 function Article({ article }) {
   const dateObj = (dateString) => {
@@ -14,7 +13,7 @@ function Article({ article }) {
   const date = dateObj(article.update_date);
 
   return (
-    <Link to="#!" className="group block h-full">
+    <article className="group">
       <div className="premium-card h-full bg-white">
         <div className="relative h-64 overflow-hidden bg-slate-100">
           <img className="h-full w-full object-cover transition duration-500 group-hover:scale-105" src={article.main_image} alt={article.title} loading="lazy" />
@@ -26,7 +25,7 @@ function Article({ article }) {
         </div>
         <div className="p-6">
           <p className="text-sm font-bold uppercase tracking-wide text-gotrip-700">{article?.group_title?.group_title || 'Travel insights'}</p>
-          <h3 className="mt-3 text-2xl font-black tracking-tight text-ink group-hover:text-gotrip-700">{article.title}</h3>
+          <h3 className="mt-3 text-2xl font-black tracking-tight text-ink">{article.title}</h3>
           <p className="mt-4 leading-7 text-muted">{article.description || 'Read the latest travel stories, booking tips, and destination guides from GoTrip.'}</p>
           <div className="mt-6 inline-flex items-center gap-2 text-sm font-black text-gotrip-700">
             Read article
@@ -36,7 +35,7 @@ function Article({ article }) {
           </div>
         </div>
       </div>
-    </Link>
+    </article>
   );
 }
 

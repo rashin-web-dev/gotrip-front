@@ -50,28 +50,13 @@ const Gallery = () => {
             Discover and book exceptional stays and dining experiences.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">
-            GoTrip brings curated rooms, restaurant reservations, transparent pricing, and trusted reviews into one modern booking flow.
+            GoTrip brings curated rooms, restaurant reservations, and transparent pricing into one modern booking flow.
           </p>
 
           <div className="mt-9 grid gap-3 sm:grid-cols-3 pb-10">
             <Link to="/rooms" className="btn-primary">Book a room</Link>
             <Link to="/foods" className="btn-secondary bg-white text-slate-950 hover:bg-slate-100">Reserve dining</Link>
             <Link to="/contact" className="btn-ghost text-white hover:bg-white/10">Contact support</Link>
-          </div>
-
-          <div className="grid max-w-2xl grid-cols-3 gap-3 rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur">
-            <div>
-              <p className="text-2xl font-black text-white">4.8</p>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">Avg rating</p>
-            </div>
-            <div>
-              <p className="text-2xl font-black text-white">24/7</p>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">Support</p>
-            </div>
-            <div>
-              <p className="text-2xl font-black text-white">Instant</p>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">Confirmations</p>
-            </div>
           </div>
         </div>
 

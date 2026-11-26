@@ -5,7 +5,7 @@ export const useLoginUserMutation = () => {
     family: 'User',
     mobile_number: '00123456789',
     email: 'demo@example.com',
-    address: 'England',
+    address: '',
     register_date: '2025-01-01',
   };
 

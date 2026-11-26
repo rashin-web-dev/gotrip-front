@@ -1,16 +1,8 @@
 import { useState } from "react";
-import { BiLogoFacebook, BiLogoLinkedin, BiLogoPinterestAlt, BiLogoTwitter } from "react-icons/bi";
 import { Link, NavLink } from "react-router-dom";
 import { useLogoutUserQuery } from "../redux/services/auth/logoutAPI";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
-
-const socials = [
-  { icon: BiLogoTwitter, label: "Twitter" },
-  { icon: BiLogoLinkedin, label: "LinkedIn" },
-  { icon: BiLogoFacebook, label: "Facebook" },
-  { icon: BiLogoPinterestAlt, label: "Pinterest" },
-];
 
 const TopHeader = ({ user, handleUserChange }) => {
   const { refetch } = useLogoutUserQuery();
@@ -66,17 +58,6 @@ const TopHeader = ({ user, handleUserChange }) => {
               <Link to="/login" className="rounded-full bg-white px-3 py-1.5 text-sm font-bold text-slate-950 transition hover:bg-slate-100">Login</Link>
             </div>
           )}
-        </div>
-
-        <div className="flex items-center gap-1 text-slate-300" aria-label="Social links">
-          {socials.map((item) => {
-            const Icon = item.icon;
-            return (
-              <a key={item.label} href="#!" aria-label={item.label} className="grid h-8 w-8 place-items-center rounded-full transition hover:bg-white/10 hover:text-white">
-                <Icon className="h-4 w-4" />
-              </a>
-            );
-          })}
         </div>
       </div>
     </div>

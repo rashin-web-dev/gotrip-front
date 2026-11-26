@@ -6,20 +6,21 @@ Full-Stack Product & MVP Development
 
 Website: https://www.rashin-web-dev.ir
 
-[![Production Ready](https://img.shields.io/badge/Production%20Ready-ready-green)](https://www.rashin-web-dev.ir)
-[![Case Study](https://img.shields.io/badge/Case%20Study-product-blue)](https://www.rashin-web-dev.ir)
-[![Product Development](https://img.shields.io/badge/Product%20Development-MVP-orange)](https://www.rashin-web-dev.ir)
-[![Responsive Design](https://img.shields.io/badge/Responsive%20Design-modern-brightgreen)](https://www.rashin-web-dev.ir)
-[![Modern Architecture](https://img.shields.io/badge/Modern%20Architecture-full--stack-blueviolet)](https://www.rashin-web-dev.ir)
-[![AI-Assisted Workflow](https://img.shields.io/badge/AI--Assisted%20Workflow-enabled-purple)](https://www.rashin-web-dev.ir)
+[![React](https://img.shields.io/badge/React-18-blue)](https://react.dev)
+[![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-state%20management-purple)](https://redux-toolkit.js.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-styling-38bdf8)](https://tailwindcss.com)
+[![Django REST](https://img.shields.io/badge/Django%20REST-API-green)](https://www.django-rest-framework.org)
+[![Portfolio Demo](https://img.shields.io/badge/Portfolio%20Demo-simulated-orange)](https://www.rashin-web-dev.ir)
 
-A full-stack hotel and restaurant reservation MVP that helps guests discover rooms, order food, save favorites, and manage bookings through a responsive product experience.
+A full-stack hotel and restaurant reservation **demo** that helps guests discover rooms, order food, save favorites, and manage bookings through a responsive product experience.
 
 ## Project Overview
 
-GoTrip is a modern booking platform for hotel stays and restaurant reservations. It is designed for guests who want a clear reservation flow and for hospitality operators who need a centralized MVP foundation for rooms, dining, favorites, carts, and user account management.
+GoTrip is a modern booking platform demo for hotel stays and restaurant reservations. It is designed for guests who want a clear reservation flow and for hospitality operators who need a centralized MVP foundation for rooms, dining, favorites, carts, and user account management.
 
 The product was built as a portfolio case study to demonstrate product thinking, full-stack engineering, scalable architecture, responsive UI/UX, and deployment-ready implementation practices.
+
+**Note:** This is a portfolio demonstration project. Authentication, bookings, payments, and ratings are simulated using static data and client-side state. No real transactions occur.
 
 ## Project Snapshots
 
@@ -50,14 +51,14 @@ Key product and engineering challenges include:
 
 ## Solution
 
-GoTrip solves these challenges with a responsive React frontend connected to a Django REST API and PostgreSQL-backed data model. The product separates the customer-facing experience from reusable API services, allowing the same platform to support rooms, dining, account actions, and future admin workflows.
+GoTrip solves these challenges with a responsive React frontend. The static demo branch (`master`) uses Redux Toolkit for state management and static JSON data for content. A separate Django REST API branch (`django-api`) provides a PostgreSQL-backed backend with full API integration for production deployment.
 
 The architecture prioritizes:
 
 - Clear product flows from discovery to booking
 - Reusable components for rooms, food items, forms, and dashboards
 - State management through Redux Toolkit
-- Persistent user data through PostgreSQL
+- Component architecture suitable for API integration
 - Asset and deployment support through modern cloud services
 
 ## Features
@@ -84,28 +85,38 @@ The architecture prioritizes:
 ### Platform Features
 
 - React frontend with reusable component architecture
-- Django REST Framework API integration
-- PostgreSQL data model for product records
-- Cloudflare, Render, Neon, and Cloudinary infrastructure support
+- Redux Toolkit for state management
+- Static JSON data layer (master branch) / Django REST API integration (django-api branch)
+- PostgreSQL data model for product records (django-api branch)
+- Cloudflare, Render, Neon, and Cloudinary infrastructure support (django-api branch)
 - Mobile-first UI using Tailwind CSS and component styling
 
 ## Architecture
 
 GoTrip follows a modern full-stack MVP architecture:
 
+**Current branch (`master`) — Static Demo:**
 1. **Frontend** — React pages and components render the booking, room, restaurant, cart, and dashboard experiences.
 2. **State Management** — Redux Toolkit manages API state, user data, and product interactions.
-3. **Backend API** — Django REST Framework exposes structured endpoints for authentication, rooms, reservations, food, orders, favorites, and user actions.
-4. **Database** — PostgreSQL stores users, rooms, restaurants, food items, orders, reservations, ratings, and favorites.
-5. **Storage** — Cloudinary is used for media assets where applicable.
-6. **Deployment** — The frontend is configured for production deployment, with the repository homepage pointing to the deployed application URL.
+3. **Data Layer** — Static JSON files provide room, restaurant, food, and content data.
+4. **Authentication** — Simulated via localStorage and Redux state.
 
-Component flow:
+**Backend branch (`django-api`) — Full Stack:**
+1. **Backend API** — Django REST Framework exposes structured endpoints for authentication, rooms, reservations, food, orders, favorites, and user actions.
+2. **Database** — PostgreSQL stores users, rooms, restaurants, food items, orders, reservations, ratings, and favorites.
+3. **Storage** — Cloudinary is used for media assets where applicable.
+4. **Deployment** — Configured for production deployment with Cloudflare, Render, Neon, and Cloudinary.
 
+Component flow (static demo):
+```text
+React UI → Redux Toolkit Services → Static JSON Data
+```
+
+Component flow (full stack):
 ```text
 React UI → Redux Toolkit Services → Django REST API → PostgreSQL
-                         ↘ Cloudinary Media Assets
-                         ↘ Cloudflare / Render Deployment Layer
+                          ↘ Cloudinary Media Assets
+                          ↘ Cloudflare / Render Deployment Layer
 ```
 
 ## Tech Stack
@@ -199,7 +210,7 @@ Factual outcomes include:
 - A responsive web application for hotel and restaurant experiences
 - A clearer booking and ordering flow for guests
 - A reusable frontend architecture for rooms, food, carts, favorites, and dashboards
-- A PostgreSQL-backed data model for product records
+- A PostgreSQL-backed data model for product records (django-api branch)
 - A portfolio case study that demonstrates full-stack product development
 - Modern engineering practices suitable for further production hardening
 
@@ -220,7 +231,7 @@ Factual outcomes include:
 
 ## Live Demo
 
-- **Live Website:** https://https://gotrip-front.latifyrashin.workers.dev//
+- **Live Website:** https://gotrip-front.latifyrashin.workers.dev
 - **Repository:** Add repository URL here
 - **Portfolio Case Study:** https://www.rashin-web-dev.ir
 
@@ -232,7 +243,7 @@ GoTrip | Rashin Web Dev
 
 ### Meta Description
 
-GoTrip is a full-stack hotel and restaurant reservation MVP built by Rashin Web Dev, focused on modern booking workflows, responsive UI/UX, and scalable product architecture.
+GoTrip is a full-stack hotel and restaurant reservation **demo** built by Rashin Web Dev, focused on modern booking workflows, responsive UI/UX, and scalable product architecture.
 
 ### Open Graph Title
 
@@ -255,13 +266,13 @@ GoTrip, Rashin Web Dev, full-stack developer, MVP developer, booking platform, h
   "name": "GoTrip",
   "applicationCategory": "TravelApplication",
   "operatingSystem": "Web",
-  "description": "A full-stack hotel and restaurant reservation MVP built by Rashin Web Dev.",
+  "description": "A full-stack hotel and restaurant reservation demo built by Rashin Web Dev.",
   "author": {
     "@type": "Organization",
     "name": "Rashin Web Dev",
     "url": "https://www.rashin-web-dev.ir"
   },
-  "url": "https://https://gotrip-front.latifyrashin.workers.dev//"
+  "url": "https://gotrip-front.latifyrashin.workers.dev"
 }
 ```
 

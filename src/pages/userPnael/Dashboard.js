@@ -88,7 +88,11 @@ function Dashboard({ user }) {
                 </div>
                 <div className="rounded-3xl bg-slate-50 p-5 md:col-span-2">
                   <div className="flex items-center gap-3 text-gotrip-700"><FaAddressBook /><span className="text-sm font-black uppercase tracking-wide">Address</span></div>
-                  <p className="mt-3 text-lg font-bold leading-7 text-ink">{user?.address}</p>
+                  {user?.address ? (
+                    <p className="mt-3 text-lg font-bold leading-7 text-ink">{user.address}</p>
+                  ) : (
+                    <p className="mt-3 text-lg text-muted">Not provided</p>
+                  )}
                 </div>
               </div>
             </div>

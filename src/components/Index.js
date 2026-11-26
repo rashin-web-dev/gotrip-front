@@ -157,7 +157,7 @@ function Index({ data, isError, error, isLoading, user }) {
             <span className="eyebrow">Built by Rashin Web Dev</span>
             <h1 className="section-title mt-5">GoTrip reservation platform</h1>
             <p className="section-copy mx-auto">
-              A full-stack hotel and restaurant booking MVP built with product
+              A full-stack hotel and restaurant booking demo built with product
               thinking, modern UI/UX, and scalable architecture.
             </p>
           </div>

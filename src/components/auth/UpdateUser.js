@@ -53,7 +53,6 @@ export default function UpdateUser({ handleUserChange }) {
       if (!values.name) errors.name = 'Name is required';
       if (!values.family) errors.family = 'Family name is required';
       if (!values.email) errors.email = 'Email is required';
-      if (!values.address) errors.address = 'Address is required';
       return errors;
     }
   });

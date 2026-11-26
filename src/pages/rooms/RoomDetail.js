@@ -228,7 +228,7 @@ function RoomDetail({ user }) {
                 <h1 className="mt-2 text-3xl font-black tracking-tight text-ink">{room.room_name}</h1>
               </div>
               <div className="rounded-2xl bg-amber-50 px-4 py-3 text-right">
-                <p className="text-xs font-black uppercase tracking-wide text-amber-600">Rating</p>
+                <p className="text-xs font-black uppercase tracking-wide text-amber-600">Sample rating</p>
                 <p className="text-xl font-black text-amber-600">{ratingAverage.toFixed(1)}</p>
               </div>
             </div>
@@ -238,7 +238,6 @@ function RoomDetail({ user }) {
             <div className="mt-6 flex flex-wrap gap-3">
               <span className="rounded-full bg-slate-100 px-4 py-2 text-sm font-bold text-muted">{room.beds} beds</span>
               <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-700">Available now</span>
-              <span className="rounded-full bg-gotrip-50 px-4 py-2 text-sm font-bold text-gotrip-700">Instant confirmation</span>
             </div>
 
             <div className="mt-6 rounded-3xl bg-slate-50 p-5">
@@ -308,9 +307,10 @@ function RoomDetail({ user }) {
                     onChange={(_, newValue) => handleRating(newValue)}
                     precision={0.5}
                   />
+                  <p className="text-xs text-muted mt-1">Demo rating — not from real guests</p>
                 </Stack>
               ) : (
-                <p className="text-sm text-muted">Log in to rate this room.</p>
+                <p className="text-sm text-muted">Log in to try demo rating.</p>
               )}
             </div>
 

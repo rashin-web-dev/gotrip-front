@@ -62,15 +62,15 @@ export default function Contact() {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             <div className="rounded-3xl bg-white/10 p-5">
-              <p className="text-2xl font-black">24/7</p>
-              <p className="mt-2 text-sm text-slate-300">Support window</p>
+              <p className="text-2xl font-black">Online</p>
+              <p className="mt-2 text-sm text-slate-300">Support hours</p>
             </div>
             <div className="rounded-3xl bg-white/10 p-5">
               <p className="text-2xl font-black">Fast</p>
               <p className="mt-2 text-sm text-slate-300">Response time</p>
             </div>
             <div className="rounded-3xl bg-white/10 p-5 sm:col-span-1">
-              <p className="text-2xl font-black">Trusted</p>
+              <p className="text-2xl font-black">Helpful</p>
               <p className="mt-2 text-sm text-slate-300">Booking guidance</p>
             </div>
           </div>

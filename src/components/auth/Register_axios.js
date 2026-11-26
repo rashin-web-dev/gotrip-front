@@ -18,7 +18,6 @@ export default function Register() {
 
         onSubmit: async (values, { setSubmitting }) => {
             console.log(form.isSubmitting)
-            console.log(values);
 
             await axios.post('https://gotrip-okdz.onrender.com/accounts/RegisterUser/', queryString.stringify({
                 name: values.name,
@@ -36,7 +35,6 @@ export default function Register() {
                 console.log(err.response.data);
             })
             console.log(values.name)
-            console.log(values.password)
             // registerUser(formData)
             toast.success('User registered successfully');
 
