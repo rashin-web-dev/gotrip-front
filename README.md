@@ -4,13 +4,13 @@ Built by Rashin Web Dev
 
 Full-Stack Product & MVP Development
 
-Website: https://www.rashin-web-dev.ir
+Website: https://github.com/rashin-web-dev/gotrip-front
 
 [![React](https://img.shields.io/badge/React-18-blue)](https://react.dev)
 [![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-state%20management-purple)](https://redux-toolkit.js.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-styling-38bdf8)](https://tailwindcss.com)
 [![Django REST](https://img.shields.io/badge/Django%20REST-API-green)](https://www.django-rest-framework.org)
-[![Portfolio Demo](https://img.shields.io/badge/Portfolio%20Demo-simulated-orange)](https://www.rashin-web-dev.ir)
+[![Portfolio Demo](https://img.shields.io/badge/Portfolio%20Demo-simulated-orange)](https://github.com/rashin-web-dev/gotrip-front)
 
 A full-stack hotel and restaurant reservation **demo** that helps guests discover rooms, order food, save favorites, and manage bookings through a responsive product experience.
 
@@ -233,7 +233,7 @@ Factual outcomes include:
 
 - **Live Website:** https://gotrip-front.latifyrashin.workers.dev
 - **Repository:** https://github.com/rashin-web-dev/gotrip-front
-- **Portfolio Case Study:** https://www.rashin-web-dev.ir
+- **Portfolio Case Study:** https://github.com/rashin-web-dev/gotrip-front
 
 ## SEO
 
@@ -270,7 +270,7 @@ GoTrip, Rashin Web Dev, full-stack developer, MVP developer, booking platform, h
   "author": {
     "@type": "Organization",
     "name": "Rashin Web Dev",
-    "url": "https://www.rashin-web-dev.ir"
+    "url": "https://github.com/rashin-web-dev/gotrip-front"
   },
   "url": "https://gotrip-front.latifyrashin.workers.dev"
 }
@@ -350,7 +350,7 @@ My work focuses on:
 - Modern UI/UX
 - AI-Assisted Development Workflows
 
-Website: https://www.rashin-web-dev.ir
+Website: https://github.com/rashin-web-dev/gotrip-front
 
 GitHub: https://github.com/rashin-web-dev/gotrip-front
 
